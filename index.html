@@ -433,11 +433,11 @@ const pick = arr => arr[Math.floor(Math.random()*arr.length)];
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
 
 /* ---------------- canvas sizing ---------------- */
-let VW=0, VH=0, DPR=1, ZOOM=1;
+let VW=0, VH=0, DPR=1, ZOOM=1, RSC=1;   // RSC: schwache Geräte zeichnen das Spielfeld etwas gröber, damit es flüssig bleibt
 const MOBILE = matchMedia("(pointer:coarse)").matches;
 function resize(){
   VW = innerWidth; VH = innerHeight;
-  DPR = Math.min(devicePixelRatio||1, MOBILE?1.5:2);
+  DPR = Math.min(devicePixelRatio||1, MOBILE?1.5:2)*RSC;
   cv.width = Math.round(VW*DPR); cv.height = Math.round(VH*DPR);
   ZOOM = clamp(Math.min(VW,VH)/640, .7, 1.15);
 }
@@ -1275,7 +1275,7 @@ function newRun(godId, world, god2, m2){   // god2: Name des zweiten Gottes oder
    Der Spielzustand G gehört immer dem «aktiven» Spieler; die anderen liegen in G.oth (G.p2 = G.oth[0]).
    toP(k) macht Spieler k aktiv, so laufen alle Spieler-Funktionen unverändert für jeden. */
 const PK = "up god x y r hp maxHp speed armor dmgMul cdMul area magnet regen xpMul runeMul luck inv facing moving dirx diry walk weapons passives revives rerolls fate warT slamGod buffs healBud combos frenzyT kt lowFr passiveT healAcc hl chillT funkeT ymirT kroneCd pack shield shieldT bearT bearCd hasteT idunT heimT rootT sogT einT einh ravens vidar hurtT hurtFx atkT revived pid down revT bk bmx bmy sk gone psx psy mins soulN".split(" ");
-const COOP = { 1:{ hp:1, boss:1, cap:1, rate:1, xp:1 }, 2:{ hp:1.6, boss:1.8, cap:1.35, rate:1.45, xp:1.25 }, 3:{ hp:2.1, boss:2.6, cap:1.6, rate:1.85, xp:1.5 } };   // je mehr Spieler, desto mehr und stärkere Gegner; Erfahrung langsamer, weil alle wählen
+const COOP = { 1:{ hp:1, boss:1, cap:1, rate:1, xp:1 }, 2:{ hp:1.6, boss:1.8, cap:1.35, rate:1.45, xp:1.25 }, 3:{ hp:2.3, boss:2.9, cap:1.65, rate:1.95, xp:1.5 } };   // je mehr Spieler, desto mehr und stärkere Gegner; Erfahrung langsamer, weil alle wählen
 const MAXP_NET = 3, PCOLS = ["#f2c14e","#7fd8ff","#c79cff"];         // höchstens drei Spieler online; Farbe je Spieler
 const REV_R = 70, REV_T = 3;                                       // Wiederbeleben: so nah und so lange danebenstehen
 function swapP(j=0){ const o=G.oth[j]; for(const k of PK){ const v=G[k]; G[k]=o[k]; o[k]=v; } }
@@ -2207,7 +2207,8 @@ function frame(now){
   requestAnimationFrame(frame);
   let dt=(now-lastT)/1000; lastT=now; if(dt>.25) dt=.25;
   fpsAcc+=dt; fpsN++; if(fpsAcc>=1){ fps=fpsN/fpsAcc; fpsAcc=0; fpsN=0;
-    if(state==="play"){ if(fps<46){ lowT++; highT=0; if(lowT>=2){ QUAL=Math.max(.45,QUAL-.15); lowT=0; } } else if(fps>57){ highT++; lowT=0; if(highT>=4){ QUAL=Math.min(1,QUAL+.1); highT=0; } } } }
+    if(state==="play"){ if(fps<46){ lowT++; highT=0; if(lowT>=2){ QUAL=Math.max(.45,QUAL-.15); lowT=0; } } else if(fps>57){ highT++; lowT=0; if(highT>=4){ QUAL=Math.min(1,QUAL+.1); highT=0; } }
+      const r=QUAL<.6?.75:QUAL>.8?1:RSC; if(r!==RSC && (devicePixelRatio||1)>1){ RSC=r; resize(); } } }
   if(state==="play" && NET.guest){ if(G) guestTick(dt); }
   else if(state==="play"){
     acc+=dt; let steps=0;

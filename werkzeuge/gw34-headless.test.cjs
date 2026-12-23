@@ -53,7 +53,7 @@ test('Clover raises every owned skill by one, with max caps', () => {
 
 test('All-capped fallback grants one soul level and keeps fate level-up rules', () => {
   const xpSource = script.match(/const xpNeed = l => [^;]+;/)[0];
-  const c = context(`${xpSource}\n${fnSource('grantCoinSoulLevel')}`);
+  const c = context(`${script.match(/const LV_SLOW = [^;]+;/)[0]}\n${xpSource}\n${fnSource('grantCoinSoulLevel')}`);
   const run = { xp: 12, xpNeed: 100, level: 8, pendingLv: 0, pendingFate: 0 };
   c.grantCoinSoulLevel(run);
   assert.deepEqual(JSON.parse(JSON.stringify(run)), { xp: 0, xpNeed: 109, level: 9, pendingLv: 1, pendingFate: 1 });
@@ -62,7 +62,7 @@ test('All-capped fallback grants one soul level and keeps fate level-up rules', 
 test('Skull calls the normal game-over flow', () => {
   let ref;
   const c = context(fnSource('resolveCoinFlip'), {
-    G: { wave: 10 }, state: 'coin', BOT: { on: false },
+    G: { wave: 10 }, state: 'coin', BOT: { on: false }, NET: { host: false, inRound: false, on: false }, sfx() {}, flipShow() {}, PL1: () => null, allP: f => f(),
     $: () => ({ classList: { add() {}, remove() {} } }), hide: () => {},
     setTimeout: fn => fn(), gameOver: () => { ref.state = 'over'; },
   });

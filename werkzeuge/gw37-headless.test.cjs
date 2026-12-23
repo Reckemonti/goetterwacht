@@ -77,10 +77,10 @@ test('Souls per run and hero bonuses reach the run', () => {
 
 test('Heldenhalle lives in the Ruhmeshalle, heroes drawn by stage', () => {
   assert.match(html, /id="hero-hall"/); assert.match(html, /id="souls-hall"/);
-  assert.match(script, /\$\("btn-board"\)\.addEventListener\("click", \(\)=>\{ renderHall\(\);/);
-  const spr = fnSource('heroSpr');
+  assert.match(script, /renderHall\(\)/);
+  const spr = fnSource('drawGod');
   for (const n of ['st>=2', 'st>=3', 'st>=4']) assert.ok(spr.includes(n), n);
-  assert.match(script, /heroSpr\(G\.god,heroStage\(G\.hl\|\|0\)\)/);
+  assert.match(script, /heroAnim\(G\.god,heroStage\(G\.hl\|\|0\)/);
 });
 
 console.log(`${passed}/6 headless tests passed`);

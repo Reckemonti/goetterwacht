@@ -15,7 +15,7 @@ const [dl]=await Promise.all([p.waitForEvent('download'), (async()=>{ await p.ta
 ok('json save', JSON.parse(require('fs').readFileSync('qa.json','utf8')).runenschmiede.hp===1); ok('json save ice', JSON.parse(require('fs').readFileSync('qa.json','utf8')).eispfad.pelz===true);
 await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(300); await p.tap('#btn-save'); await p.setInputFiles('#load-file','qa.json'); await p.waitForTimeout(200); await p.tap('#btn-load'); await p.waitForTimeout(200); await p.tap('#btn-saveback');
 ok('json load', (await p.evaluate(()=>__gw.meta.runes>=0)) && (await p.evaluate(()=>__gw.meta.up.hp===1))); ok('json load ice', await p.evaluate(()=>!!__gw.meta.ice.pelz));
-await p.evaluate(()=>{ __gw.meta.souls=200; }); await p.tap('#btn-hall'); ok('hero hall', (await p.$$('#hero-hall .card')).length===3); await p.tap('[data-hero-up=skadi]'); ok('hero level up', await p.evaluate(()=>__gw.heroLv('skadi')===1 && __gw.meta.souls===160)); ok('hero msg', (await p.textContent('#hero-msg')).includes('Skadi')); await p.screenshot({path:'qa_hall.png'}); await p.tap('#btn-hallback');
+await p.evaluate(()=>{ __gw.meta.souls=200; }); await p.tap('#btn-hall'); ok('hero hall', (await p.$$('#hero-hall .card')).length===4); await p.tap('[data-hero-up=skadi]'); ok('hero level up', await p.evaluate(()=>__gw.heroLv('skadi')===1 && __gw.meta.souls===160)); ok('hero msg', (await p.textContent('#hero-msg')).includes('Skadi')); await p.screenshot({path:'qa_hall.png'}); await p.tap('#btn-hallback');
 await p.tap('#btn-ach'); ok('achievements', (await p.$$('#ach-list .card')).length===16); await p.tap('#btn-achback');
 await p.tap('#btn-solo'); ok('world choice', !(await p.isHidden('#ov-worlds'))); ok('Niflheim locked', await p.isDisabled('[data-world=eis]')); ok('Koop open', await p.evaluate(()=>!document.getElementById('btn-koop').disabled));
 await p.tap('[data-world=mittgard]'); ok('hero choice', !(await p.isHidden('#ov-heroes')));
@@ -40,7 +40,7 @@ ok('koop step player 1', (await p.textContent('#heroes-sub')).includes('Spieler 
 await p.tap('[data-god=ulfr]'); await p.tap('#btn-start'); ok('koop step player 2', (await p.textContent('#heroes-sub')).includes('Spieler 2') && (await p.textContent('#btn-start')).includes('Ragnarök'));
 await p.tap('[data-god=skadi]'); await p.tap('#btn-start'); await p.waitForTimeout(1200);
 ok('koop running', await p.evaluate(()=>__gw.state==='play' && __gw.G.coop && __gw.PL1().god==='ulfr' && __gw.PL2().god==='skadi'));
-ok('two HP bars', !(await p.isHidden('#hp2')) && (await p.textContent('#hp2text')).includes('Skadi') && (await p.textContent('#hptext')).includes('Ulfr'));
+ok('two HP bars', !(await p.isHidden('#mates')) && (await p.textContent('#mates')).includes('Skadi') && (await p.textContent('#hptext')).includes('Ulfr'));
 ok('two weapon rows', (await p.$$('#weapons .pltag')).length===2);
 await p.evaluate(()=>{ __gw.PL1().inv=99; __gw.PL2().inv=99; });
 const x0=await p.evaluate(()=>[__gw.PL1().x,__gw.PL2().x]);
@@ -52,7 +52,7 @@ await p.screenshot({path:'qa_koop.png'});
 await p.evaluate(()=>{ __gw.G.pendingLv=1; }); await p.waitForTimeout(400); ok('cards player 1', (await p.textContent('#level-title')).includes('Spieler 1')); await p.tap('#cards .card'); await p.waitForTimeout(400);
 ok('cards player 2', (await p.textContent('#level-title')).includes('Spieler 2')); await p.tap('#cards .card'); await p.waitForTimeout(300);
 ok('both picked', await p.evaluate(()=>__gw.state==='play' && __gw.G.pendingLv===0 && __gw.G.pid===0));
-await p.evaluate(()=>__gw.down(1)); await p.waitForTimeout(300); ok('player 2 down, game goes on', await p.evaluate(()=>__gw.state==='play' && __gw.PL2().down) && (await p.textContent('#hp2lv')).includes('Boden'));
+await p.evaluate(()=>__gw.down(1)); await p.waitForTimeout(300); ok('player 2 down, game goes on', await p.evaluate(()=>__gw.state==='play' && __gw.PL2().down) && (await p.textContent('#mates')).includes('Boden'));
 await p.evaluate(()=>{ const a=__gw.PL1(), b=__gw.PL2(); a.x=b.x+20; a.y=b.y; a.inv=99; }); await p.waitForTimeout(3800);
 ok('revived', await p.evaluate(()=>!__gw.PL2().down && __gw.PL2().hp>0)); await p.screenshot({path:'qa_koop_revive.png'});
 const best0=await p.evaluate(()=>JSON.stringify(__gw.meta.best));
