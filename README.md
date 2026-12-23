@@ -5,7 +5,7 @@ Nordisches Wellen-Überlebensspiel im Browser. Eine einzige HTML-Datei, keine In
 **Spielen:** https://reckemonti.github.io/goetterwacht/  (aufs Handy: «Zum Home-Bildschirm»)
 
 ## Spielprinzip
-- 3 Götter mit eigenem Fokus: **Donar** (Donnerschlag, Donnerhämmer mit Kettenblitz, Blitze), **Ulfr** (Axtschwung, kreisende Äxte, Wurfäxte, Blutrausch, Kriegsschrei), **Skadi** (Speerstoss, Eisspeere, Wurfspeere, Frostbiss)
+- 4 Götter mit eigenem Fokus: **Donar** (Donnerschlag, Donnerhämmer mit Kettenblitz, Blitze), **Ulfr** (Axtschwung, kreisende Äxte, Wurfäxte, Blutrausch, Kriegsschrei), **Skadi** (Speerstoss, Eisspeere, Wurfspeere, Frostbiss), **Hel** (Totenbeschwörerin: Seelenernte mit der Sense, gefallene Gegner stehen als Skelette auf, Totenheer, Seelenfeuer, Ulti «Helheim öffnet sich»)
 - Gemeinsam: Walküren-Schar, Walküren-Zirkel, Rollende Fässer, Runenkreis, Göttlicher Einschlag (Ulti je nach Gott)
 - Verschmelzungen, Kombos, Stufe-5-Erwachen, Schicksalswurf alle 9 Stufen (Segen und Flüche)
 - Wellen mit Fäulnis-Stufen, Elite-Gegnern, Wolfshorden, Bogenschützen, bis zu 5 Bossen gleichzeitig
@@ -19,7 +19,7 @@ Nordisches Wellen-Überlebensspiel im Browser. Eine einzige HTML-Datei, keine In
 - **Runenschmiede pro Held:** Jeder Gott hat seine eigene Schmiede. Nach der Heldenwahl «Runenschmiede <Held>» oder gleich starten, im Koop für beide Spieler.
 - **Spielstände:** Unter «Spielstand» gibt es drei Plätze (zum Beispiel für verschiedene Spieler), jeder lässt sich löschen (zweimal tippen).
 - **Gaben wählen:** Schalter im Spiel unten rechts über der Karte («Gaben: Kampf / Pause / Auto») mit drei Stellungen: «im Kampf wählen» (das Spiel läuft weiter, Knopf «✦ Gabe wählen», auch solo), «Spiel hält an» oder «automatisch» für alle, die nur kämpfen wollen. Ab Stufe 15 gibt es seltener neue Gaben, dafür je +3 % Schaden
-- **Online-Koop mit Link:** «Koop» → «Online mit Link», Welt und Gott wählen, Link schicken; der Mitspieler öffnet ihn auf seinem eigenen Handy oder PC, nimmt einen anderen Gott, und ihr kämpft zusammen auf derselben Karte. Jeder kann frei laufen, ein Pfeil zeigt, wo der andere ist. Neue Gaben warten hinter dem Knopf «✦ Gabe wählen», das Spiel hält nicht an Bricht die Verbindung ab, steigt der Mitspieler mit dem gleichen Link wieder in die laufende Runde ein.
+- **Online-Koop für 2 bis 3 Spieler:** «Koop» → «Online mit Link», Welt wählen, dann öffnet sich die **Lobby** mit dem Link. Dort sieht jeder alle Spieler, gibt seinen Namen ein, wählt einen freien Gott und tippt auf «Bereit»; der Gastgeber startet. Jeder kann frei laufen und wählt seine Gaben selbst. Schicksalswürfe, Pausen und Meldungen sehen alle, über die Todesmünze wird abgestimmt (Mehrheit, 15 Sekunden). Zahl und Stärke der Gegner richten sich nach der Spielerzahl. Wer die Verbindung verliert, kommt mit dem gleichen Link zurück.
 - **Koop zu zweit an einem Gerät:** gemeinsame Wellen, jeder mit eigenem Gott, eigener Lebensleiste und eigenen Waffen; abwechselnd Karten wählen; wer fällt, wird vom anderen wiederbelebt (3 Sekunden danebenstehen); vorbei erst, wenn beide liegen. Gegner sind zu zweit zahlreicher und zäher
 - 16 Erfolge, Schadens-Statistik, eigene Musik (Start, Kampf, Bosskampf), Vibration auf dem Handy
 
@@ -36,12 +36,14 @@ Automatisch im Browser. **⬇ Spielstand speichern** lädt eine JSON-Datei herun
 | `index.html` | Spielbare Version |
 | `quelle-claude-artifact.html` | Gleicher Code für die claude.ai-Version |
 | `manifest.webmanifest`, `icon-*.png` | App-Symbol für den Home-Bildschirm |
-| `werkzeuge/build.sh` | Baut `index.html` aus dem Quellcode |
+| `werkzeuge/build.sh` | Baut `index.html` aus `quelle-claude-artifact.html` |
 | `werkzeuge/sim.js` | Autopilot-Simulation fürs Balancing (`node sim.js <html-datei\|-> <runden> <maxWelle> [schmiede-json\|-] [h\|-] [eis: all\|json\|-]`, mit `PW_CHANNEL=msedge` für das installierte Edge, `WORLD=eis` für Niflheim, `HERO=0..10` für die Heldenstufe, `COOP=1` für zwei Bots zusammen, `SEED=<zahl>` für wiederholbare Läufe) |
 | `werkzeuge/qa.js` | Klick-Test aller Menüs auf Handygrösse, inklusive Koop |
 | `werkzeuge/online-wieder.js` | Online-Koop: Spieler 1 kurz offline, Gast kommt trotzdem rein (braucht Internet) |
 | `werkzeuge/online-qa.js` | Online-Koop-Test mit zwei Fenstern (ohne Internet; `NETZ=echt` über PeerJS) |
 | `werkzeuge/online-zurueck.js` | Online-Test: der Gast verliert mitten in der Runde die Verbindung und steigt mit dem gleichen Link wieder ein (`NETZ=echt` für echtes Netz) |
+| `werkzeuge/online-3spieler.js` | Online-Test mit drei Spielern: Lobby, Schicksal, Todesmünze, Pause, Abbruch, Ende (`PEERJS=ordner` prüft echtes WebRTC mit eigenem Vermittler) |
+| `werkzeuge/online-ruckeln.js` | Misst über eine absichtlich schlechte Leitung, wie flüssig das Bild beim Mitspieler ist (auch für alte Versionen zum Vergleich) |
 | `STATUS.md` | Stand und Änderungen |
 | `PLAN.md` | Offene Aufgaben (GW-1 bis GW-8) und Routine-Entscheide |
 | `werkzeuge/gw34-headless.test.cjs` | Test Münzwurf und Credit (`node werkzeuge/gw34-headless.test.cjs`) |

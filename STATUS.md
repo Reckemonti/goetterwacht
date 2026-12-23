@@ -1,8 +1,16 @@
 # Status
 
-Stand: 08.11.2026, Version 52
+Stand: 23.12.2026, Version 53
 
 ## Zuletzt geändert
+- Version 53 (Claude, Wünsche Nico: Animationen, Meldungen für alle, 3 Spieler, Lobby, Ruckeln, vierte Figur):
+  - **Online neu gebaut:** Bewegung läuft über einen schnellen Kanal, der verlorene Pakete überspringt; der Gast zeigt sie zeitlich geglättet, seine eigene Figur bewegt er selbst. Messung mit `online-ruckeln.js` (60 ms plus 0–40 ms Schwankung je Richtung, 3 % Verlust, je 1 Lauf, 8 s): Ruck der Gegner beim Gast 43 % → 3 % (Gastgeber selbst 1–2 %). Unter Last (Welle 18, rund 600 Gegner, ohne Grafikkarte) 53 % → 44 %, dort bremst vor allem die Rechenleistung.
+  - **Bis 3 Spieler, Lobby** mit Namen, Götterwahl, «Bereit»; Gegnerzahl, Leben und Bosse je Spielerzahl (`COOP`), sinkt wieder, wenn jemand weg ist.
+  - **Für alle sichtbar:** Schicksalswurf (alle bestätigen, höchstens 11 s), Todesmünze mit Abstimmung (Mehrheit, 15 s, Gleichstand = nein), Pause mit Name, Meldungsliste.
+  - **Hel, Herrin der Toten:** eigene Waffen, Verschmelzungen, Eigenschaft, Ulti, Heldengrade und Bilder wie die anderen.
+  - **Bewegte Figuren** für Helden, Gegner und Bosse, weichere Effekte; schwache Geräte zeichnen automatisch etwas gröber.
+  - Simulation (Mensch-Modus, 2–3 Läufe): solo Donar 10.0, Hel 10.7; zu zweit 11–12; zu dritt 11.5–12 Wellen (Gegner für drei Spieler dafür leicht verstärkt).
+  - Versionen 52 und 53 können nicht zusammen online spielen (das Spiel sagt es und bietet Neuladen an).
 - Version 52 (Claude, Wunsch Nico «Donar ein Ticken stärker»): Donar Leben 150 → 165, Donnerschlag lädt schneller (ct 1.08–.78 → .96–.74) und +2 Schaden je Stufe. Simulation (4 Läufe, SEED 7): Donar 7.3 → 8.5 Wellen (Läufe 9,9,7,9, kein früher Tod mehr), Ulfr 10.5, Skadi 10.0.
 - Version 51 (Claude mit Agent, Wünsche Nico und UX-Prüfung «unübersichtlich»):
   - **Skadi:** Grundangriff «Frostschlag» ist ein normaler Kreis wie bei Donar/Ulfr (Radius 80–124, bremst). Eisstern-Speere entfernt. Eissplitter bleiben. Simulation: Skadi 8.8, Ulfr 10.5, Donar 7.3 Wellen.
@@ -96,8 +104,7 @@ Stand: 08.11.2026, Version 52
 - Version 38, Koop ohne Schmiede (2 Bots, je 2 Läufe, gleicher Gott zweimal): Donar Welle 11/9, Ulfr 11/11, Skadi 7/9; Solo im gleichen Lauf Ø 9.5 / 9.5 / 8.5. Zu zweit also etwa gleich schwer, die Bots helfen sich nur beim Wiederbeleben.
 
 ## Offen
-- Koop von Nico zu zweit testen lassen (Tempo der Gegner, Wiederbeleben 3 s, Zoom)
-- Online-Koop v40 nochmals mit zwei echten Geräten testen: Karten-Leiste auf dem Handy, Herzschlag (Handy im Mobilfunk: manche Netze lassen direkte WebRTC-Verbindungen nicht zu; dann WLAN nehmen)
+- Version 53 mit echten Geräten zu dritt testen: WLAN, Mobilfunk (Umweg-Server), schwaches Handy. Bisher nur auf einem Rechner geprüft, auch mit echtem WebRTC.
 - Im claude.ai-Artifact geht Online-Koop vermutlich nicht (Netzwerksperre); der Link führt immer auf GitHub Pages
 - Balancing nach Spieltests von Nico feinjustieren
-- Ideen: vierter Gott, Musik, Endlos-Phase, weitere Kombos
+- Ideen: Musik, Endlos-Phase, weitere Kombos
