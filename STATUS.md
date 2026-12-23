@@ -1,8 +1,14 @@
 # Status
 
-Stand: 23.12.2026, Version 53
+Stand: 23.12.2026, Version 54
 
 ## Zuletzt geändert
+- Version 54 (Claude, Wunsch Nico: Töne und Musik besser):
+  - **Klangwerkstatt:** 40 Töne und 13 Instrumente (Leier, Horn, Chor, Streicher, Flöte, Trommeln, Glocken ...) werden beim Laden in kleinen Häppchen berechnet (rund 1 s Rechenzeit am PC, keine Dateien) und danach nur abgespielt. Halle, Begrenzer gegen Übersteuern.
+  - **Töne:** eigener Klang je Waffe und Gott, bis 4 Varianten je Ton, links/rechts und Entfernung hörbar, neu u. a. Tod von Gegnern, Schildblock, Bossgebrüll, Wolfsgeheul, Herzschlag bei wenig Leben, Knöpfe, Würfel, Münze.
+  - **Musik:** Menü, Midgard, Niflheim (neu) und Boss mit 3 bis 5 Teilen zu 8 Takten; im Kampf kommen mit der Gefahr Instrumente dazu; Hornruf vor dem Boss, Siegesruf, Klagelied. Bei grossen Schlägen weicht die Musik kurz zurück.
+  - Online schickt der Gastgeber Ton und Ort (`NET.snd`, Einträge `[name,x,y]`, `!ruf`, `?stück`). Versionen 53 und 54 können nicht zusammen online spielen.
+  - Gemessen, nicht gehört: Pegel, Tonhöhe, Übersteuern, Rechenlast (Boss 14 % eines Kerns im Testrechner). Klangurteil liegt bei Nico. Regler: `MVOL` (alles), `SB.gain` (Töne), `THEMES.*.vol` (Stücke), `MIX` (Instrumente).
 - Version 53 (Claude, Wünsche Nico: Animationen, Meldungen für alle, 3 Spieler, Lobby, Ruckeln, vierte Figur):
   - **Online neu gebaut:** Bewegung läuft über einen schnellen Kanal, der verlorene Pakete überspringt; der Gast zeigt sie zeitlich geglättet, seine eigene Figur bewegt er selbst. Messung mit `online-ruckeln.js` (60 ms plus 0–40 ms Schwankung je Richtung, 3 % Verlust, je 1 Lauf, 8 s): Ruck der Gegner beim Gast 43 % → 3 % (Gastgeber selbst 1–2 %). Unter Last (Welle 18, rund 600 Gegner, ohne Grafikkarte) 53 % → 44 %, dort bremst vor allem die Rechenleistung.
   - **Bis 3 Spieler, Lobby** mit Namen, Götterwahl, «Bereit»; Gegnerzahl, Leben und Bosse je Spielerzahl (`COOP`), sinkt wieder, wenn jemand weg ist.
@@ -104,7 +110,8 @@ Stand: 23.12.2026, Version 53
 - Version 38, Koop ohne Schmiede (2 Bots, je 2 Läufe, gleicher Gott zweimal): Donar Welle 11/9, Ulfr 11/11, Skadi 7/9; Solo im gleichen Lauf Ø 9.5 / 9.5 / 8.5. Zu zweit also etwa gleich schwer, die Bots helfen sich nur beim Wiederbeleben.
 
 ## Offen
+- Version 54 anhören (Kopfhörer und Handylautsprecher): Lautstärke, Töne, die nerven?
 - Version 53 mit echten Geräten zu dritt testen: WLAN, Mobilfunk (Umweg-Server), schwaches Handy. Bisher nur auf einem Rechner geprüft, auch mit echtem WebRTC.
 - Im claude.ai-Artifact geht Online-Koop vermutlich nicht (Netzwerksperre); der Link führt immer auf GitHub Pages
 - Balancing nach Spieltests von Nico feinjustieren
-- Ideen: Musik, Endlos-Phase, weitere Kombos
+- Ideen: Endlos-Phase, weitere Kombos

@@ -43,6 +43,9 @@ const pos=await Promise.all(all.map(p=>p.evaluate(()=>[0,1,2].map(i=>[__gw.PLk(i
 ok('Gegner bei allen sichtbar', await every(all,()=>__gw.alive()>5)); await W(2500); await pic(h,'runde_gastgeber'); await pic(g,'runde_handy'); await pic(k,'runde_hel');
 const cmp=await Promise.all([h,k].map(p=>p.evaluate(()=>[__gw.G.wave,__gw.G.kills,__gw.G.level,[0,1,2].map(i=>Object.keys(__gw.PLk(i).weapons).join())]))); ok('Welle, Waffen gleich; Kills nah', cmp[0][0]===cmp[1][0] && JSON.stringify(cmp[0][3])===JSON.stringify(cmp[1][3]) && Math.abs(cmp[0][1]-cmp[1][1])<25);
 ok('Beute kommt an', await until(k,()=>__gw.GM.some(g=>g.on)));
+// Töne (Version 54): Mitspieler hören Treffer und Bossmusik vom Gastgeber
+ok('Kampftöne bei beiden Gästen', await every([g,k],()=>__gw.lastSfx.hit>0 || __gw.lastSfx.kill>0 || !__gw.ac())); console.log('     Gast hört:',await g.evaluate(()=>__gw.ac()?Object.keys(__gw.lastSfx).join(' '):'kein Ton im Testbrowser'));
+await h.evaluate(()=>{ __gw.NET.snd.push(['?boss'],['!call']); }); ok('Bossstück bei beiden Gästen', await every([g,k],()=>__gw.MUS.want==='boss')); await h.evaluate(()=>{ __gw.NET.snd.push(['?battle']); }); ok('danach wieder Kampfstück', await every([g,k],()=>__gw.MUS.want==='battle'));
 // Karten
 await h.evaluate(()=>{ __gw.G.pendingLv=1; }); ok('alle drei bekommen eine Gabe', await every(all,()=>!document.getElementById('livebtn').hidden)); await g.click('#livebtn'); await g.click('#cards .card'); ok('Wahl gemeldet, alle sehen sie', await every(all,()=>document.getElementById('feed').textContent.includes('Ben:')));
 await k.click('#livebtn'); await k.click('#cards .card'); await h.click('#livebtn'); await h.click('#cards .card');

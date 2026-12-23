@@ -1119,7 +1119,7 @@ meta.heroLv = cleanHeroes(meta.heroLv); meta.souls = Math.max(0, Math.floor(meta
    Alle Klänge werden beim Laden einmal berechnet (keine Dateien) und danach nur noch abgespielt. Das klingt voller als
    einzelne Oszillatoren und braucht im Kampf viel weniger Rechenleistung.
    Weg: Töne und Musik -> eigene Regler -> Begrenzer (nichts übersteuert) -> Lautsprecher. Bei grossen Schlägen weicht die Musik kurz zurück. */
-const ASR = 32000, MVOL = .85;
+const ASR = 32000, MVOL = .45;
 let AC=null, master=null, SB=null, SR=null; const lastSfx={}, WAVB={}, WAVD={}; let voices=0, LIM=null;
 const mf = m => 440*Math.pow(2,(m-69)/12), nBuf = d => new Float32Array(Math.ceil(d*ASR)), rr=(a,b)=>a+Math.random()*(b-a);
 // ---- Bausteine: Rauschen durch ein Filter, Ton mit fallender Höhe, klingender Körper, Stimme
@@ -1207,7 +1207,7 @@ function wavQueue(){ let i=0; const idle=window.requestIdleCallback||(f=>setTime
 /* ---- Mischpult */
 function audioGraph(){
   const lim=AC.createDynamicsCompressor(); lim.threshold.value=-9; lim.knee.value=8; lim.ratio.value=9; lim.attack.value=.003; lim.release.value=.18; lim.connect(AC.destination); LIM=lim;
-  master=AC.createGain(); master.gain.value=meta.sound?MVOL:0; master.connect(lim); SB=AC.createGain(); SB.gain.value=1; SB.connect(master);
+  master=AC.createGain(); master.gain.value=meta.sound?MVOL:0; master.connect(lim); SB=AC.createGain(); SB.gain.value=.68; SB.connect(master);
   const HR=AC.sampleRate, len=HR*2.3|0, ir=AC.createBuffer(2,len,HR);   // Halle: dichter Nachhall, der nach hinten dunkler wird
   for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); let l=0; for(let i=0;i<len;i++){ const x=i/len; l+=((Math.random()*2-1)-l)*(.75-.6*Math.sqrt(x)); d[i]=l*Math.pow(1-x,3.2)*(i<500?i/500:1); } for(const t of [.013,.021,.034,.049]) d[(t*(ch?1.13:1)*HR)|0]+=.5; }
   SR=AC.createConvolver(); SR.buffer=ir; const wet=AC.createGain(); wet.gain.value=.55; SR.connect(wet); wet.connect(master);

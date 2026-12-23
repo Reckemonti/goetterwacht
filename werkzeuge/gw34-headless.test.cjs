@@ -62,7 +62,7 @@ test('All-capped fallback grants one soul level and keeps fate level-up rules', 
 test('Skull calls the normal game-over flow', () => {
   let ref;
   const c = context(fnSource('resolveCoinFlip'), {
-    G: { wave: 10 }, state: 'coin', BOT: { on: false }, NET: { host: false, inRound: false, on: false }, sfx() {}, flipShow() {}, PL1: () => null, allP: f => f(),
+    G: { wave: 10 }, state: 'coin', BOT: { on: false }, NET: { host: false, inRound: false, on: false }, sfx() {}, ui() {}, flipShow() {}, PL1: () => null, allP: f => f(),
     $: () => ({ classList: { add() {}, remove() {} } }), hide: () => {},
     setTimeout: fn => fn(), gameOver: () => { ref.state = 'over'; },
   });

@@ -21,7 +21,7 @@ Nordisches Wellen-Überlebensspiel im Browser. Eine einzige HTML-Datei, keine In
 - **Gaben wählen:** Schalter im Spiel unten rechts über der Karte («Gaben: Kampf / Pause / Auto») mit drei Stellungen: «im Kampf wählen» (das Spiel läuft weiter, Knopf «✦ Gabe wählen», auch solo), «Spiel hält an» oder «automatisch» für alle, die nur kämpfen wollen. Ab Stufe 15 gibt es seltener neue Gaben, dafür je +3 % Schaden
 - **Online-Koop für 2 bis 3 Spieler:** «Koop» → «Online mit Link», Welt wählen, dann öffnet sich die **Lobby** mit dem Link. Dort sieht jeder alle Spieler, gibt seinen Namen ein, wählt einen freien Gott und tippt auf «Bereit»; der Gastgeber startet. Jeder kann frei laufen und wählt seine Gaben selbst. Schicksalswürfe, Pausen und Meldungen sehen alle, über die Todesmünze wird abgestimmt (Mehrheit, 15 Sekunden). Zahl und Stärke der Gegner richten sich nach der Spielerzahl. Wer die Verbindung verliert, kommt mit dem gleichen Link zurück.
 - **Koop zu zweit an einem Gerät:** gemeinsame Wellen, jeder mit eigenem Gott, eigener Lebensleiste und eigenen Waffen; abwechselnd Karten wählen; wer fällt, wird vom anderen wiederbelebt (3 Sekunden danebenstehen); vorbei erst, wenn beide liegen. Gegner sind zu zweit zahlreicher und zäher
-- 16 Erfolge, Schadens-Statistik, eigene Musik (Start, Kampf, Bosskampf), Vibration auf dem Handy
+- 16 Erfolge, Schadens-Statistik, eigene Musik (Menü, Kampf in Midgard, Kampf in Niflheim, Boss; wächst mit der Gefahr), 40 eigene Töne mit Richtung und Entfernung, Vibration auf dem Handy
 
 ## Steuerung
 PC: `W` `A` `S` `D` oder Pfeiltasten, `Esc` Pause. Handy: Daumen aufs Feld und ziehen.
@@ -42,6 +42,7 @@ Automatisch im Browser. **⬇ Spielstand speichern** lädt eine JSON-Datei herun
 | `werkzeuge/online-wieder.js` | Online-Koop: Spieler 1 kurz offline, Gast kommt trotzdem rein (braucht Internet) |
 | `werkzeuge/online-qa.js` | Online-Koop-Test mit zwei Fenstern (ohne Internet; `NETZ=echt` über PeerJS) |
 | `werkzeuge/online-zurueck.js` | Online-Test: der Gast verliert mitten in der Runde die Verbindung und steigt mit dem gleichen Link wieder ein (`NETZ=echt` für echtes Netz) |
+| `werkzeuge/ton-test.js` | Ton-Test: alle Klänge vorhanden, hörbar, nicht übersteuert; Musikwechsel im echten Spiel |
 | `werkzeuge/online-3spieler.js` | Online-Test mit drei Spielern: Lobby, Schicksal, Todesmünze, Pause, Abbruch, Ende (`PEERJS=ordner` prüft echtes WebRTC mit eigenem Vermittler) |
 | `werkzeuge/online-ruckeln.js` | Misst über eine absichtlich schlechte Leitung, wie flüssig das Bild beim Mitspieler ist (auch für alte Versionen zum Vergleich) |
 | `STATUS.md` | Stand und Änderungen |
