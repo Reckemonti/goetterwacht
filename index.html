@@ -124,6 +124,17 @@ h2.t{font-family:var(--font-display);font-weight:800;letter-spacing:.06em;margin
 .god .st{display:flex;gap:12px;font-size:13px;color:var(--mute);flex-wrap:wrap}
 .god .st b{color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lobby-link{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;color:var(--mute);font:500 14px/1 inherit;padding:12px;width:min(340px,54vw)}#lobby-main{width:100%;display:grid;gap:14px;justify-items:center}#lobby-main[hidden]{display:none}
+.lslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.lslot{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;text-align:left;min-height:108px;transition:border-color .2s,box-shadow .2s}
+.lslot.ok{border-color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 22%,transparent)}.lslot.empty{opacity:.6;border-style:dashed}
+.lslot canvas{width:84px;height:84px}.lslot h4{margin:0;font-size:18px;color:var(--c);overflow:hidden;text-overflow:ellipsis}.lslot h4 small{color:var(--mute);font-weight:500}.lslot p{margin:3px 0 6px;font-size:14px;color:#c9d3e0}
+.lwait{width:84px;height:84px;display:grid;place-items:center;font-family:var(--font-rune);font-size:36px;color:var(--mute);animation:lwait 1.8s ease-in-out infinite}@keyframes lwait{50%{opacity:.25}}
+.lst{font-size:13px;font-weight:700;color:var(--mute)}.lslot.ok .lst{color:var(--c)}.lping{font-size:12px;color:var(--mute)}
+.lname{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--mute)}.lname input{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 17px/1 inherit;padding:9px 12px;width:180px}
+.lgods{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.lgod{width:118px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;display:grid;justify-items:center;gap:2px}.lgod canvas{width:56px;height:56px}.lgod b{color:var(--c);font-size:16px}.lgod small{font-size:11px;color:var(--mute)}.lgod.sel{border-color:var(--c);box-shadow:0 0 20px color-mix(in srgb,var(--c) 30%,transparent)}.lgod:disabled{opacity:.4}
+.votes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.votes[hidden]{display:none}.votes span{border:1px solid var(--c);border-radius:999px;padding:4px 12px;font-size:15px}.votes .yes{background:rgba(89,227,154,.2)}.votes .no{background:rgba(255,77,61,.2)}.votes small{color:var(--mute)}.btn.voted{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:820px){.lslots{grid-template-columns:1fr}.lslot{min-height:0;padding:8px;grid-template-columns:60px minmax(0,1fr)}.lslot canvas,.lwait{width:60px;height:60px}.lgod{width:76px}.lgod small{display:none}}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.slot{text-align:left;border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:10px 12px;color:inherit;font:inherit}.slot b{display:block;font-size:16px;margin-bottom:3px}.slot span{font-size:12px;opacity:.8}.slot.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.slot.on b{color:var(--gold)}
 .btn.danger{border-color:#c0503a;color:#ff9a84}.btn.danger.sure{background:#7a2416;color:#fff}
 .shop-gods{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.shop-gods button{border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:6px 14px;color:inherit;font:600 14px/1 inherit}.shop-gods button.on{border-color:var(--c,var(--gold));color:var(--c,var(--gold));box-shadow:0 0 0 1px var(--c,var(--gold)) inset}
@@ -257,10 +268,10 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
   <div class="ov-in">
     <div class="runes" aria-hidden="true">ᚷᛟᛏᛏᛖᚱᚹᚨᚲᚺᛏ</div>
     <div class="logo">Götterwacht</div>
-    <div class="ver" id="ver">Version 52</div>
+    <div class="ver" id="ver">Version 53</div>
     <div class="hint" id="credit">Made by a Legend NMO</div>
     <div class="sub">Überlebe die Wellen. Erobere die Welten.</div>
-    <div class="row"><button class="btn gold big" id="btn-solo" type="button">Spiel starten · Solo</button><button class="btn big" id="btn-koop" type="button" title="Zu zweit an einem Gerät">Spiel starten · Koop</button></div>
+    <div class="row"><button class="btn gold big" id="btn-solo" type="button">Spiel starten · Solo</button><button class="btn big" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät">Spiel starten · Koop</button></div>
     <div class="row">
       <button class="btn" id="btn-shop" type="button">Runenschmiede <span class="runesTotal" id="runes-title"></span></button>
       <button class="btn" id="btn-hall" type="button">Helden <span class="runesTotal" id="souls-title"></span></button>
@@ -309,29 +320,36 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 <div class="ov" id="ov-fate" hidden><div class="ov-in"><div class="runes" aria-hidden="true">ᛈᛈᛈ</div><h2 class="t">Schicksalswurf</h2><div class="hint" id="fate-sub">Die Nornen werfen die Runen</div>
   <div class="dice" id="dice"><div class="die" id="die0">ᛈ</div><div class="die" id="die1">ᛈ</div></div>
   <div class="cards fate" id="fate-cards"></div>
-  <div class="row"><button class="btn gold" id="btn-fate" type="button" hidden>Annehmen</button></div></div></div>
+  <div class="row"><button class="btn gold" id="btn-fate" type="button" hidden>Annehmen</button></div><div class="hint" id="fate-ok" role="status"></div></div></div>
 <div class="ov" id="ov-coin" hidden><div class="ov-in">
   <div class="runes" aria-hidden="true">ᚦ</div><h2 class="t">Münzwurf mit dem Tod</h2>
   <div class="hint" id="coin-death">☠ Der Tod beobachtet dich schweigend.</div>
   <div class="coin-token" id="coin-token" aria-hidden="true">ᚱ</div>
   <div class="hint" id="coin-msg">Nimmst du das Risiko an? Totenkopf bedeutet den sofortigen Tod. Das Kleeblatt stärkt deine Gaben.</div>
+  <div class="votes" id="coin-votes" hidden></div>
   <div class="row"><button class="btn gold" id="btn-coin-yes" type="button">Münzwurf annehmen</button><button class="btn" id="btn-coin-no" type="button">Ablehnen</button></div>
 </div></div>
-<div class="ov" id="ov-pause" hidden><div class="ov-in"><h2 class="t">Pause</h2><div class="build" id="pause-build"></div>
+<div class="ov" id="ov-pause" hidden><div class="ov-in"><h2 class="t">Pause</h2><div class="hint" id="pause-by"></div><div class="build" id="pause-build"></div>
   <div class="row"><button class="btn gold" id="btn-resume" type="button">Weiter</button><button class="btn" id="btn-sound2" type="button">Ton: an</button><button class="btn" id="btn-music2" type="button">Musik: an</button><button class="btn" id="btn-quit" type="button">Aufgeben</button></div></div></div>
 
 <div class="ov" id="ov-koop" hidden><div class="ov-in">
   <div class="runes" aria-hidden="true">ᚷᛖᛗᛖᛁᚾ</div><h2 class="t">Koop</h2>
   <div class="row"><button class="btn gold big" id="btn-koop-net" type="button">Online mit Link</button><button class="btn big" id="btn-koop-local" type="button">Am gleichen Gerät</button></div>
-  <div class="hint">Online: Du wählst Welt und Gott und schickst den Link. Dein Mitspieler öffnet ihn auf seinem Handy oder PC und nimmt einen anderen Gott.</div>
-  <div class="hint">Am gleichen Gerät: Spieler 1 W A S D, Spieler 2 Pfeiltasten. Auf dem Handy linke und rechte Bildhälfte.</div>
+  <div class="hint">Online für 2 bis 3 Spieler: Du wählst die Welt und schickst den Link aus der Lobby. Dort sieht jeder, wer dabei ist, und wählt seinen Gott. Gestartet wird, wenn alle bereit sind.</div>
+  <div class="hint">Am gleichen Gerät für 2 Spieler: Spieler 1 W A S D, Spieler 2 Pfeiltasten. Auf dem Handy linke und rechte Bildhälfte.</div>
   <div class="row"><button class="btn" id="btn-koop-back" type="button">Hauptmenü</button></div>
 </div></div>
 <div class="ov" id="ov-lobby" hidden><div class="ov-in">
-  <div class="runes" aria-hidden="true">ᚷᛖᛗᛖᛁᚾ</div><h2 class="t" id="lobby-title">Online-Koop</h2>
+  <div class="runes" aria-hidden="true">ᚷᛖᛗᛖᛁᚾ</div><h2 class="t" id="lobby-title">Lobby</h2>
   <div class="hint" id="lobby-msg" role="status"></div>
-  <div class="row" id="lobby-linkrow" hidden><input class="lobby-link" id="lobby-link" readonly aria-label="Einladungslink"><button class="btn" id="btn-lobby-copy" type="button">Link kopieren</button><button class="btn" id="btn-lobby-share" type="button">Teilen</button></div>
-  <div class="row"><button class="btn gold big" id="btn-lobby-start" type="button" hidden>Ragnarök starten</button><button class="btn" id="btn-lobby-leave" type="button">Abbrechen</button><button class="btn" id="btn-reload" type="button" hidden>Seite neu laden</button></div>
+  <div id="lobby-main" hidden>
+    <div class="row" id="lobby-linkrow"><input class="lobby-link" id="lobby-link" readonly aria-label="Einladungslink"><button class="btn" id="btn-lobby-copy" type="button">Link kopieren</button><button class="btn" id="btn-lobby-share" type="button">Teilen</button></div>
+    <div class="lslots" id="lobby-slots"></div>
+    <label class="lname">Dein Name <input id="lobby-name" maxlength="14" autocomplete="off" placeholder="Name eingeben"></label>
+    <div class="lgods" id="lobby-gods"></div>
+    <div class="hint" id="lobby-world"></div>
+  </div>
+  <div class="row"><button class="btn gold big" id="btn-lobby-start" type="button" hidden>Ragnarök starten</button><button class="btn gold big" id="btn-lobby-ready" type="button" hidden>Bereit</button><button class="btn" id="btn-lobby-shop" type="button" hidden>Runenschmiede</button><button class="btn" id="btn-lobby-leave" type="button">Abbrechen</button><button class="btn" id="btn-reload" type="button" hidden>Seite neu laden</button></div>
 </div></div>
 <div class="ov" id="ov-wait" hidden><div class="ov-in"><h2 class="t" id="wait-title">Kurz warten</h2><div class="hint" id="wait-msg" role="status"></div>
   <div class="row"><button class="btn gold" id="btn-wait-resume" type="button" hidden>Weiter</button><button class="btn" id="btn-wait-leave" type="button">Runde verlassen</button></div></div></div>
@@ -347,7 +365,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
   <div class="hint" id="o-record"></div>
   <div class="panel" id="o-dmgwrap"><div class="hint" style="text-align:left;margin-bottom:8px">Schaden nach Gabe</div><div id="o-dmg" class="dmgbars"></div></div>
   <div class="panel" id="o-boardwrap"><div class="hint" style="text-align:left;margin-bottom:8px">Ruhmeshalle</div><ul class="board" id="o-board"></ul><div class="hint" id="o-boardnote" style="margin-top:8px"></div></div>
-  <div class="row"><button class="btn gold" id="btn-again" type="button">Nochmals</button><button class="btn" id="btn-shop2" type="button">Runenschmiede</button><button class="btn" id="btn-menu" type="button">Heldenauswahl</button></div>
+  <div class="row"><button class="btn gold" id="btn-again" type="button">Nochmals</button><button class="btn" id="btn-tolobby" type="button" hidden>Zur Lobby</button><button class="btn" id="btn-shop2" type="button">Runenschmiede</button><button class="btn" id="btn-menu" type="button">Heldenauswahl</button></div>
 </div></div>
 
 <div class="ov" id="ov-shop" hidden><div class="ov-in">
@@ -1169,7 +1187,7 @@ function playStep(theme, st, t){
   }
 }
 function sfx(name){
-  if(NET.host && NET.conn && NET.snd.length<12 && !NET.snd.includes(name)) NET.snd.push(name);
+  if(NET.host && NET.inRound && NET.snd.length<12 && !NET.snd.includes(name)) NET.snd.push(name);
   if(!AC||!meta.sound) return; const now=AC.currentTime;
   const gap={coin:.05,hit:.045,pick:.03,zap:.06,boom:.08,axe:.08,shoot:.07}[name]||0;
   if(gap && lastSfx[name] && now-lastSfx[name]<gap) return; lastSfx[name]=now;
@@ -1209,7 +1227,7 @@ const PIDX = { white:0, frost:1, gold:2, fire:3, red:4, violet:5, rot:6, ice:7, 
 let pHead=0;
 let QUAL=1, lowT=0, highT=0, SRC="other";   // adaptive quality: drops when the frame rate sags, recovers when it is smooth
 function particle(x,y,vx,vy,life,size,col){ if(QUAL<1 && Math.random()>QUAL) return; const i=pHead; pHead=(pHead+1)%MAXPT; pt.x[i]=x; pt.y[i]=y; pt.vx[i]=vx; pt.vy[i]=vy; pt.l[i]=life; pt.m[i]=life; pt.s[i]=size; pt.c[i]=col; }
-function burst(x,y,n,col,spd=160,life=.5,size=3){ for(let i=0;i<n;i++){ const a=Math.random()*TAU, s=rnd(.3,1)*spd; particle(x,y,Math.cos(a)*s,Math.sin(a)*s,rnd(.5,1)*life,rnd(.6,1.2)*size,col); } }
+function burst(x,y,n,col,spd=160,life=.5,size=3){ if(NET.host && NET.inRound && NET.bu.length<160) NET.bu.push([x,y,n,col,spd,life,size]); for(let i=0;i<n;i++){ const a=Math.random()*TAU, s=rnd(.3,1)*spd; particle(x,y,Math.cos(a)*s,Math.sin(a)*s,rnd(.5,1)*life,rnd(.6,1.2)*size,col); } }
 
 const grid = new Int32Array(GN*GN), gnext = new Int32Array(MAXE), QR = new Int32Array(MAXE);
 function cellOf(x){ return clamp(Math.floor((x+WORLD)/CELL),0,GN-1); }
@@ -1222,8 +1240,9 @@ let G = null;         // run state
 let state = "title";  // title | play | level | pause | over
 let T = 0;            // game time
 const effects = [], pools = [], teles = [], allies = [], ghosts = [], later = [];
+const netRec = (arr,code) => { const p0=arr.push; arr.push=function(o){ if(NET.host && NET.inRound && G) NET.fx.push([code,o]); return p0.call(this,o); }; return arr; };   // Neues an die Mitspieler melden
 const own = arr => { arr.push = function(o){ if(G && o.own==null) o.own=G.pid; return Array.prototype.push.call(this,o); }; return arr; };
-own(pools); own(teles);
+own(pools); own(teles); netRec(effects,"e"); netRec(pools,"p"); netRec(teles,"t"); netRec(allies,"a");
 function after(t,f){ later.push({ t, f, own:G.pid }); }   // verzögerter Schlag im Spieltakt (hält bei Pause an)
 let shake = 0, flash = 0, kick = 0;
 const keys = {}; const joy = { on:false, id:null, ox:0, oy:0, x:0, y:0 };
@@ -1341,35 +1360,41 @@ function tickCoinBurn(area,dt,enemies,damage){
 }
 function openCoinOffer(){
   if(!G || BOT.on || !isCoinOfferWave(G.wave) || G.coinOffered[G.wave]) return;
-  G.coinOffered[G.wave]=true; state="coin";
-  $("coin-msg").textContent="Nimmst du das Risiko an? Totenkopf bedeutet den sofortigen Tod. Das Kleeblatt stärkt deine Gaben.";
-  $("coin-death").textContent="☠ Der Tod beobachtet dich schweigend.";
-  $("coin-token").classList.remove("spin");
-  $("btn-coin-yes").disabled=false; $("btn-coin-no").disabled=false;
-  show("ov-coin"); $("btn-coin-yes").focus({preventScroll:true});
+  G.coinOffered[G.wave]=true; state="coin"; showCoin();
+  if(NET.host && NET.inRound){ NET.votes={}; NET.voteT=15; nRound({t:"coin"}); castVote(-1); }
 }
+function showCoin(){ const net=NET.on;
+  $("coin-msg").textContent=(net?"Wagt ihr es gemeinsam? Totenkopf bedeutet den sofortigen Tod für alle. Das Kleeblatt stärkt eure Gaben. Die Mehrheit entscheidet, bei Gleichstand wird nicht geworfen.":"Nimmst du das Risiko an? Totenkopf bedeutet den sofortigen Tod. Das Kleeblatt stärkt deine Gaben.");
+  $("coin-death").textContent=net?"☠ Der Tod beobachtet euch schweigend.":"☠ Der Tod beobachtet dich schweigend."; $("coin-token").classList.remove("spin"); $("coin-token").textContent="ᚱ"; $("coin-votes").hidden=!net; $("coin-votes").innerHTML="";
+  $("btn-coin-yes").textContent=net?"Ja, werfen":"Münzwurf annehmen"; $("btn-coin-no").textContent=net?"Nein":"Ablehnen"; for(const id of ["btn-coin-yes","btn-coin-no"]){ $(id).disabled=false; $(id).classList.remove("voted"); }
+  show("ov-coin"); if(net) sfx("horn"); $("btn-coin-yes").focus({preventScroll:true});
+}
+function showVotes(v,left){ $("coin-votes").innerHTML=PLS().filter(p=>!p.gone).map(p=>`<span style="--c:${PCOLS[p.pid]}" class="${v[p.pid]==null?"":v[p.pid]?"yes":"no"}">${esc(pName(p.pid))}: ${v[p.pid]==null?"überlegt …":v[p.pid]?"Ja":"Nein"}</span>`).join("")+`<small>noch ${Math.max(0,Math.ceil(left))} s</small>`;
+  const m=v[localPid()]; $("btn-coin-yes").classList.toggle("voted",m===true); $("btn-coin-no").classList.toggle("voted",m===false); }
+function castVote(k,yes){ if(state!=="coin" || !NET.votes || NET.flip) return; if(k>=0) NET.votes[k]=!!yes; const V=voters(); nRound({t:"votes",v:NET.votes,left:NET.voteT}); showVotes(NET.votes,NET.voteT); if(V.every(i=>NET.votes[i]!=null)) coinDecide(); }
+function coinDecide(){ const V=voters(), y=V.filter(i=>NET.votes[i]).length, no=V.length-y; if(y>no){ resolveCoinFlip(Math.random()<.5?"skull":"clover"); return; } coinEnd(); feed(`Todesmünze abgelehnt (${y} Ja, ${no} Nein)`,-1); }
+function coinEnd(){ NET.votes=null; NET.flip=false; nRound({t:"coinend"}); hide("ov-coin"); state="play"; lastT=performance.now(); }
+function voteTick(dt){ // Fristen, damit niemand die Runde aufhält
+  if(state==="fate"){ if((NET.fateT-=dt)<=0) fateDone(); }
+  else if(state==="coin" && NET.votes && !NET.flip){ const a=Math.ceil(NET.voteT); NET.voteT-=dt; if(NET.voteT<=0) coinDecide(); else if(Math.ceil(NET.voteT)!==a){ nRound({t:"votes",v:NET.votes,left:NET.voteT}); showVotes(NET.votes,NET.voteT); } } }
+function flipShow(){ $("btn-coin-yes").disabled=true; $("btn-coin-no").disabled=true; $("coin-death").textContent="☠ Der Tod wirft die Münze …"; $("coin-token").classList.add("spin"); $("coin-msg").textContent="Die Münze dreht sich im Schatten."; sfx("coin"); }
 function resolveCoinFlip(outcome){
-  if(!G || state!=="coin") return;
-  $("btn-coin-yes").disabled=true; $("btn-coin-no").disabled=true;
-  $("coin-death").textContent="☠ Der Tod wirft die Münze …";
-  $("coin-token").classList.add("spin");
-  $("coin-msg").textContent="Die Münze dreht sich im Schatten.";
+  if(!G || state!=="coin") return; const net=NET.host&&NET.inRound, run=G; NET.flip=net; flipShow(); if(net) nRound({t:"coinflip"});
   setTimeout(()=>{
-    if(!G || state!=="coin") return;
-    if(outcome==="skull"){
-      $("coin-msg").textContent="Der Totenkopf. Der Tod holt deine Seele."; hide("ov-coin"); state="play"; gameOver(); return;
-    }
+    if(G!==run || state!=="coin") return;
+    const res=(msg,death,sym)=>{ $("coin-msg").textContent=msg; $("coin-death").textContent=death; $("coin-token").classList.remove("spin"); $("coin-token").textContent=sym; if(net) nRound({t:"coinres",msg,death,sym}); }, then=f=>{ if(net) setTimeout(()=>{ if(G===run && state==="coin"){ coinEnd(); f(); } },1900); else { hide("ov-coin"); state="play"; f(); } };
+    if(outcome==="skull"){ res(net?"Der Totenkopf. Der Tod holt eure Seelen.":"Der Totenkopf. Der Tod holt deine Seele.","☠ Der Tod lacht.","☠"); then(()=>gameOver()); return; }
     let raised=0; allP(()=>{ const r=upgradeCoinSkills(G); raised+=r; if(r) applyPassives(); });
-    if(raised){ renderSlots(); $("coin-msg").textContent=`Das Kleeblatt! ${raised} deiner Gaben steigen je eine Stufe.`; }
-    else { grantCoinSoulLevel(PL1()); $("coin-msg").textContent="Das Kleeblatt! Alle Gaben sind am Maximum: Du erhältst Funken im Wert eines Stufenaufstiegs."; }
-    $("coin-death").textContent="☠ Der Tod wird zornig!";
-    pools.push({x:G.x,y:G.y,r:130,t:8,dps:coinBurnDamageForWave(G.wave),enemy:false,tick:0,col:"fire",coinBurn:true});
-    burst(G.x,G.y,36,PIDX.fire,200,.8,4); hide("ov-coin"); state="play"; lastT=performance.now();
-    banner("Kleeblatt!", raised ? `${raised} Gaben +1 Stufe. Der Tod wird zornig!` : "Funken für einen Stufenaufstieg. Der Tod wird zornig!");
+    if(raised) renderSlots(); else grantCoinSoulLevel(PL1());
+    res(raised?`Das Kleeblatt! ${raised} ${net?"eurer":"deiner"} Gaben steigen je eine Stufe.`:"Das Kleeblatt! Alle Gaben sind am Maximum: Es gibt Funken im Wert eines Stufenaufstiegs.","☠ Der Tod wird zornig!","☘");
+    then(()=>{ lastT=performance.now(); pools.push({x:G.x,y:G.y,r:130,t:8,dps:coinBurnDamageForWave(G.wave),enemy:false,tick:0,col:"fire",coinBurn:true});
+      burst(G.x,G.y,36,PIDX.fire,200,.8,4); banner("Kleeblatt!", raised ? `${raised} Gaben +1 Stufe. Der Tod wird zornig!` : "Funken für einen Stufenaufstieg. Der Tod wird zornig!"); });
   },1200);
 }
-$("btn-coin-yes").addEventListener("click", ()=>resolveCoinFlip(Math.random()<.5?"skull":"clover"));
-$("btn-coin-no").addEventListener("click", ()=>{ if(state!=="coin") return; hide("ov-coin"); state="play"; lastT=performance.now(); });
+function coinTap(yes){ if(state!=="coin") return; if(NET.guest){ NET.conn&&NET.conn.send({t:"vote",v:yes}); return; } if(NET.host&&NET.inRound){ castVote(0,yes); return; }
+  if(yes) resolveCoinFlip(Math.random()<.5?"skull":"clover"); else { hide("ov-coin"); state="play"; lastT=performance.now(); } }
+$("btn-coin-yes").addEventListener("click", ()=>coinTap(true));
+$("btn-coin-no").addEventListener("click", ()=>coinTap(false));
 function hpMul(w){ const k=w-1; return (1 + .22*k + .07*k*k) * Math.pow(1.05,k) * Math.pow(1.155,Math.max(0,k-5)); }
 function dmgMulE(w){ const k=w-1, l=Math.max(0,k-3); return 1 + .09*k + .028*l*l; }
 
@@ -1461,7 +1486,7 @@ function minsUpdate(dt){
       effects.push({k:"slash",x:hx,y:hy,r:R*.9,a:m.face>0?-1.6:1.5,l:.16,m:.16,c:"rgba(125,255,190,",half:1});
       if(m.army && w.evo && m.n%3===0){ const RR=74*G.area; effects.push({k:"ring",x:hx,y:hy,r:RR,l:.35,m:.35,c:"rgba(110,255,190,"}); effects.push({k:"glow",x:hx,y:hy,r:RR,l:.3,m:.3,img:GLOW.green}); burst(hx,hy,16,PIDX.green,240,.45,3); const z=query(hx,hy,RR); for(let q=0;q<z;q++) hurt(E[QR[q]],dmg*.8,0,0,0,4); } } }
 }
-function text(x,y,v,col){ if(QUAL<.8 && col!==2 && col!==4 && Math.random()>QUAL) return; for(const t of TX){ if(!t.on){ t.on=true; t.x=x; t.y=y; t.v=v; t.l=.6; t.c=col; return; } } }
+function text(x,y,v,col){ if(NET.host && NET.inRound){ if(typeof v!=="number") NET.txs.push([Math.round(x),Math.round(y),v,col]); else if(NET.tx.length<160) NET.tx.push([x,y,v,col]); } if(QUAL<.8 && col!==2 && col!==4 && Math.random()>QUAL) return; for(const t of TX){ if(!t.on){ t.on=true; t.x=x; t.y=y; t.v=v; t.l=.6; t.c=col; return; } } }
 
 function weaponsUpdate(dt){ SRC="passive";
   const W=G.weapons, cdm=G.cdMul, A=G.area;
@@ -1567,7 +1592,7 @@ function weaponsUpdate(dt){ SRC="passive";
     if(Math.random()<.9){ const o=rnd(-f.band/2,f.band/2); particle(fx-f.dy*o,fy+f.dx*o,-f.dx*120,-f.dy*120,.5,3,Math.random()<.6?VT[f.tier].pi:PIDX.white); }
   }
 }
-let valkId=1; const spirals=[];
+let valkId=1; const spirals=netRec([],"s");
 function spiralsUpdate(dt){ SRC="valkring";
   for(let i=spirals.length-1;i>=0;i--){ const s=spirals[i]; if(G.coop&&s.own!==G.pid) continue; s.t+=dt; if(s.t>=s.dur){ spirals.splice(i,1); continue; }
     const k=s.t/s.dur, r=18+s.reach*k, spin=s.dir*(s.t*4.4);
@@ -1613,7 +1638,7 @@ function strike(x,y,dmg,aoe,chain){
   const n=query(x,y,aoe); for(let q=0;q<n;q++) hurt(E[QR[q]],dmg,0,0,0,1);
   if(chain){ let from={x,y}; for(let c=0;c<2;c++){ const e=randomEnemyNear(from.x,from.y,180); if(!e) break; effects.push({k:"arc", x1:from.x,y1:from.y,x2:e.x,y2:e.y,l:.15,m:.15}); hurt(e,dmg*.6,0,0,0,1); from=e; } }
 }
-const craters=[];
+const craters=netRec([],"c");
 const CRATER = mk(256,256,(g)=>{ g.translate(128,128);
   const gr=g.createRadialGradient(0,0,10,0,0,120); gr.addColorStop(0,"rgba(5,5,8,.95)"); gr.addColorStop(.55,"rgba(20,16,14,.85)"); gr.addColorStop(.8,"rgba(60,45,30,.5)"); gr.addColorStop(1,"rgba(0,0,0,0)");
   g.fillStyle=gr; g.beginPath(); g.arc(0,0,120,0,TAU); g.fill();
@@ -1621,7 +1646,7 @@ const CRATER = mk(256,256,(g)=>{ g.translate(128,128);
   for(let i=0;i<14;i++){ let a=i/14*TAU+rnd(-.1,.1), r=50; g.beginPath(); g.moveTo(Math.cos(a)*r,Math.sin(a)*r); for(let j=0;j<4;j++){ r+=rnd(14,22); a+=rnd(-.15,.15); g.lineTo(Math.cos(a)*r,Math.sin(a)*r); } g.stroke(); }
   g.fillStyle="#3b3631"; for(let i=0;i<22;i++){ const a=rnd(0,TAU), r=rnd(70,110); g.beginPath(); g.arc(Math.cos(a)*r,Math.sin(a)*r,rnd(2,6),0,TAU); g.fill(); } });
 const CRATER_GLOW = { donar:"rgba(130,210,255,", ulfr:"rgba(255,70,50,", skadi:"rgba(190,240,255,", hel:"rgba(110,255,190," };
-const storms=own([]);
+const storms=netRec(own([]),"m");
 function godSlam(x,y,R,dmg,gd){ const prevSrc=SRC; SRC="slam";
   if(gd){ const big=gd==="ulfr";
     if(gd!=="donar"){ craters.push({x,y,r:R*(big?1.15:.75),t:big?14:9,god:gd}); if(craters.length>8) craters.shift(); }
@@ -1701,7 +1726,7 @@ function vidarUpdate(dt){ SRC="vidar";
     return; }
   if(V.st==="leave"){ V.lt+=dt; if(V.lt>=2.6){ V.st="away"; V.next=300; } }
 }
-const icewaves=[];
+const icewaves=netRec([],"i");
 function icewavesUpdate(dt){
   for(let i=icewaves.length-1;i>=0;i--){ const w=icewaves[i]; w.t+=dt; const k=Math.min(1,w.t/w.dur), r=w.F*(1-Math.pow(1-k,3));
     if(k<1){ const n=query(w.x,w.y,r); for(let q=0;q<n;q++){ const e=E[QR[q]]; if(e.iw===w.id) continue; e.iw=w.id; e.frozen=e.boss?1.6:4; e.slow=6; burst(e.x,e.y,6,PIDX.ice,140,.4,3); }
@@ -1724,7 +1749,7 @@ function explode(x,y,R,dmg,evo,el){
   const n=query(x,y,R); for(let q=0;q<n;q++){ const e=E[QR[q]]; hurt(e,dmg,e.x-x,e.y-y,260,3); }
   if(evo) pools.push({x,y,r:R*.8,t:3.2,dps:dmg*.35,enemy:false,tick:0});
 }
-function shoot(kind,x,y,vx,vy,r,dmg,pierce,life,extra){ for(const p of PR){ if(p.on) continue; p.on=true; p.kind=kind; p.x=x; p.y=y; p.vx=vx; p.vy=vy; p.r=r; p.dmg=dmg; p.pierce=pierce; p.life=life; p.t=0; p.rot=0; p.hits.fill(-1); p.hn=0; Object.assign(p,{rad:0,evo:false,el:null,src:null},extra||{}); p.own=G.pid; return p; } }
+function shoot(kind,x,y,vx,vy,r,dmg,pierce,life,extra){ for(const p of PR){ if(p.on) continue; p.on=true; p.gn=((p.gn|0)+1)&255; p.kind=kind; p.x=x; p.y=y; p.vx=vx; p.vy=vy; p.r=r; p.dmg=dmg; p.pierce=pierce; p.life=life; p.t=0; p.rot=0; p.hits.fill(-1); p.hn=0; Object.assign(p,{rad:0,evo:false,el:null,src:null},extra||{}); p.own=G.pid; return p; } }
 
 const PSRC={soul:"seelen",axe:"axe",arrow:"arrows",shard:"arrows",barrel:"barrel"};
 function projUpdate(dt){
@@ -1771,6 +1796,7 @@ const ETYPES = {
 function spawnEnemy(kind, x, y, opts){
   for(const e of E){ if(e.on) continue;
     const t=ETYPES[kind]||ETYPES.draugr, w=G.wave, hm=hpMul(w);
+    e.gn=((e.gn|0)+1)&255; e.sw=0;
     Object.assign(e,{ on:true, kind, x, y, r:t.r, hp:t.hp*hm, maxHp:t.hp*hm, sp:t.sp*(1+Math.min(.35,(w-1)*.015))*rnd(.92,1.08), dmg:t.dmg*dmgMulE(w), xp:t.xp, kbm:t.kb,
       kx:0, ky:0, fl:0, slow:0, frozen:0, stun:0, mark:0, enr:false, dashSp:0, dashT:0, mcd:rnd(0,.6), tHam:0, tAxe:0, tVal:0, boss:false, elite:false, face:1, atk:rnd(1,3), st:"walk", stT:0, ranged:!!t.ranged, scale:t.r/14, bob:Math.random()*TAU, tier:tierOf(w), vh:0, ice:false });
     if(opts) Object.assign(e,opts);
@@ -1900,7 +1926,7 @@ function enemyAttack(e,dt){
     eachP(()=>{ if(Math.hypot(G.x-px,G.y-py)<R+G.r*.5) hitPlayer(e.dmg*(e.big?1.2:1.35),"slam"); }); }});
   if((e.kind==="jotunn"||e.kind==="grab") && Math.random()<.55){ for(let i=0;i<6+G.wave/2;i++){ const a=Math.random()*TAU; spawnEnemy("draugr", e.x+Math.cos(a)*80, e.y+Math.sin(a)*80); } }
 }
-function eshoot(x,y,vx,vy,r,dmg,kind){ if(kind==="arrow"||kind==="frost"){ let n=0; for(const p of EP) if(p.on) n++; if(n>=Math.min(48,16+G.wave*2.2)) return; dmg*=.8; } for(const p of EP){ if(p.on) continue; p.on=true; p.x=x; p.y=y; p.vx=vx; p.vy=vy; p.r=r; p.dmg=dmg; p.kind=kind; p.l=4; return; } }
+function eshoot(x,y,vx,vy,r,dmg,kind){ if(kind==="arrow"||kind==="frost"){ let n=0; for(const p of EP) if(p.on) n++; if(n>=Math.min(48,16+G.wave*2.2)) return; dmg*=.8; } for(const p of EP){ if(p.on) continue; p.on=true; p.gn=((p.gn|0)+1)&255; p.x=x; p.y=y; p.vx=vx; p.vy=vy; p.r=r; p.dmg=dmg; p.kind=kind; p.l=4; return; } }
 
 function enemiesUpdate(dt){
   for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on) continue; if(G.coop && e.tg!==G.pid) continue;
@@ -1954,11 +1980,11 @@ function hitPlayer(dmg,src){
 /* ---------------- pickups ---------------- */
 function dropGem(x,y,v){
   const t = v>=25?3: v>=5?2: v>=2?1:0;
-  for(const g of GM){ if(g.on) continue; g.on=true; g.x=x+rnd(-4,4); g.y=y+rnd(-4,4); g.v=v; g.t=t; g.k="gem"; g.vac=false; g.sp=0; return; }
+  for(const g of GM){ if(g.on) continue; g.on=true; g.gn=(g.gn|0)+1; g.x=x+rnd(-4,4); g.y=y+rnd(-4,4); g.v=v; g.t=t; g.k="gem"; g.vac=false; g.sp=0; return; }
   // pool full: merge into a random gem
   const g=GM[Math.floor(Math.random()*MAXG)]; if(g.k==="gem"){ g.v+=v; g.t=Math.max(g.t, g.v>=25?3:g.v>=5?2:1); }
 }
-function dropItem(x,y,k){ for(const g of GM){ if(g.on) continue; g.on=true; g.x=x; g.y=y; g.k=k; g.v=0; g.t=0; g.vac=false; g.sp=0; return; } }
+function dropItem(x,y,k){ for(const g of GM){ if(g.on) continue; g.on=true; g.gn=(g.gn|0)+1; g.x=x; g.y=y; g.k=k; g.v=0; g.t=0; g.vac=false; g.sp=0; return; } }
 function pickupsUpdate(dt){
   const M=G.magnet, M2=M*M;
   for(const g of GM){ if(!g.on) continue;
@@ -2017,19 +2043,27 @@ function rollFate(){
 }
 function openFate(){
   state="fate"; G.pendingFate--; rollFate();
-  $("fate-cards").innerHTML=""; $("btn-fate").hidden=true; $("fate-sub").textContent="Die Nornen werfen die Runen";
+  const v={ r:fateRes.map(r=>r.f.rune), c:fateRes.map(r=>!!r.curse), html:fateRes.map(r=>`<div class="card ${r.curse?"curse":"evo"}"><div class="ic">${r.f.rune}</div><div><div class="lvl">${r.curse?"Fluch":r.blessed?"Gesegnet":"Schicksal"}</div><h4>${r.f.name}</h4><p>${r.f.txt(r.v)}</p></div></div>`).join("") };
+  if(NET.host && NET.inRound){ NET.fateV=v; NET.oks={}; NET.fateT=11; nRound({t:"fate",v}); }
+  showFate(v);
+}
+let fateIv=0, fateTo=0;
+function showFate(v, fast){ // Würfel und Karten, bei allen Spielern gleich
+  clearInterval(fateIv); clearTimeout(fateTo); const b=$("btn-fate"); $("fate-cards").innerHTML=""; b.hidden=true; b.disabled=false; b.textContent=NET.on?"Bereit":"Annehmen"; $("fate-ok").textContent=""; $("fate-sub").textContent=NET.on?"Die Nornen werfen die Runen. Das Schicksal gilt für euch alle":"Die Nornen werfen die Runen";
   const dice=[$("die0"),$("die1")]; dice.forEach(d=>{ d.className="die roll"; });
   show("ov-fate"); sfx("horn");
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let n=0; const iv=setInterval(()=>{ dice.forEach(d=>d.textContent=pick(FATE).rune); if(++n%3===0) sfx("pick"); }, 70);
-  setTimeout(()=>{ clearInterval(iv);
-    fateRes.forEach((r,i)=>{ dice[i].textContent=r.f.rune; dice[i].className="die done"; });
-    $("fate-cards").innerHTML = fateRes.map(r=>`<div class="card ${r.curse?"curse":"evo"}"><div class="ic">${r.f.rune}</div><div><div class="lvl">${r.curse?"Fluch":r.blessed?"Gesegnet":"Schicksal"}</div><h4>${r.f.name}</h4><p>${r.f.txt(r.v)}</p></div></div>`).join("");
-    fateRes.forEach((r,i)=>{ if(r.curse) dice[i].className="die done cursed"; });
-    $("fate-sub").textContent= fateRes.some(r=>r.curse)? "Ein Fluch, doch dafür ein starker Segen" : "Das Schicksal ist dir gnädig"; $("btn-fate").hidden=false; $("btn-fate").focus({preventScroll:true}); sfx("win");
+  const reduce=fast||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let n=0; fateIv=setInterval(()=>{ dice.forEach(d=>d.textContent=pick(FATE).rune); if(++n%3===0) sfx("pick"); }, 70);
+  fateTo=setTimeout(()=>{ clearInterval(fateIv);
+    dice.forEach((d,i)=>{ d.textContent=v.r[i]; d.className="die done"+(v.c[i]?" cursed":""); }); $("fate-cards").innerHTML=v.html;
+    $("fate-sub").textContent= v.c.some(Boolean)? "Ein Fluch, doch dafür ein starker Segen" : NET.on? "Das Schicksal ist euch gnädig" : "Das Schicksal ist dir gnädig"; b.hidden=false; b.focus({preventScroll:true}); sfx("win");
   }, reduce?50:1500);
 }
-$("btn-fate").addEventListener("click", ()=>{ if(fateRes.some(r=>r.curse)) G.cursed=true; allP(()=>{ fateRes.forEach(r=>r.f.apply(r.v)); applyPassives(); }); hide("ov-fate"); state="play"; lastT=performance.now(); renderSlots(); });
+function fateDone(){ clearInterval(fateIv); clearTimeout(fateTo); if(fateRes.some(r=>r.curse)) G.cursed=true; allP(()=>{ fateRes.forEach(r=>r.f.apply(r.v)); applyPassives(); }); if(NET.host&&NET.inRound){ nRound({t:"fateend"}); feed(`Schicksal: ${fateRes.map(r=>r.f.name).join(", ")}`,-1); } hide("ov-fate"); state="play"; lastT=performance.now(); renderSlots(); }
+const voters = ()=> PLS().filter(p=>!p.gone).map(p=>p.pid);
+function fateOk(k){ if(state!=="fate") return; if(k>=0) NET.oks[k]=1; const V=voters(), n=V.filter(i=>NET.oks[i]).length; if(n>=V.length){ fateDone(); return; } nRound({t:"fcount",n,all:V.length}); fateCount(n,V.length); }
+function fateCount(n,all){ $("fate-ok").textContent=`${n} von ${all} bereit`; }
+$("btn-fate").addEventListener("click", ()=>{ if(state!=="fate") return; if(!NET.on){ fateDone(); return; } $("btn-fate").disabled=true; $("btn-fate").textContent="Warte auf die anderen"; if(NET.guest) NET.conn&&NET.conn.send({t:"fok"}); else fateOk(0); });
 
 /* ---------------- level-up cards ---------------- */
 function buildOffers(){
@@ -2062,19 +2096,14 @@ let offers=[];
 function openLevel(){
   if(G.coop && !levelTurn()) return;
   state="level"; offers=buildOffers();
-  if(cardMode()==="auto" && !BOT.on && !(NET.host && G.coop && G.pid===1)){ const o=botPick(offers); autoNote(o); choose(o); sfx("level"); return; }
-  if(NET.host && G.coop && G.pid===1){ // Online: Spieler 2 wählt auf seinem Gerät
-    if(!NET.conn){ G.lvTurn=0; swapP(); G.pendingLv--; G.chest=false; state="play"; return; }
-    const lt = G.chest? "Schatz des Wächters" : `Stufe ${G.level - G.pendingLv + 1}`;
-    NET.conn.send({ t:"cards", title:`${GODS[G.god].name}: ${lt}`, html:offers.map(cardHtml).join(""), rerolls:G.rerolls });
-    showWait("Stufenaufstieg", `${GODS[G.god].name} (Spieler 2) wählt eine Gabe …`, false); return; }
+  if(cardMode()==="auto" && !BOT.on){ const o=botPick(offers); autoNote(o); choose(o); sfx("level"); return; }
   { const lt = G.chest? "Schatz des Wächters" : `Stufe ${G.level - G.pendingLv + 1}`; $("level-title").textContent = (G.coop? `Spieler ${G.pid+1} · ${GODS[G.god].name}: ${lt}` : lt) + (G.level>LV_SLOW?" · +3 % Schaden dazu":""); }
   liveClose(); $("cards").innerHTML = offers.map(cardHtml).join("");
   $("btn-reroll").hidden = !(G.rerolls>0); $("btn-reroll").textContent=`Neu würfeln (${G.rerolls})`;
   show("ov-level"); sfx("level");
   setTimeout(()=>{ const b=$("cards").querySelector("button"); b&&b.focus({preventScroll:true}); },50);
 }
-$("cards").addEventListener("click", e=>{ const b=e.target.closest("[data-i]"); if(!b) return; if(liveUiOn()){ if(NET.guest) netCard(+b.dataset.i); else livePick(0,+b.dataset.i); return; } if(state!=="level") return; if(NET.guest){ netCard(+b.dataset.i); return; } choose(offers[+b.dataset.i]); });
+$("cards").addEventListener("click", e=>{ const b=e.target.closest("[data-i]"); if(!b) return; if(NET.on && !liveUiOn()) return; if(liveUiOn()){ if(NET.guest) netCard(+b.dataset.i); else livePick(0,+b.dataset.i); return; } if(state!=="level") return; choose(offers[+b.dataset.i]); });
 $("btn-reroll").addEventListener("click", ()=>{ if(liveUiOn() && !NET.guest){ liveReroll(0); return; } if(NET.guest){ NET.conn&&NET.conn.send({t:"reroll"}); return; } if(G.rerolls<=0) return; G.rerolls--; openLevel(); });
 function applyCard(o){
   if(G.level>LV_SLOW){ G.fate.dmg*=1+LV_BONUS; applyPassives(); }
@@ -2086,7 +2115,7 @@ function applyCard(o){
 function choose(o){ applyCard(o);
   if(G.coop){ toP(0); if(++G.lvTurn>=G.np){ G.lvTurn=0; G.pendingLv--; G.chest=false; } renderSlots(); }   // Koop: einer nach dem anderen
   else { G.pendingLv--; G.chest=false; }
-  hide("ov-level"); if(NET.host) hide("ov-wait"); state="play"; lastT=performance.now();
+  hide("ov-level"); state="play"; lastT=performance.now();
 }
 function slotsHtml(P){ let h="";
   for(const id in P.weapons){ const w=P.weapons[id]; h+=`<div class="wslot${w.evo?" evo":""}" title="${WEAP[id].name}">${WEAP[id].rune}<i>${w.lvl}${w.evo?"★":""}</i></div>`; }
@@ -2106,7 +2135,7 @@ function renderSlots(){
 function waveUpdate(dt){
   if(G.phase==="break"){ if(!G.svB){ G.svB=true; saveRun(); } } else G.svB=false;   // Auto-Speichern: Anfang jeder Pause zwischen den Wellen
   if(G.phase==="fight"){ G.waveT-=dt; if(G.waveT<=0){ G.phase="boss"; spawnBoss(); } }
-  else if(G.phase==="break"){ G.breakT-=dt; if(G.breakT<=0){ G.wave++; G.waveT=waveLen(G.wave); G.phase="fight"; G.hordeDone=false; G.bossFix=false; const tc=tierOf(G.wave)!==tierOf(G.wave-1);
+  else if(G.phase==="break"){ G.breakT-=dt; if(G.breakT<=0){ G.wave++; G.waveT=waveLen(G.wave); G.phase="fight"; G.hordeDone=false; G.bossFix=false; if(!BOT.on && tierOf(G.wave+1)!==tierOf(G.wave)) animWarm(G.wave+1,G.world==="eis"); const tc=tierOf(G.wave)!==tierOf(G.wave-1);
       G.event = waveEvent(G.wave, G.world==="eis");
       banner(`Welle ${G.wave}`, G.event==="blutmond"?"Blutmond: Gegner rasen, doppelte Beute":G.event==="nebel"?"Nebel zieht auf: +50 % Erfahrung":G.event==="schneesturm"?"Schneesturm: Kälte bremst dich, +50 % Erfahrung":G.world==="eis"?(G.wave%5===0?"Ein Frostboss naht":"Halte stand im ewigen Eis"):tc?TIERTXT[tierOf(G.wave)]:G.wave%5===0?"Ein grosser Boss naht":"Halte stand"); if(G.event) sfx("thunder"); openCoinOffer(); saveRun(); } }
   else if(G.phase==="boss"){ G.bosses=(G.bosses||[]).filter(b=>b.on);
@@ -2122,22 +2151,23 @@ function enterIce(){
 
 /* ---------------- banner ---------------- */
 let bannerTimer=0;
-function banner(title, sub){ if(BOT.on) return; if(NET.host && G) NET.q.push([title||"",sub||""]); showBanner(title,sub); }   // Meldung für alle
+function banner(title, sub){ if(BOT.on) return; if(NET.host && NET.inRound) NET.q.push([title||"",sub||""]); showBanner(title,sub); }   // Meldung für alle
 function showBanner(title, sub){ const b=$("banner"); b.innerHTML = (title?esc(title):"") + (sub?`<small>${esc(sub)}</small>`:""); b.classList.remove("show"); void b.offsetWidth; b.classList.add("show"); clearTimeout(bannerTimer); bannerTimer=setTimeout(()=>b.classList.remove("show"), 2300); }
 function ownBanner(title, sub){ // persönliche Meldung: gross beim eigenen Spieler, die anderen sehen sie in der Ereignisliste
-  if(BOT.on) return; if(!G.coop){ banner(title,sub); return; }
+  if(BOT.on) return; if(NET.guest) return; if(!G.coop){ banner(title,sub); return; }
   if(!NET.host){ banner(`${GODS[G.god].name}: ${title}`,sub); return; }
   if(G.pid===0) showBanner(title,sub); else NET.q.push([title||"",sub||"",G.pid]); feed(`${pName(G.pid)}: ${title}`, G.pid); }
-function feed(txt, pid){ if(BOT.on||!G||!G.coop) return; if(NET.host) NET.fq.push([txt,pid]); showFeed(txt,pid); }
+function feed(txt, pid){ if(BOT.on||!G||!G.coop) return; if(NET.host && NET.inRound) NET.fq.push([txt,pid]); if(NET.on) showFeed(txt,pid); }
 function showFeed(txt, pid){ const f=$("feed"), d=document.createElement("div"); d.textContent=txt; d.style.setProperty("--c",PCOLS[pid]||"#e9eef6"); f.appendChild(d); while(f.children.length>4) f.firstChild.remove(); setTimeout(()=>{ d.classList.add("out"); setTimeout(()=>d.remove(),500); },4500); }
 
 /* ---------------- player ---------------- */
+function moveSpeed(P){ const cold=G.world==="eis" && !(P.ice&&P.ice.pelz) && P.god!=="skadi"; return P.speed*(P.hasteT>0?1.5:1)*(P.buffs.eile>0?1.4:1)*(cold&&P.chillT>0?.8:1)*(cold&&G.event==="schneesturm"?.88:1); }
 function playerUpdate(dt){
   let mx=0,my=0;
   const kp=G.coop?G.pid:-1;   // Koop: Spieler 1 WASD + linke Hälfte, Spieler 2 Pfeile + rechte Hälfte
   if(kp<0 || (kp===0 && NET.host)){ if(keys.ArrowLeft||keys.KeyA) mx-=1; if(keys.ArrowRight||keys.KeyD) mx+=1; if(keys.ArrowUp||keys.KeyW) my-=1; if(keys.ArrowDown||keys.KeyS) my+=1; }
   else if(kp===0){ if(keys.KeyA) mx-=1; if(keys.KeyD) mx+=1; if(keys.KeyW) my-=1; if(keys.KeyS) my+=1; }
-  else if(NET.host){ mx=NET.in.mx; my=NET.in.my; }
+  else if(NET.host){ const I=NET.rs[kp]&&NET.rs[kp].in; if(I){ mx=I.mx; my=I.my; } }
   else { if(keys.ArrowLeft) mx-=1; if(keys.ArrowRight) mx+=1; if(keys.ArrowUp) my-=1; if(keys.ArrowDown) my+=1; }
   const J=kp===1?(NET.host?null:joy2):joy;
   if(J && J.on){ const dx=J.x-J.ox, dy=J.y-J.oy, d=Math.hypot(dx,dy); if(d>6){ const m=Math.min(1,d/50); mx=dx/d*m; my=dy/d*m; } }
@@ -2146,7 +2176,9 @@ function playerUpdate(dt){
   const m=Math.hypot(mx,my); if(m>1){ mx/=m; my/=m; }
   G.moving = m>.05;
   if(G.moving){ G.dirx=mx; G.diry=my; if(Math.abs(mx)>.1) G.facing = mx>0?1:-1; G.walk+=dt*10; }
-  const cold=G.world==="eis" && !G.ice.pelz && G.god!=="skadi"; const spd=G.speed*(G.hasteT>0?1.5:1)*(G.buffs.eile>0?1.4:1)*(cold&&G.chillT>0?.8:1)*(cold&&G.event==="schneesturm"?.88:1); G.x=clamp(G.x+mx*spd*dt,-WORLD+20,WORLD-20); G.y=clamp(G.y+my*spd*dt,-WORLD+20,WORLD-20);
+  { const spd=moveSpeed(G), I=kp>0&&NET.host? NET.rs[kp]&&NET.rs[kp].in : null;
+    if(I){ const age=Math.min(.18,(performance.now()-I.t)/1000), tx=I.x+I.mx*spd*age+(G.psx-I.ax), ty=I.y+I.my*spd*age+(G.psy-I.ay), dx=tx-G.x, dy=ty-G.y, k=dx*dx+dy*dy>250000?1:Math.min(1,dt*18); G.x=clamp(G.x+dx*k,-WORLD+20,WORLD-20); G.y=clamp(G.y+dy*k,-WORLD+20,WORLD-20); }   // der Mitspieler bewegt seine Figur selbst
+    else if(!(kp>0&&NET.host)){ G.x=clamp(G.x+mx*spd*dt,-WORLD+20,WORLD-20); G.y=clamp(G.y+my*spd*dt,-WORLD+20,WORLD-20); } }
   if(G.inv>0) G.inv-=dt; if(G.hurtT>0) G.hurtT-=dt; if(G.atkT>0) G.atkT-=dt;
   G.hp=Math.min(G.maxHp, G.hp + G.regen*dt);
   if((G.hl||0)>=10 && Math.random()<dt*14) particle(G.x+rnd(-16,16),G.y+rnd(-8,14),rnd(-10,10),-rnd(40,90),.6,3,PIDX.gold);
@@ -2185,7 +2217,7 @@ function frame(now){
     else if(state==="play" && liveOn()) liveUpdate(dt);
     else if(state==="play" && G.pendingLv>0) openLevel();
   }
-  if(NET.conn) netTick(dt);
+  if(NET.on) netTick(dt);
   render(dt);
   hudT-=dt; if(hudT<=0 && G){ hudT=.1; hud(); }
 }
@@ -2231,6 +2263,9 @@ function update(dt){
   pickupsUpdate(dt);
   }
   ghostsTick(dt); waveUpdate(dt); tipsUpdate(); shrinesUpdate(dt); if((G.achT=(G.achT||0)-dt)<=0){ G.achT=1; achCheck(); }
+  fxTick(dt);
+}
+function fxTick(dt){
   // particles
   for(let i=0;i<MAXPT;i++){ if(pt.l[i]<=0) continue; pt.l[i]-=dt; pt.x[i]+=pt.vx[i]*dt; pt.y[i]+=pt.vy[i]*dt; pt.vx[i]*=.92; pt.vy[i]*=.92; }
   for(const t of TX){ if(!t.on) continue; t.l-=dt; t.y-=40*dt; if(t.l<=0) t.on=false; }
@@ -2499,6 +2534,7 @@ function render(dt){
   c.fillStyle="rgba(8,12,20,.7)"; c.fillRect(mx,my,mm,mm); c.strokeStyle="rgba(127,216,255,.3)"; c.lineWidth=1; c.strokeRect(mx+.5,my+.5,mm-1,mm-1);
   const mS=mm/(WORLD*2);
   c.fillStyle="rgba(255,90,70,.55)"; for(let i=0;i<MAXE;i+=3){ const e=E[i]; if(!e.on) continue; c.fillRect(mx+(e.x+WORLD)*mS-1,my+(e.y+WORLD)*mS-1,1.5,1.5); }
+  if(NET.guest && NET.far) for(let i=0;i<NET.far.length;i+=2) c.fillRect(mx+(NET.far[i]*15+WORLD)*mS-1,my+(NET.far[i+1]*15+WORLD)*mS-1,1.5,1.5);
   for(const h of G.shrines){ c.fillStyle=h.col; c.fillRect(mx+(h.x+WORLD)*mS-2.5,my+(h.y+WORLD)*mS-2.5,5,5); }
   c.fillStyle="#ff4d3d"; for(const B of (G.bosses||[])){ if(!B.on) continue; c.beginPath(); c.arc(mx+(B.x+WORLD)*mS,my+(B.y+WORLD)*mS,4,0,TAU); c.fill(); }
   c.strokeStyle="rgba(255,255,255,.35)"; c.strokeRect(mx+(camX-hw+WORLD)*mS, my+(camY-hh+WORLD)*mS, hw*2*mS, hh*2*mS);
@@ -2616,7 +2652,7 @@ const CARD_SHORT = { live:"Gaben: Kampf", stop:"Gaben: Pause", auto:"Gaben: Auto
 function autoTxt(){ $("btn-auto3").textContent = CARD_SHORT[cardMode()]; $("btn-auto3").title = CARD_TXT[cardMode()]; }
 function toggleAuto(){ const m=cardMode(), nx= m==="live"?"stop" : m==="stop"?"auto" : "live";
   meta.autoPick= nx==="auto"; meta.cardStop= nx==="stop"; saveMeta(); autoTxt();
-  if(G && !G.coop && !NET.guest && !liveOn() && G.lvq){ G.pendingLv += (NET.live[0]?1:0) + (G.lvq[0]||0); G.lvq[0]=0; NET.live=[null,null]; liveClose(); }   // offene Karten nicht verlieren
+  if(G && !G.coop && !NET.guest && !liveOn() && G.lvq){ G.pendingLv += (NET.live[0]?1:0) + (G.lvq[0]||0); G.lvq[0]=0; NET.live=[null,null,null]; liveClose(); }   // offene Karten nicht verlieren
   if(NET.guest && NET.conn) NET.conn.send({t:"auto", v:cardMode()==="auto"}); }
 let autoArm=0;   // Im Spiel wechselt erst das zweite Tippen innerhalb 2,5 s den Modus (verhindert versehentliches Umstellen)
 $("btn-auto3").addEventListener("click", e=>{ e.currentTarget.blur(); const now=performance.now();
@@ -2630,16 +2666,13 @@ function renderWorlds(){
     return `<button class="god${id===selWorld&&open?" sel":""}" type="button" data-world="${id}" style="--c:${w.col}" ${open?"":"disabled"}><div class="wic">${open?w.rune:"🔒"}</div><div><h3>${w.name}</h3><div class="ti">${open?"Welle 1 bis endlos":"Gesperrt"}</div><p>${w.d}</p><div class="st">${open?(B&&B.wave?`<span>Rekord <b>${B.wave} Wellen</b></span>`:"<span>Noch kein Rekord</span>"):`<span style="color:var(--c)">${w.lock}</span>`}</div></div></button>`; }).join("");
 }
 function openWorlds(){ renderWorlds(); only("ov-worlds"); }
-function openHeroes(){ if(!NET.guest && !worldOpen(selWorld)) selWorld="mittgard"; koopStep=0; blockGod=NET.guest?NET.hostGod:null; if(selGod&&selGod===blockGod) selGod=null; renderGods(); $("heroes-title").textContent = WORLDS[selWorld].name + (NET.guest||koopNet?" · Online-Koop":koop?" · Koop":""); $("btn-heroes-worlds").hidden=NET.guest; heroSub(); only("ov-heroes"); }
+function openHeroes(){ if(!NET.guest && !worldOpen(selWorld)) selWorld="mittgard"; koopStep=0; blockGod=null; renderGods(); $("heroes-title").textContent = WORLDS[selWorld].name + (koop?" · Koop":""); heroSub(); only("ov-heroes"); }
 let koop=false, koopNet=false, koopStep=0, koopGod1=null, blockGod=null;   // Koop-Menü: erst Spieler 1, dann Spieler 2 wählt
 function heroSub(){ const touch=!$("keys-touch").hidden;
-  if(NET.guest){ $("heroes-sub").textContent=`Online-Koop · ${GODS[NET.hostGod]?.name||"Spieler 1"} ist schon dabei. Wähle einen anderen Gott`; $("btn-start").textContent="Bereit"; return; }
-  if(koopNet){ $("heroes-sub").textContent="Online-Koop · wähle deinen Gott. Dein Mitspieler nimmt einen anderen"; $("btn-start").textContent="Einladung erstellen"; return; }
   if(!koop){ $("heroes-sub").textContent="Wähle deinen Gott"; $("btn-start").textContent="Ragnarök starten"; return; }
   $("heroes-sub").textContent = koopStep===0 ? `Koop · Spieler 1 (${touch?"linke Bildhälfte":"W A S D"}): wähle deinen Gott` : `Koop · Spieler 2 (${touch?"rechte Bildhälfte":"Pfeiltasten"}): wähle deinen Gott. Spieler 1 spielt ${GODS[koopGod1].name}`;
   $("btn-start").textContent = koopStep===0 ? "Weiter zu Spieler 2" : "Ragnarök starten"; }
 function pickStart(id){ if(id===blockGod) return;
-  if(NET.guest){ netPick(id); return; } if(koopNet){ netHost(id); return; }
   if(!koop){ const r=runRead(); if(r){ askRun(id,r); return; } startGame(id); return; } if(koopStep===0){ koopGod1=id; koopStep=1; blockGod=id; if(selGod===id) selGod=null; renderGods(); heroSub(); return; } startGame(koopGod1, id); }
 $("btn-solo").addEventListener("click", ()=>{ audioInit(); koop=false; koopNet=false; openWorlds(); });
 $("btn-koop").addEventListener("click", ()=>{ audioInit(); only("ov-koop"); });
@@ -2647,16 +2680,17 @@ $("btn-koop-local").addEventListener("click", ()=>{ koop=true; koopNet=false; op
 $("btn-koop-net").addEventListener("click", ()=>{ koop=true; koopNet=true; openWorlds(); });
 $("btn-koop-back").addEventListener("click", toTitle);
 $("btn-worldsback").addEventListener("click", toTitle);
-$("worlds").addEventListener("click", e=>{ const b=e.target.closest("[data-world]"); if(!b||b.disabled) return; selWorld=b.dataset.world; meta.lastWorld=selWorld; saveMeta(); openHeroes(); });
+$("worlds").addEventListener("click", e=>{ const b=e.target.closest("[data-world]"); if(!b||b.disabled) return; selWorld=b.dataset.world; meta.lastWorld=selWorld; saveMeta(); if(koopNet){ audioInit(); netHost(); } else openHeroes(); });
 $("gods").addEventListener("click", e=>{ const b=e.target.closest("[data-god]"); if(!b||b.disabled) return; const id=b.dataset.god;
   if(selGod===id){ pickStart(id); return; }
   selGod=id; meta.lastGod=id; saveMeta(); document.querySelectorAll("#gods .god").forEach(x=>x.classList.toggle("sel", x.dataset.god===id)); $("btn-start").disabled=false; shop3Txt(); });
 function shop3Txt(){ const b=$("btn-shop3"); b.disabled=!selGod; b.firstChild.textContent = selGod? `Runenschmiede ${GODS[selGod].name} ` : "Runenschmiede "; }
 $("btn-start").addEventListener("click", ()=>{ if(selGod) pickStart(selGod); });
 $("btn-heroes-worlds").addEventListener("click", openWorlds);
-$("btn-heroes-menu").addEventListener("click", ()=>{ if(NET.guest||NET.host) netLeave(); else toTitle(); });
+$("btn-heroes-menu").addEventListener("click", ()=>{ toTitle(); });
 $("btn-shop3").addEventListener("click", ()=>{ if(!selGod) return; linkForge(selGod); shopFrom="ov-heroes"; renderShop(); only("ov-shop"); });
-function startGame(god, god2, m2){ unlockAudio(); setMusic("battle"); lastGod=god; lastGod2=god2||null; CZ=1; newRun(god, selWorld, god2||null, m2||null); only(null); $("hud").hidden=false; state="play"; lastT=performance.now(); acc=0; renderSlots(); hud(); }
+function startGame(god, god2, m2){ unlockAudio(); setMusic("battle"); lastGod=god; lastGod2=god2||null; CZ=1; NET.fx.length=0; newRun(god, selWorld, god2||null, m2||null); only(null); $("hud").hidden=false; state="play"; lastT=performance.now(); acc=0; warmGods(); renderSlots(); hud(); }
+function warmGods(){ ANIMQ.length=0; for(const p of G.coop?PLS():[G]){ heroAnim(p.god,heroStage(p.hl||0),G.world==="eis"); if(p.god==="hel") ANIMQ.push(["skelett",0,false]); } animWarm(1,G.world==="eis"); if(G.ice&&G.ice.rudel) ANIMQ.push(["wolf",0,true]); }
 /* ---------------- Laufende Runde speichern (nur Solo) ----------------
    Ein Eintrag pro Spielstand-Platz. Gegner und Geschosse auf dem Feld werden nicht gespeichert:
    die Runde geht mit frischen Gegnern in der gleichen Welle weiter (ein Bosskampf beginnt von vorn). */
@@ -2719,10 +2753,10 @@ $("btn-run-box").addEventListener("click", ()=>{ resumeRun(runRead()); });
 addEventListener("pagehide", saveRun);
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden) saveRun(); });
 let lastGod="donar", lastGod2=null;
-function pause(){ if(NET.guest){ if(state==="play" && NET.conn) NET.conn.send({t:"pause"}); return; } if(state!=="play") return; state="pause"; renderSlots(); show("ov-pause"); saveRun(); }
-function resume(){ if(NET.guest){ NET.conn&&NET.conn.send({t:"resume"}); return; } if(state!=="pause") return; hide("ov-pause"); state="play"; lastT=performance.now(); }
-$("pausebtn").addEventListener("click", pause); $("btn-resume").addEventListener("click", resume);
-$("btn-quit").addEventListener("click", ()=>{ hide("ov-pause"); state="play"; gameOver(); });
+function pause(by){ if(NET.guest){ if(state==="play" && NET.conn) NET.conn.send({t:"pause"}); return; } if(state!=="play") return; state="pause"; NET.by=by|0; renderSlots(); const net=NET.host&&NET.inRound; $("pause-by").textContent=net?`${by?pName(by)+" hat":"Du hast"} pausiert. Das Spiel ist für alle angehalten.`:""; show("ov-pause"); if(net) sendSlow(); saveRun(); }
+function resume(by){ if(NET.guest){ NET.conn&&NET.conn.send({t:"resume"}); return; } if(state!=="pause") return; hide("ov-pause"); state="play"; lastT=performance.now(); if(NET.host&&NET.inRound){ sendSlow(); if(by) feed(`${pName(by)} macht weiter`,by); } }
+$("pausebtn").addEventListener("click", ()=>pause()); $("btn-resume").addEventListener("click", ()=>resume());
+$("btn-quit").addEventListener("click", ()=>{ if(state!=="pause") return; hide("ov-pause"); state="play"; gameOver(); });
 function toggleSound(){ unlockAudio(); meta.sound=!meta.sound; saveMeta(); if(master) master.gain.value=meta.sound?.5:0; $("btn-sound").textContent=$("btn-sound2").textContent=`Ton: ${meta.sound?"an":"aus"}`; }
 $("btn-sound").addEventListener("click", toggleSound); $("btn-sound2").addEventListener("click", toggleSound);
 function musicLabel(){ $("btn-music").textContent=$("btn-music2").textContent=`Musik: ${meta.music===false?"aus":"an"}`; }
@@ -2730,13 +2764,13 @@ function toggleMusic(){ meta.music = meta.music===false; saveMeta(); unlockAudio
 $("btn-music").addEventListener("click", toggleMusic); $("btn-music2").addEventListener("click", toggleMusic); musicLabel();
 
 function gameOver(){
-  if(!NET.guest){ NET.live=[null,null]; liveClose(); }
+  if(!NET.guest){ NET.live=[null,null,null]; liveClose(); }
   if(state==="over") return; achCheck(); state="over"; setMusic("title"); if(!G.coop && !NET.guest && !NET.host && !BOT.on) runClear();
   const waves = G.wavesDone, earned = G.runes + Math.round((waves*5 + Math.min(150,Math.floor(G.kills/150)))*G.runeMul);
   meta.runes += earned; const souls=soulsForRun(G.kills,waves); meta.souls=(meta.souls||0)+souls;
   meta.runs=(meta.runs||0)+1; meta.totalKills=(meta.totalKills||0)+G.kills; meta.bestLevel=Math.max(meta.bestLevel||0,G.level);
   const ice=G.world==="eis"; meta.bestEis=meta.bestEis||{wave:0,kills:0,god:""}; const B=ice?meta.bestEis:meta.best; let record=false; meta.bestKoop=meta.bestKoop||{}; const KB=meta.bestKoop[G.world]||{wave:0,kills:0,gods:[]};
-  if(G.coop){ if(waves>KB.wave || (waves===KB.wave && G.kills>KB.kills)){ meta.bestKoop[G.world]={wave:waves,kills:G.kills,gods:[PL1().god,PL2().god]}; record=true; } }   // Koop hat einen eigenen Rekord
+  if(G.coop){ if(waves>KB.wave || (waves===KB.wave && G.kills>KB.kills)){ meta.bestKoop[G.world]={wave:waves,kills:G.kills,gods:PLS().map(p=>p.god)}; record=true; } }   // Koop hat einen eigenen Rekord
   else if(waves>B.wave || (waves===B.wave && G.kills>B.kills)){ const nb={wave:waves,kills:G.kills,god:G.god}; if(ice) meta.bestEis=nb; else meta.best=nb; record=true; }
   saveMeta();
   $("over-title").textContent = `Gefallen in ${WORLDS[G.world].name}, Welle ${G.wave}${G.coop?" (Koop)":""}`;
@@ -2749,7 +2783,7 @@ function gameOver(){
   $("hud").hidden=true; $("bossbar").hidden=true; show("ov-over");
   if(!ice && !G.coop) submitScore({wave:waves,kills:G.kills,god:G.god,time:Math.round(G.time),level:G.level});
   renderBoard("o-board","o-boardnote"); $("o-boardwrap").hidden = !db;
-  if(NET.host && NET.conn) NET.conn.send({ t:"over", title:$("over-title").textContent, waves, reached:G.wave, kills:G.kills, time:fmt(G.time), earned, souls, world:G.world, gods:[PL1().god,PL2().god], dmg:$("o-dmg").innerHTML });
+  $("btn-tolobby").hidden=!NET.host; $("btn-menu").textContent=NET.on?"Verlassen":"Heldenauswahl"; if(NET.host && NET.inRound){ roundEnd({ t:"over", title:$("over-title").textContent, waves, reached:G.wave, kills:G.kills, time:fmt(G.time), earned, souls, world:G.world, gods:PLS().map(p=>p.god), dmg:$("o-dmg").innerHTML }); }
 }
 $("btn-again").addEventListener("click", ()=>{ if(NET.guest) return; if(NET.host) netStart(); else startGame(lastGod, lastGod2); });
 $("btn-menu").addEventListener("click", ()=>{ if(NET.guest||NET.host) netLeave(); else toHeroes(); });
@@ -2767,7 +2801,7 @@ function buyIce(id){ const k=ICE_SKILLS.find(x=>x.id===id); if(!k || iceOwned(id
   meta.runes-=k.cost; meta.ice[id]=true; saveMeta(); return true; }
 // shop
 function renderShop(){
-  const fg=meta.forgeGod, lock = shopFrom==="ov-heroes";   // aus der Heldenwahl: nur der gewählte Held
+  const fg=meta.forgeGod, lock = shopFrom==="ov-heroes"||shopFrom==="ov-lobby";   // aus der Heldenwahl: nur der gewählte Held
   $("shop-gods").innerHTML = lock? "" : Object.entries(GODS).map(([g,d])=>`<button type="button" data-shopgod="${g}" class="${g===fg?"on":""}" style="--c:${d.color}">${d.name}</button>`).join("");
   $("shop-hint").textContent = `Dauerhafte Stärkung für ${GODS[fg].name}. Jeder Gott hat seine eigene Schmiede. Runen verdienst du mit jeder Welle und jedem Boss.`+(worldOpen("eis")?" Der Pfad nach Niflheim ganz unten gilt für alle Götter.":"");
   document.querySelector("#ov-shop h2.t").textContent = `Runenschmiede · ${GODS[fg].name}`;
@@ -2794,7 +2828,7 @@ $("shop").addEventListener("click", e=>{ const ib=e.target.closest("[data-ice]")
 let shopFrom="ov-title";
 $("btn-shop").addEventListener("click", ()=>{ shopFrom="ov-title"; renderShop(); only("ov-shop"); });
 $("btn-shop2").addEventListener("click", ()=>{ shopFrom="ov-over"; linkForge(NET.guest? meta.lastGod : lastGod); renderShop(); only("ov-shop"); });
-$("btn-shopback").addEventListener("click", ()=>{ if(shopFrom==="ov-over") only("ov-over"); else if(shopFrom==="ov-heroes"){ renderGods(); only("ov-heroes"); } else { renderGods(); only("ov-title"); } });
+$("btn-shopback").addEventListener("click", ()=>{ if(shopFrom==="ov-over") only("ov-over"); else if(shopFrom==="ov-lobby"){ if(NET.on) lobbyBack(); else only("ov-title"); } else if(shopFrom==="ov-heroes"){ renderGods(); only("ov-heroes"); } else { renderGods(); only("ov-title"); } });
 
 /* ---------------- Ruhmeshalle (shared via db, falls back to local) ---------------- */
 let db=null, uid=null, boardDocs=[], canWrite=null;
@@ -2929,33 +2963,50 @@ async function initShared(){
 }
 
 
-/* ---------------- Online-Koop (v39): Einladung per Link ----------------
-   Spieler 1 (Gastgeber) rechnet das ganze Spiel. Spieler 2 schickt nur seine Steuerung und Kartenwahl
-   und zeichnet den Stand, den Spieler 1 etwa 20-mal pro Sekunde schickt. Verbindung: PeerJS (WebRTC, Gerät zu Gerät);
-   der öffentliche PeerJS-Vermittler hilft nur beim Verbinden. Mit ?netz=lokal läuft es über BroadcastChannel (Tests). */
-const NET = { host:false, guest:false, conn:null, peer:null, code:"", in:{mx:0,my:0}, q:[], snd:[], t:0, hostGod:null, world:null, guestInfo:null, lost:false, sendT:0, lastIn:"", seen:0, ph:0, p1:null, wsig:"", live:[null,null], gotIn:false, on:false, fq:[], names:[], me:0 };
+/* ---------------- Online-Koop (v53): bis zu drei Spieler, Einladung per Link, Lobby ----------------
+   Spieler 1 (Gastgeber) rechnet das ganze Spiel. Damit es bei den anderen nicht hackt:
+   - Jeder bewegt seine Figur selbst und meldet nur die Position, der Gastgeber übernimmt sie.
+   - Bewegtes (Gegner, Geschosse, Mitspieler) kommt 20-mal pro Sekunde in kleinen Paketen über einen Kanal,
+     der verlorene Pakete überspringt, statt alles aufzuhalten. Der Gast zeigt es leicht verzögert und fliessend an.
+   - Einmaliges (Effekte, Beute, Meldungen, Karten, Abstimmungen) kommt über den sicheren Kanal.
+   Verbindung: PeerJS (WebRTC, Gerät zu Gerät). Mit ?netz=lokal läuft es über BroadcastChannel (Tests). */
+const NET = { on:false, host:false, guest:false, me:0, conn:null, peer:null, code:"", world:null, slots:[], rs:[], names:[], round:0, inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, buf:[], seen:0, lob_t:0 };
 const PEER_JS = "https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js";
 const URLP = new URLSearchParams(location.search), NET_LOCAL = URLP.get("netz")==="lokal";
 const GLOWN = new Map(Object.entries(GLOW).map(([k,v])=>[v,k]));
-const EKIND = Object.keys(ETYPES).concat(BOSSES), EST = ["walk","melee","aim","wind","dash","breath"], NE = 18, EBUF = new Int16Array(MAXE*NE);
-const ESC = [1,1,4,4,10,100,1000,1,1000,1,1,1,100,100,4,4,10,1000], PSC = [4,4,4,4,1000,1000,100,1];   // Faktoren für 16-Bit-Werte (weniger Daten online)
-const q16 = v => v>32767?32767:v<-32767?-32767:Math.round(v), rd = v => Math.round(v), r2 = v => Math.round(v*100)/100;
+const EKIND = Object.keys(ETYPES).concat(BOSSES), EKI = Object.fromEntries(EKIND.map((k,i)=>[k,i])), EST = ["walk","melee","aim","wind","dash","breath","sw"], ESI = Object.fromEntries(EST.map((k,i)=>[k,i]));
+const PKIND = ["axe","arrow","shard","barrel","soul","spear","other"], PELS = [null,...Object.keys(BEL)], EPK = ["arrow","frost","soul","fire"], GKIND = ["gem","coin","meat","magnet","apple","chest"];
+const NET_DT = 1/20, r2 = v => Math.round(v*100)/100, r1 = v => Math.round(v*10)/10;
+const CID = (()=>{ let c=null; try{ c=sessionStorage.getItem("gw-cid"); }catch(e){} if(!c){ c=Math.random().toString(36).slice(2,12); try{ sessionStorage.setItem("gw-cid",c); }catch(e){} } return c; })();   // gleicher Browser-Tab = gleicher Spieler beim Wiedereinstieg
+const cleanNick = s => String(s||"").replace(/[<>&"'\u0000-\u001f]/g,"").trim().slice(0,14);
+const myNick = () => cleanNick(meta.nick);
 function netLink(code){ const own=/^https?:$/.test(location.protocol) && !/claude/.test(location.host); return `${own?location.origin+location.pathname:"https://reckemonti.github.io/goetterwacht/"}?koop=${code}${NET_LOCAL?"&netz=lokal":""}`; }
 function loadPeer(){ return window.Peer ? Promise.resolve() : new Promise((ok,no)=>{ const sc=document.createElement("script"); sc.src=PEER_JS; sc.onload=()=>ok(); sc.onerror=()=>no(new Error("peerjs")); document.head.appendChild(sc); }); }
-function wrapPeer(c){ const w={ send:o=>{ try{ if(!c.open) return; if(o.t==="s" && c.dataChannel && c.dataChannel.bufferedAmount>4e5) return; c.send(o); }catch(e){} }, close:()=>{ try{ c.close(); }catch(e){} }, onData:null, onClose:null };
+// ---- Leitung: send = sicher und der Reihe nach, fast = schnell, darf verloren gehen
+function wrapPeer(c){ let fc=null; const w={ onData:null, onFast:null, onClose:null,
+    send:o=>{ try{ if(c.open) c.send(o); }catch(e){} },
+    fast:b=>{ try{ if(fc && fc.readyState==="open" && b.byteLength<15000){ if(fc.bufferedAmount<60000) fc.send(b); } else if(c.open && (!c.dataChannel || c.dataChannel.bufferedAmount<1e5)) c.send({t:"f",b}); }catch(e){} },
+    get quick(){ return !!fc && fc.readyState==="open"; }, close:()=>{ try{ c.close(); }catch(e){} } };
+  try{ const d=c.peerConnection.createDataChannel("gw-fast",{ negotiated:true, id:77, ordered:false, maxRetransmits:0 }); d.binaryType="arraybuffer"; d.onmessage=e=>w.onFast&&w.onFast(e.data); fc=d; }catch(e){}
   c.on("data", d=>w.onData&&w.onData(d)); c.on("close", ()=>w.onClose&&w.onClose()); c.on("error", ()=>w.onClose&&w.onClose()); return w; }
-function wrapBC(code, me){ const bc=new BroadcastChannel("gw-"+code), w={ send:o=>{ try{ bc.postMessage({from:me,o}); }catch(e){} }, close:()=>{ try{ bc.postMessage({from:me,o:{t:"bye"}}); bc.close(); }catch(e){} }, onData:null, onClose:null };
-  bc.onmessage=ev=>{ const m=ev.data; if(!m||m.from===me) return; if(m.o.t==="bye"){ w.onClose&&w.onClose(); return; } w.onData&&w.onData(m.o); }; return w; }
-function attach(w){ NET.conn=w; NET.seen=performance.now(); w.onData=netMsg; w.onClose=netClosed; }
-function lobby(title, msg){ only("ov-lobby"); $("btn-reload").hidden=true; $("lobby-title").textContent=title; $("lobby-msg").textContent=msg; $("lobby-linkrow").hidden=true; $("btn-lobby-start").hidden=true; $("btn-lobby-leave").textContent="Abbrechen"; }
+function hubBC(code, me, to, onNew){ // Testleitung: ein gemeinsamer Kanal, jede Nachricht hat Absender und Empfänger
+  const bc=new BroadcastChannel("gw-"+code), ws={};
+  const mkW=id=>ws[id]={ onData:null, onFast:null, onClose:null, quick:true, send:o=>{ try{ bc.postMessage({from:me,to:id,o}); }catch(e){} }, fast:b=>{ try{ bc.postMessage({from:me,to:id,f:1,o:b}); }catch(e){} }, close:()=>{ try{ bc.postMessage({from:me,to:id,o:{t:"bye"}}); }catch(e){} delete ws[id]; if(to) bc.close(); } };
+  bc.onmessage=ev=>{ const m=ev.data; if(!m||m.to!==me) return; let w=ws[m.from]; if(!w){ if(!onNew || m.f || m.o.t!=="hello") return; w=mkW(m.from); onNew(w); }
+    if(m.f){ w.onFast&&w.onFast(m.o); return; } if(m.o.t==="bye"){ delete ws[m.from]; w.onClose&&w.onClose(true); return; } w.onData&&w.onData(m.o); };
+  return { bc, w: to? mkW(to) : null, close:()=>{ try{ bc.close(); }catch(e){} } }; }
+const nTo=(s,o)=>{ if(s&&s.w) s.w.send(o); }, nAll=o=>{ for(const s of NET.slots) nTo(s,o); }, nRound=o=>{ if(NET.host) for(const s of NET.rs) nTo(s,o); };
 function showWait(title, msg, resumable){ $("wait-title").textContent=title; $("wait-msg").textContent=msg; $("btn-wait-resume").hidden=!resumable; show("ov-wait"); }
-function netReset(){ try{ NET.conn&&NET.conn.close(); }catch(e){} try{ NET.peer&&NET.peer.destroy(); }catch(e){} Object.assign(NET,{ host:false, guest:false, conn:null, peer:null, guestInfo:null, lost:false, p1:null, q:[], snd:[], in:{mx:0,my:0}, live:[null,null], gotIn:false }); liveClose(); $("btn-again").disabled=false; $("btn-again").textContent="Nochmals";
+function netReset(){ if(NET.host) for(const s of NET.slots) if(s.w){ s.w.onClose=null; s.w.send({t:"end"}); s.w.close(); } if(NET.conn){ NET.conn.onClose=null; NET.conn.close(); }
+  try{ NET.hub&&NET.hub.close(); }catch(e){} { const p=NET.peer; if(p) setTimeout(()=>{ try{ p.destroy(); }catch(e){} }, NET.host?400:0); }
+  Object.assign(NET,{ on:false, host:false, guest:false, me:0, conn:null, peer:null, hub:null, slots:[], rs:[], names:[], inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], tx:[], txs:[], bu:[], fx:[], buf:[], far:null }); liveClose(); $("btn-again").disabled=false; $("btn-again").textContent="Nochmals"; $("btn-tolobby").hidden=true; $("btn-menu").textContent="Heldenauswahl"; $("feed").innerHTML="";
   if(URLP.get("koop")) try{ history.replaceState(null,"",location.pathname+(NET_LOCAL?"?netz=lokal":"")); }catch(e){} }
-function netFail(msg){ const g=NET.guest; netReset(); G=null; state="title"; $("hud").hidden=true; $("bossbar").hidden=true; setMusic("title"); lobby("Online-Koop", msg); $("btn-lobby-leave").textContent="Hauptmenü"; }
+function lobbyNote(title, msg){ only("ov-lobby"); $("btn-reload").hidden=true; $("lobby-title").textContent=title; $("lobby-msg").textContent=msg; $("lobby-main").hidden=true; $("btn-lobby-start").hidden=true; $("btn-lobby-ready").hidden=true; $("btn-lobby-shop").hidden=true; $("btn-lobby-leave").textContent="Abbrechen"; }
+function netFail(msg){ netReset(); G=null; state="title"; $("hud").hidden=true; $("bossbar").hidden=true; setMusic("title"); lobbyNote("Online-Koop", msg); $("btn-lobby-leave").textContent="Hauptmenü"; }
 function freshReload(){ const u=new URL(location.href); u.searchParams.set("v", Date.now().toString(36)); location.replace(u.toString()); }   // neue Adresse = kein alter Zwischenspeicher
 $("btn-reload").addEventListener("click", freshReload);
 async function verCheck(){ // fragt GitHub Pages, ob es schon eine neuere Version gibt
-  if(!/^https?:$/.test(location.protocol) || !/github\.io$/.test(location.hostname) || NET.guest || NET.host) return;
+  if(!/^https?:$/.test(location.protocol) || !/github\.io$/.test(location.hostname) || NET.on) return;
   try{ const r=await fetch(location.pathname+"?vc="+Date.now(), {cache:"no-store"}); if(!r.ok) return; const m=(await r.text()).match(/GAME_VERSION\s*=\s*(\d+)/);
     if(m && +m[1]>GAME_VERSION){ const b=$("updbar"); b.querySelector("span").textContent=`Neue Version ${m[1]} ist da (du hast ${GAME_VERSION}).`; b.hidden=false; } }catch(e){} }
 $("updbar").querySelector("button").addEventListener("click", freshReload);
@@ -2963,48 +3014,79 @@ setTimeout(verCheck, 2500); setInterval(()=>{ if(state==="title") verCheck(); },
 function netLeave(){ netReset(); koop=false; koopNet=false; toTitle(); }
 const cleanGuest = m => { const up={}; for(const k in META) up[k]=clamp(Math.floor(Number(m&&m.up&&m.up[k])||0),0,META[k].max+(META[k].ext||0)); return { god:m.god, up, heroLv:cleanHeroes(m&&m.heroLv) }; };
 
+/* ---- Lobby ---- */
+function godFree(id, k){ return !NET.slots.some(s=>s.k!==k && s.god===id); }
+function lobView(){ if(NET.guest) return NET.lob; return { me:0, world:NET.world, run:NET.inRound, slots:NET.slots.map(slotView) }; }
+const slotView = s => ({ k:s.k, name:s.name, god:s.god, ready:s.k===0||s.ready, ping:s.ping==null?null:Math.round(s.ping), hl:(s.heroLv&&s.god?s.heroLv[s.god]:0)|0, lost:!!s.lost, on:!!s.playing });
+function lobSend(){ if(!NET.host) return; const slots=NET.slots.map(slotView); for(const s of NET.slots) nTo(s,{ t:"lob", v:GAME_VERSION, me:s.k, world:NET.world, run:NET.inRound&&!s.playing, slots }); lobbyRender(); }
+const slotName = s => s.name || "Spieler "+(s.k+1);
+function lobbyRender(){ const V=lobView(); if(!V || $("ov-lobby").hidden || !NET.on) return;
+  const mine=V.slots.find(s=>s.k===V.me)||{}, others=V.slots.filter(s=>s.k!==0), n=V.slots.length, all=others.every(s=>s.ready&&!s.lost), wait=others.filter(s=>!s.ready);
+  $("lobby-main").hidden=false; $("lobby-title").textContent="Lobby"; $("btn-lobby-leave").textContent="Verlassen"; $("btn-lobby-shop").hidden=!mine.god; $("lobby-linkrow").hidden=!NET.linkOk&&NET.host;
+  $("lobby-link").value=netLink(NET.code); $("btn-lobby-share").hidden=!navigator.share;
+  $("lobby-msg").textContent = V.run ? "Eine Runde läuft gerade. Du bist bei der nächsten dabei." : NET.host ? (n<2? "Schick den Link deinen Mitspielern. Sie erscheinen hier, sobald sie ihn öffnen." : all? "Alle sind bereit." : `Noch nicht bereit: ${wait.map(slotName).join(", ")}`) : mine.ready? "Du bist bereit. Der Gastgeber startet die Runde." : "Wähle deinen Gott und tippe auf «Bereit».";
+  $("lobby-world").textContent=`${WORLDS[V.world].name}, ${n} von ${MAXP_NET} Spielern. ${n<2?"Mit mehr Spielern kommen mehr und stärkere Gegner.":`Gegner: ${Math.round((COOP[n].cap-1)*100)} % mehr, mit ${Math.round((COOP[n].hp-1)*100)} % mehr Leben.`}`;
+  const sig=JSON.stringify([V.slots.map(s=>({...s,ping:0})),V.me,V.run]); 
+  if(sig!==NET.lobSig){ NET.lobSig=sig;
+    $("lobby-slots").innerHTML=Array.from({length:MAXP_NET},(_,k)=>{ const s=V.slots.find(x=>x.k===k); if(!s) return `<div class="lslot empty"><div class="lwait">ᛟ</div><div><h4>Freier Platz</h4><p>wartet auf einen Spieler …</p></div></div>`;
+      const g=GODS[s.god]; return `<div class="lslot${s.ready?" ok":""}" style="--c:${PCOLS[k]}"><canvas width="168" height="168" data-lg="${s.god||""}" data-st="${heroStage(s.hl)}"></canvas><div><h4>${esc(slotName(s))}${k===V.me?" <small>(du)</small>":""}</h4><p>${g?`${g.name}, Heldengrad ${s.hl}`:"wählt einen Gott …"}</p><span class="lst">${k===0?"★ Gastgeber":s.lost?"getrennt":s.ready?"✔ Bereit":"noch nicht bereit"}</span> <span class="lping" data-ping="${k}"></span></div></div>`; }).join("");
+    $("lobby-slots").querySelectorAll("canvas").forEach(cv2=>{ if(cv2.dataset.lg) cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,+cv2.dataset.st).img,0,0,168,168); });
+    $("lobby-gods").innerHTML=Object.entries(GODS).map(([id,g])=>{ const by=V.slots.find(s=>s.god===id&&s.k!==V.me); return `<button class="lgod${mine.god===id?" sel":""}" type="button" data-lgod="${id}" style="--c:${g.color}" ${by?"disabled":""}><canvas width="96" height="96" data-lg="${id}"></canvas><b>${g.name}</b><small>${by?esc(slotName(by)):g.title}</small></button>`; }).join("");
+    $("lobby-gods").querySelectorAll("canvas").forEach(cv2=>cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,heroStage(heroLv(cv2.dataset.lg))).img,0,0,96,96)); }
+  for(const s of V.slots){ const el=$("lobby-slots").querySelector(`[data-ping="${s.k}"]`); if(el) el.textContent=s.k&&s.ping!=null?`${s.ping} ms`:""; }
+  const st=$("btn-lobby-start"), rd=$("btn-lobby-ready"); st.hidden=!NET.host; st.disabled=!(n>1&&all); st.textContent=n<2?"Warte auf Mitspieler":all?"Ragnarök starten":"Warte, bis alle bereit sind"; rd.hidden=NET.host; rd.textContent=mine.ready?"Doch nicht bereit":"Bereit"; rd.classList.toggle("gold",!mine.ready); rd.disabled=!mine.god; }
+function lobbyOpen(){ NET.lobSig=""; only("ov-lobby"); $("btn-reload").hidden=true; const i=$("lobby-name"); if(document.activeElement!==i) i.value=myNick(); lobbyRender(); }
+function lobbyPick(id){ if(!GODS[id]) return; meta.lastGod=id; linkForge(id); saveMeta(); selGod=id;
+  if(NET.guest){ NET.conn&&NET.conn.send({ t:"pick", god:id, up:meta.up, heroLv:meta.heroLv }); return; } const s=NET.slots[0]; if(!s||!godFree(id,0)) return; s.god=id; s.up=meta.up; s.heroLv=cleanHeroes(meta.heroLv); lobSend(); }
+$("lobby-gods").addEventListener("click", e=>{ const b=e.target.closest("[data-lgod]"); if(b&&!b.disabled) lobbyPick(b.dataset.lgod); });
+$("lobby-name").addEventListener("input", e=>{ meta.nick=cleanNick(e.target.value); saveMeta(); if(NET.host){ NET.slots[0].name=meta.nick; lobSend(); } else if(NET.conn) NET.conn.send({t:"name",n:meta.nick}); });
+$("btn-lobby-ready").addEventListener("click", ()=>{ const V=NET.lob; if(!V||!NET.conn) return; unlockAudio(); const m=V.slots.find(s=>s.k===V.me); NET.conn.send({t:"ready",v:!(m&&m.ready)}); });
+$("btn-lobby-shop").addEventListener("click", ()=>{ const V=lobView(), m=V.slots.find(s=>s.k===V.me); if(!m||!m.god) return; selGod=m.god; linkForge(m.god); shopFrom="ov-lobby"; renderShop(); only("ov-shop"); });
+function lobbyBack(){ const V=lobView(), m=V&&V.slots.find(s=>s.k===V.me); lobbyOpen(); if(m&&m.god) lobbyPick(m.god); }   // aus der Runenschmiede zurück: neue Stufen melden
+function toLobby(){ G=null; state="title"; setMusic("title"); $("hud").hidden=true; $("bossbar").hidden=true; if(NET.host){ NET.slots=NET.slots.filter(s=>!s.lost); reSlot(); for(const s of NET.slots) s.ready=false; nAll({t:"tolob"}); lobSend(); } lobbyOpen(); }
+function reSlot(){ NET.slots.forEach((s,k)=>{ s.k=k; }); }
+
+/* ---- Verbinden ---- */
 const JOIN_MS = 120000, KNOCK_MS = 8000;
 const TURN = [ { urls:["turn:free.expressturn.com:3478","turn:free.expressturn.com:3478?transport=tcp"], username:"000000002109555920", credential:"kZVmmXvhDf1bCPOPIeP7PNhCgyo=" } ];   // Umweg-Server (ExpressTURN, Gratis-Konto von Nico) für Netze ohne direkte Verbindung (Mobilfunk, Hotspot)
 const PEER_OPT = { config:{ iceServers:[ {urls:"stun:stun.l.google.com:19302"}, {urls:"stun:stun.cloudflare.com:3478"}, ...TURN ] } };
-const NO_DIRECT = "Spieler 1 ist gefunden, aber die Verbindung kommt nicht zustande, auch nicht über den Umweg-Server. Versucht es nochmals oder beide in einem WLAN.";   // Gast klopft bis 2 Minuten lang alle 8 s an
+const NO_DIRECT = "Der Gastgeber ist gefunden, aber die Verbindung kommt nicht zustande, auch nicht über den Umweg-Server. Versucht es nochmals oder alle in einem WLAN.";   // Gast klopft bis 2 Minuten lang alle 8 s an
 function netRejoin(peer){ if(!peer || peer.destroyed || NET.peer!==peer || !peer.disconnected || peer._rj) return; peer._rj=true;
   setTimeout(()=>{ peer._rj=false; try{ if(NET.peer===peer && peer.disconnected && !peer.destroyed) peer.reconnect(); }catch(e){} }, 1500); }
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && NET.peer) netRejoin(NET.peer); });
-async function netHost(god){
-  netReset(); NET.host=true; NET.hostGod=god; NET.world=selWorld; meta.lastGod=god; saveMeta();
+async function netHost(){
+  netReset(); Object.assign(NET,{ on:true, host:true, world:selWorld, linkOk:false, lobSig:"" });
+  const god=GODS[meta.lastGod]?meta.lastGod:"donar"; linkForge(god); NET.slots=[{ k:0, name:myNick(), god, up:meta.up, heroLv:cleanHeroes(meta.heroLv), ready:true }];
   const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; NET.code=Array.from({length:6},()=>A[Math.floor(Math.random()*A.length)]).join("");
-  lobby("Online-Koop · Einladung", "Einladung wird erstellt …");
-  const ready=()=>{ $("lobby-linkrow").hidden=false; $("btn-lobby-share").hidden=!navigator.share; $("lobby-link").value=netLink(NET.code);
-    $("lobby-msg").textContent=`Schick diesen Link deinem Mitspieler. Du spielst ${GODS[god].name} in ${WORLDS[NET.world].name}. Lass diese Seite offen. Wenn du kurz in eine andere App wechselst (z. B. um den Link zu schicken), verbindet sie sich beim Zurückkommen neu …`; };
-  if(NET_LOCAL){ attach(wrapBC(NET.code,"h")); ready(); return; }
+  lobbyOpen(); const ready=()=>{ NET.linkOk=true; lobbyRender(); };
+  if(NET_LOCAL){ NET.hub=hubBC(NET.code,"h",null,hostNew); ready(); return; }
+  $("lobby-msg").textContent="Einladung wird erstellt …";
   try{ await loadPeer(); }catch(e){ netFail("Die Verbindungs-Bibliothek konnte nicht geladen werden. Prüfe das Internet."); return; }
   if(!NET.host) return;
   const peer=new Peer("gwacht-"+NET.code.toLowerCase(), PEER_OPT); NET.peer=peer;
-  peer.on("open", ready);
-  peer.on("connection", c=>{ if(!G){ $("lobby-msg").textContent="Mitspieler klopft an, Verbindung wird aufgebaut …"; setTimeout(()=>{ if(NET.host && !c.open && !NET.conn && NET.peer===peer) $("lobby-msg").textContent=NO_DIRECT.replace("Spieler 1 ist gefunden","Dein Mitspieler hat angeklopft"); }, KNOCK_MS+1000); }
-    c.on("open", ()=>{
-    if(NET.conn && G && G.coop && performance.now()-NET.seen>4000){ const old=NET.conn; old.onClose=null; old.onData=null; netClosed(); try{ old.close(); }catch(e){} }   // alte Verbindung ist still: der Gast kommt zurück
-    if(NET.conn && G){ try{ c.send({t:"full"}); }catch(e){} setTimeout(()=>{ try{ c.close(); }catch(e){} },500); return; }
-    if(NET.conn){ const old=NET.conn; old.onClose=null; old.onData=null; old.close(); NET.conn=null; NET.guestInfo=null; $("btn-lobby-start").hidden=true; }   // Gast hat neu angeklopft: neue Verbindung gilt
-    attach(wrapPeer(c)); }); });
-  peer.on("open", ()=>{ peer._opened=true; });
+  peer.on("open", ()=>{ peer._opened=true; ready(); });
+  peer.on("connection", c=>{ if(!NET.inRound){ $("lobby-msg").textContent="Ein Mitspieler klopft an, Verbindung wird aufgebaut …"; setTimeout(()=>{ if(NET.host && NET.peer===peer && !NET.inRound){ if(!c.open) $("lobby-msg").textContent=NO_DIRECT.replace("Der Gastgeber ist gefunden","Ein Mitspieler hat angeklopft"); else lobbyRender(); } }, KNOCK_MS+1000); }
+    c.on("open", ()=>hostNew(wrapPeer(c))); });
   peer.on("disconnected", ()=>netRejoin(peer));   // z. B. Handy kurz in einer anderen App: Vermittler neu verbinden, Einladung bleibt gültig
   peer.on("error", e=>{ if(NET.peer!==peer) return;
     if(["network","disconnected","socket-error","socket-closed","server-error","peer-unavailable","webrtc"].includes(e.type) || (peer._opened && e.type==="unavailable-id")){ netRejoin(peer); return; }
-    if(!NET.conn) netFail(`Online-Koop geht hier nicht (${e.type}). Öffne das Spiel unter reckemonti.github.io/goetterwacht und versuch es nochmals.`); });
+    if(NET.slots.length<2) netFail(`Online-Koop geht hier nicht (${e.type}). Öffne das Spiel unter reckemonti.github.io/goetterwacht und versuch es nochmals.`); });
 }
 async function netJoin(code){
-  netReset(); NET.guest=true; NET.code=code; lobby("Online-Koop", "Verbinde mit Spieler 1 …");
-  if(NET_LOCAL){ attach(wrapBC(code,"g")); NET.conn.send({t:"hello", v:GAME_VERSION}); NET.conn.send({t:"auto", v:cardMode()==="auto"}); return; }
+  netReset(); Object.assign(NET,{ on:true, guest:true, code, lobSig:"" }); lobbyNote("Online-Koop", "Verbinde mit dem Gastgeber …");
+  const greet=()=>{ NET.seen=performance.now(); NET.conn.send({ t:"hello", v:GAME_VERSION, cid:CID, name:myNick() }); NET.conn.send({ t:"auto", v:cardMode()==="auto" }); };
+  const attach=w=>{ NET.conn=w; w.onData=guestMsg; w.onFast=guestFast; w.onClose=bye=>guestClosed(bye); greet(); };
+  if(NET_LOCAL){ NET.hub=hubBC(code,"g"+CID,"h"); attach(NET.hub.w); let n=0; const iv=setInterval(()=>{ if(!NET.guest || NET.lob || G || ++n>60){ clearInterval(iv); return; } greet(); },700); return; }
   try{ await loadPeer(); }catch(e){ netFail("Die Verbindungs-Bibliothek konnte nicht geladen werden. Prüfe das Internet."); return; }
+  if(!NET.guest) return;
   const peer=new Peer(PEER_OPT); NET.peer=peer; const t0=performance.now(); let tries=0, started=false, why="", found=false;
   const knock=()=>{ if(!NET.guest || NET.conn || NET.peer!==peer) return;
-    if(peer.destroyed || performance.now()-t0>JOIN_MS){ netFail(found && why!=="nohost" ? NO_DIRECT : "Keine Verbindung zu Spieler 1. Er muss das Spiel mit der Einladung offen und vorne haben. Sonst um einen neuen Link bitten."); return; }
+    if(peer.destroyed || performance.now()-t0>JOIN_MS){ netFail(found && why!=="nohost" ? NO_DIRECT : "Keine Verbindung zum Gastgeber. Er muss das Spiel mit der Einladung offen und vorne haben. Sonst um einen neuen Link bitten."); return; }
     if(peer.disconnected){ netRejoin(peer); setTimeout(knock,3000); return; }
-    if(++tries>1) $("lobby-msg").textContent = why==="nohost" ? `Warte auf Spieler 1 … (Versuch ${tries}). Spieler 1 ist gerade nicht erreichbar: Er muss das Spiel mit der Einladung offen und vorne haben.` : `Versuch ${tries}: ${NO_DIRECT}`;
+    if(++tries>1) $("lobby-msg").textContent = why==="nohost" ? `Warte auf den Gastgeber … (Versuch ${tries}). Er muss das Spiel mit der Einladung offen und vorne haben.` : `Versuch ${tries}: ${NO_DIRECT}`;
     why="";
     const c=peer.connect("gwacht-"+code.toLowerCase(), {reliable:true});
-    c.on("open", ()=>{ if(NET.conn || !NET.guest){ try{ c.close(); }catch(e){} return; } attach(wrapPeer(c)); NET.conn.send({t:"hello", v:GAME_VERSION}); NET.conn.send({t:"auto", v:cardMode()==="auto"}); });
+    c.on("open", ()=>{ if(NET.conn || !NET.guest || NET.peer!==peer){ try{ c.close(); }catch(e){} return; } attach(wrapPeer(c)); });
     setTimeout(()=>{ if(NET.guest && !NET.conn && NET.peer===peer){ if(why!=="nohost") found=true; try{ c.close(); }catch(e){} knock(); } }, KNOCK_MS); };
   peer.on("open", ()=>{ if(started) return; started=true; knock(); });
   peer.on("disconnected", ()=>{ if(!NET.conn) netRejoin(peer); });
@@ -3014,167 +3096,259 @@ async function netJoin(code){
     netFail(`Verbindung fehlgeschlagen (${e.type}).`); });
   setTimeout(()=>{ if(NET.guest && NET.peer===peer && !started && !NET.conn) netFail("Der Verbindungsdienst antwortet nicht. Prüfe das Internet und lade die Seite neu."); }, 30000);
 }
-function netPick(id){ if(!NET.conn) return; meta.lastGod=id; linkForge(id); saveMeta(); NET.conn.send({t:"pick", god:id, up:meta.up, heroLv:meta.heroLv}); lobby("Online-Koop", `Bereit mit ${GODS[id].name}. Warte, bis Spieler 1 startet …`); $("btn-lobby-leave").textContent="Verlassen"; }
-function netCard(i){ if(!NET.conn) return; NET.conn.send({t:"card", i}); if(liveUiOn()){ liveClose(); return; } hide("ov-level"); state="wait"; }
-function netBack(){ // Gast ist nach einem Abbruch zurück: gleiche Runde, gleicher Gott, Stand bleibt
-  NET.lost=false; NET.gotIn=false; NET.in={mx:0,my:0}; NET.live[1]=null; if(G.lvq) G.lvq[1]=0; NET.p1=null; NET.ph=pHead;
-  const p=PL2(); if(p.down){ p.down=false; p.revT=0; p.hp=Math.max(p.hp, p.maxHp*.5); } p.inv=Math.max(p.inv||0,3);
-  NET.conn.send({ t:"start", re:1, world:G.world, g1:PL1().god, g2:p.god, decor:DECOR }); banner("Mitspieler ist zurück","Weiter geht's zu zweit"); }
-function netStart(){ if(!NET.host||!NET.conn||!NET.guestInfo) return; selWorld=NET.world; koop=true; koopNet=true; NET.lost=false; NET.in={mx:0,my:0}; NET.live=[null,null]; NET.gotIn=false; liveClose();
-  startGame(NET.hostGod, NET.guestInfo.god, NET.guestInfo);
-  NET.conn.send({ t:"start", world:NET.world, g1:NET.hostGod, g2:NET.guestInfo.god, decor:DECOR }); }
-function netMsg(m){
-  if(!m || typeof m!=="object") return; NET.seen=performance.now();
-  if(NET.host){
-    if(m.t==="hello" && G && state!=="over" && G.coop){ netBack(); return; }   // Gast kommt in die laufende Runde zurück
-    if(m.t==="hello"){ NET.conn.send({t:"lobby", world:NET.world, god:NET.hostGod, v:GAME_VERSION}); $("lobby-msg").textContent="Mitspieler ist verbunden und wählt seinen Gott …"; return; }
-    if(m.t==="pick"){ if(!GODS[m.god] || m.god===NET.hostGod){ NET.conn.send({t:"lobby", world:NET.world, god:NET.hostGod, v:GAME_VERSION, taken:1}); return; }
-      NET.guestInfo=cleanGuest(m); if(G && state!=="over") return;
-      $("lobby-msg").textContent=`${GODS[m.god].name} ist bereit. Du spielst ${GODS[NET.hostGod].name} in ${WORLDS[NET.world].name}.`; $("btn-lobby-start").hidden=false; $("btn-lobby-start").focus({preventScroll:true}); return; }
-    if(m.t==="in"){ NET.gotIn=true; NET.in={ mx:clamp(+m.mx||0,-1,1), my:clamp(+m.my||0,-1,1) }; return; }
-    if(m.t==="auto"){ NET.auto2=!!m.v; return; }
-    if(m.t==="cardopen"){ if(G && NET.live[1]) NET.live[1].open=true; return; }
-    if(m.t==="cardclose"){ if(G && NET.live[1]) NET.live[1].open=false; return; }
-    if(m.t==="card"){ if(G && NET.live[1]){ livePick(1, m.i); return; } if(G && state==="level" && G.coop && G.pid===1 && offers[m.i|0]) choose(offers[m.i|0]); return; }
-    if(m.t==="reroll"){ if(G && NET.live[1]){ liveReroll(1); return; } if(G && state==="level" && G.pid===1 && G.rerolls>0){ G.rerolls--; state="play"; openLevel(); } return; }
-    if(m.t==="pause"){ pause(); return; } if(m.t==="resume"){ resume(); return; }
-    return; }
-  if(NET.guest){
-    if(m.t==="lobby"){ if(m.v!==GAME_VERSION){ netFail(m.v>GAME_VERSION? `Spieler 1 hat schon Version ${m.v}, du noch ${GAME_VERSION}. Lade die Seite neu, dann nochmals den Link öffnen.` : `Du hast schon Version ${GAME_VERSION}, Spieler 1 noch ${m.v}. Spieler 1 muss die Seite neu laden und dir einen neuen Link schicken.`); if(m.v>GAME_VERSION) $("btn-reload").hidden=false; return; }
-      NET.hostGod=m.god; NET.world=m.world; selWorld=m.world; koop=true; koopNet=false; openHeroes(); if(m.taken) $("heroes-sub").textContent="Diesen Gott spielt schon Spieler 1. Wähle einen anderen"; return; }
-    if(m.t==="start"){ guestStart(m); if(m.re) banner("Wieder dabei","Du bist zurück in eurer Runde"); return; }
-    if(m.t==="s"){ applySnap(m); return; }
-    if(m.t==="cards" && m.live){ if(!G) return; const fresh=!NET.gopen; liveUi(m.title, m.html, m.rerolls, NET.gopen); if(fresh) sfx("level"); return; }
-    if(m.t==="cardsoff"){ liveClose(); return; }
-    if(m.t==="cards"){ if(!G) return; hide("ov-wait"); $("level-title").textContent=m.title; $("cards").innerHTML=m.html; $("btn-reroll").hidden=!(m.rerolls>0); $("btn-reroll").textContent=`Neu würfeln (${m.rerolls})`; show("ov-level"); state="level"; sfx("level"); return; }
-    if(m.t==="over"){ guestOver(m); return; }
-    if(m.t==="full"){ netFail("Diese Einladung ist schon besetzt."); return; }
-  }
+
+/* ---- Gastgeber ---- */
+function hostNew(w){ w.onData=m=>hostMsg(w,m); w.onFast=b=>{ if(w.slot) hostIn(w.slot,b); }; w.onClose=()=>{ if(w.slot && w.slot.w===w) slotClosed(w.slot); }; }
+function hostMsg(w,m){
+  if(!m || typeof m!=="object" || !NET.host) return; const s=w.slot; if(s) s.seen=performance.now();
+  if(m.t==="f"){ if(s) hostIn(s,m.b); return; }
+  if(m.t==="hello"){ if(m.v!==GAME_VERSION){ w.send({t:"lobby",v:GAME_VERSION,world:NET.world,god:NET.slots[0].god}); w.send({t:"lob",v:GAME_VERSION}); return; }
+    if(s){ lobSend(); return; }
+    const cid=String(m.cid||"").slice(0,20); let q=NET.slots.find(x=>x.k && x.cid===cid) || (NET.inRound? NET.slots.find(x=>x.lost) : null);
+    if(q){ if(q.w && q.w!==w){ q.w.onClose=null; q.w.onData=null; q.w.onFast=null; q.w.close(); } }   // gleicher Spieler kommt zurück
+    else { if(NET.slots.length>=MAXP_NET){ w.send({t:"full"}); return; } q={ k:NET.slots.length, cid, god:null, ready:false }; NET.slots.push(q); }
+    q.w=w; w.slot=q; q.cid=cid; q.lost=false; q.in=null; q.seen=performance.now(); q.last=null; q.name=cleanNick(m.name)||q.name||"";
+    if(NET.inRound && q.playing) slotBack(q); else if(NET.inRound) feed(`${slotName(q)} wartet in der Lobby`, q.k);
+    lobSend(); return; }
+  if(!s) return;
+  if(m.t==="hb"){ w.send({t:"hbr",T:m.T}); if(typeof m.p==="number"){ s.ping=m.p; if(!NET.inRound) lobbyRender(); } return; }
+  if(m.t==="name"){ s.name=cleanNick(m.n); lobSend(); return; }
+  if(m.t==="pick"){ if(!GODS[m.god] || !godFree(m.god,s.k)){ lobSend(); return; } const c=cleanGuest(m); Object.assign(s,c); lobSend(); return; }
+  if(m.t==="ready"){ s.ready=!!m.v && !!s.god; lobSend(); return; }
+  if(m.t==="auto"){ s.auto=!!m.v; return; }
+  if(!G || !s.playing) return; const k=s.pid, L=NET.live[k];
+  if(m.t==="cardopen"){ if(L) L.open=true; } else if(m.t==="cardclose"){ if(L) L.open=false; }
+  else if(m.t==="card"){ if(L) livePick(k,m.i); } else if(m.t==="reroll"){ if(L) liveReroll(k); }
+  else if(m.t==="pause") pause(k); else if(m.t==="resume") resume(k);
+  else if(m.t==="fok") fateOk(k); else if(m.t==="vote") castVote(k,!!m.v);
 }
-function netClosed(){
-  if(!NET.conn) return; const oc=NET.conn; oc.onData=null; oc.onClose=null; NET.conn=null;
-  if(NET.guest){ const code=NET.code, inGame=!!G && state!=="over"; netFail("Die Verbindung zu Spieler 1 ist abgebrochen.");
-    if(inGame && code){ $("lobby-msg").textContent="Die Verbindung ist abgebrochen. Ich versuche, wieder in eure Runde zu kommen …"; setTimeout(()=>{ if(!NET.guest && !G && !$("ov-lobby").hidden) netJoin(code); },1500); } return; }
-  if(!NET.host) return;
-  if(G && state!=="over" && G.coop){ NET.lost=true; NET.live[1]=null; const p=PL2(); p.down=true; p.hp=0;
-    if(state==="level" && G.pid===1){ G.lvTurn=0; swapP(); G.pendingLv--; G.chest=false; state="play"; lastT=performance.now(); }
-    hide("ov-wait"); banner("Mitspieler getrennt","Er kann mit dem gleichen Link wieder einsteigen"); if(PL1().down) gameOver(); else if(NET_LOCAL) attach(wrapBC(NET.code,"h")); }
-  else if(!G){ NET.guestInfo=null; $("btn-lobby-start").hidden=true; $("lobby-msg").textContent="Der Mitspieler hat die Verbindung getrennt. Schick den Link nochmals."; if(NET_LOCAL) attach(wrapBC(NET.code,"h")); }
-}
-function plainFx(o){ const r={}; for(const k in o){ const v=o[k]; if(typeof v==="function") continue; if(v && typeof v==="object"){ if(v.getContext){ const n=GLOWN.get(v); if(n) r[k]="@"+n; continue; } if("on" in v && "kind" in v) continue; } r[k]=v; } return r; }
+function slotClosed(s){ // Verbindung eines Mitspielers ist weg
+  s.w=null; s.in=null; if(NET.inRound && s.playing){ s.lost=true; NET.live[s.pid]=null; if(G.lvq) G.lvq[s.pid]=0; const p=PLk(s.pid); p.gone=true; p.down=true; p.hp=0; p.mins=[]; hide("ov-wait");
+    banner(`${pName(s.pid)} ist getrennt`,"Der gleiche Link führt zurück in die Runde"); feed(`${pName(s.pid)} hat die Verbindung verloren`, s.pid);
+    if(PLS().every(q=>q.down)){ if(state==="fate") fateDone(); if(state==="coin") coinEnd(); if(state==="play"||state==="pause"){ hide("ov-pause"); state="play"; gameOver(); } } else { if(state==="fate") fateOk(-1); if(state==="coin") castVote(-1); } renderSlots(); }
+  else { NET.slots=NET.slots.filter(x=>x!==s); if(!NET.inRound) reSlot(); }
+  lobSend(); }
+function slotBack(s){ // zurück in der laufenden Runde: gleicher Gott, Stand bleibt
+  const p=PLk(s.pid); p.gone=false; if(p.down){ p.down=false; p.revT=0; p.hp=Math.max(p.hp,p.maxHp*.5); } p.inv=Math.max(p.inv||0,3); NET.live[s.pid]=null; if(G.lvq) G.lvq[s.pid]=0;
+  sendStart(s,true); banner(`${pName(s.pid)} ist zurück`,"Weiter geht's gemeinsam"); feed(`${pName(s.pid)} ist wieder dabei`, s.pid); renderSlots(); }
+function sendStart(s,re){ s.last=null; s.fresh=true; nTo(s,{ t:"start", re:re?1:0, round:NET.round, me:s.pid, world:G.world, names:NET.names, gods:PLS().map(p=>({god:p.god,hl:p.hl})), decor:DECOR });
+  if(re){ nTo(s,{ t:"ev", T:performance.now(), r:NET.round, fx:[["p",pools],["c",craters],["t",teles]].flatMap(([c,a])=>a.map(o=>[c,plainFx(o)])) }); if(state==="fate") nTo(s,{t:"fate",v:NET.fateV,ok:1}); if(state==="coin") nTo(s,{t:"coin",votes:NET.votes,left:NET.voteT}); } }
+function netStart(){ if(!NET.host) return; NET.slots=NET.slots.filter(s=>!s.k || s.w); reSlot(); const P=NET.slots.filter(s=>s.k===0||s.god); if(P.length<2){ toLobby(); return; }
+  selWorld=NET.world; koop=true; koopNet=true; NET.round=(NET.round+1)&0xffff; NET.inRound=true; NET.live=[null,null,null]; liveClose(); $("feed").innerHTML="";
+  { const u=NET.slots[0]; linkForge(u.god); u.up=meta.up; u.heroLv=cleanHeroes(meta.heroLv); }
+  P.forEach((s,i)=>{ s.pid=i; s.playing=true; s.in=null; }); NET.rs=P; NET.names=P.map(slotName); Object.assign(NET,{ q:[], fq:[], snd:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, gm:null });
+  startGame(P[0].god, P.slice(1).map(s=>({ god:s.god, up:s.up, heroLv:s.heroLv }))); G.lvq=[0,0,0]; NET.fx.length=0; for(const s of P) if(s.pid) sendStart(s); lobSend(); }
+function roundEnd(o){ NET.inRound=false; nRound(o); for(const s of NET.slots){ s.playing=false; s.ready=false; } NET.rs=[]; NET.slots=NET.slots.filter(s=>!s.lost); reSlot(); lobSend(); }
+function hostIn(s,b){ if(!(b instanceof ArrayBuffer)) b=ArrayBuffer.isView(b)? b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength) : null; if(!b || b.byteLength<43) return; const d=new DataView(b); if(d.getUint8(0)!==2 || !s.playing || d.getUint16(1,true)!==NET.round) return;
+  const q=d.getUint32(3,true); if(s.in && q<=s.in.q) return; const now=performance.now(); s.seen=now;
+  const x=d.getFloat32(7,true), y=d.getFloat32(11,true), ax=d.getFloat32(21,true), ay=d.getFloat32(25,true); if(![x,y,ax,ay].every(Number.isFinite)) return;
+  s.in={ q, x:clamp(x,-WORLD,WORLD), y:clamp(y,-WORLD,WORLD), mx:clamp(d.getInt8(15)/100,-1,1), my:clamp(d.getInt8(16)/100,-1,1), hw:clamp(d.getUint16(17,true),200,2600), hh:clamp(d.getUint16(19,true),200,2600), ax, ay, t:now };
+  const e=d.getFloat64(29,true); if(e>0){ const r=now-e; if(r>=0&&r<3000){ s.rtt=s.rtt==null?r:s.rtt*.85+r*.15; s.ping=s.rtt; } } }
+function plainFx(o){ const r={}; for(const k in o){ const v=o[k]; if(typeof v==="function"||v===undefined) continue; if(v && typeof v==="object"){ if(v.getContext){ const n=GLOWN.get(v); if(n) r[k]="@"+n; continue; } if("on" in v && "kind" in v) continue; } r[k]= typeof v==="number"? Math.round(v*1000)/1000 : k==="pts"? v.map(p=>p.map(Math.round)) : v; } return r; }
 function unFx(o){ for(const k in o){ const v=o[k]; if(typeof v==="string" && v[0]==="@" && GLOW[v.slice(1)]) o[k]=GLOW[v.slice(1)]; } return o; }
-function plainP(P){ const o={}; for(const k of PK){ if(k==="up") continue; let v=P[k];
-  if(k==="weapons"){ const w={}; for(const id in v){ const x=v[id]; w[id]={ id, lvl:x.lvl, evo:x.evo, ang:x.ang||0, curR:x.curR||0, c:x.c||0 }; } v=w; }
-  else if(k==="ravens") v=(v||[]).map(r=>({ a:r.a, x:r.x, y:r.y, dive:r.dive, sx:r.sx||0, sy:r.sy||0, tx:r.tx||0, ty:r.ty||0 }));
-  else if(k==="kt") continue;
-  o[k]=v; } return o; }
-function packE(cx,cy){ let n=0; for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on) continue; if(!e.boss && (Math.abs(e.x-cx)>1500 || Math.abs(e.y-cy)>1100)) continue; const b=n*NE;
-    const v=[i, EKIND.indexOf(e.kind), e.x, e.y, e.r, e.scale, e.bob%TAU, e.face, e.fl||0, (e.boss?1:0)|(e.big?2:0)|(e.elite?4:0)|(e.ice?8:0)|(e.frozen>0?16:0)|(e.slow>0?32:0), e.tier||0, Math.max(0,EST.indexOf(e.st)),
-      e.stT||0, e.stM||1, e.mx||0, e.my||0, e.mr||0, e.aimA||0];
-    for(let f=0;f<NE;f++) EBUF[b+f]=q16(v[f]*ESC[f]); n++; }
-  return EBUF.slice(0,n*NE).buffer; }
-function packPt(){ let n=(pHead-NET.ph+MAXPT)%MAXPT; NET.ph=pHead; n=Math.min(n,500); const a=new Int16Array(n*8);
-  for(let j=0;j<n;j++){ const i=(pHead-n+j+MAXPT)%MAXPT, b=j*8, v=[pt.x[i],pt.y[i],pt.vx[i],pt.vy[i],pt.l[i],pt.m[i],pt.s[i],pt.c[i]]; for(let f=0;f<8;f++) a[b+f]=q16(v[f]*PSC[f]); } return a.buffer; }
-function snap(){ const C=PL2();
-  return { t:"s", st:state, g:{ wave:G.wave, waveT:G.waveT, phase:G.phase, kills:G.kills, runes:G.runes, level:G.level, xp:G.xp, xpNeed:G.xpNeed, event:G.event, world:G.world, cine:G.cine||0, ultiDim:G.ultiDim||0, time:G.time, hitstop:G.hitstop||0, lvTurn:G.lvTurn, chest:!!G.chest, lvt:NET.live[1]?NET.live[1].t:0, lvn:NET.live[1]?1+((G.lvq&&G.lvq[1])||0):0, shrines:G.shrines.map(plainFx) },
-    p:[plainP(PL1()), plainP(PL2())], e:packE(C.x,C.y), b:(G.bosses||[]).filter(b=>b.on).map(b=>[b.id, b.name||"", b.hp, b.maxHp]), boss:G.boss&&G.boss.on?G.boss.id:-1,
-    pr:PR.filter(p=>p.on).map(p=>[p.kind,rd(p.x),rd(p.y),rd(p.vx),rd(p.vy),r2(p.r),r2(p.rot||0),p.evo?1:0,p.el||0]), ep:EP.filter(p=>p.on).map(p=>[p.kind,rd(p.x),rd(p.y),rd(p.vx),rd(p.vy),r2(p.r)]),
-    gm:GM.filter(g=>g.on).map(g=>[g.k,rd(g.x),rd(g.y),r2(g.t)]), tx:TX.filter(t=>t.on).map(t=>[rd(t.x),rd(t.y),t.v,r2(t.l),t.c]),
-    fx:{ effects:effects.map(plainFx), pools:pools.map(plainFx), teles:teles.map(plainFx), craters:craters.map(plainFx), spirals:spirals.map(plainFx), allies:allies.map(plainFx), storms:storms.map(plainFx), icewaves:icewaves.map(plainFx) },
-    pt:packPt(), fxs:[shake,flash,kick], q:NET.q.splice(0), snd:NET.snd.splice(0) }; }
-const NET_DT = 1/15;   // 15 Stände pro Sekunde an den Mitspieler
+// langsamer Stand: nur was sich geändert hat, etwa 5-mal pro Sekunde
+const SLOWP = "god hp maxHp speed area magnet weapons passives revives rerolls fate buffs combos frenzyT hl chillT shield bearT hasteT revT gone down sk ice".split(" ");
+function slowState(){ const g={ st:state, by:NET.by, wave:G.wave, waveT:r1(G.waveT), phase:G.phase, kills:G.kills, runes:G.runes, level:G.level, xp:r1(G.xp), xpNeed:G.xpNeed, event:G.event, world:G.world, cine:r1(Math.max(0,G.cine||0)), ultiDim:r1(Math.max(0,G.ultiDim||0)), time:Math.round(G.time),
+    shr:G.shrines.map(h=>[h.id,Math.round(h.x),Math.round(h.y),r2(h.prog),Math.round(h.life)]), bs:(G.bosses||[]).filter(b=>b.on).map(b=>[b.id,b.name||"",Math.round(b.hp),Math.round(b.maxHp)]), lv:NET.live.map((L,k)=>L?[r1(L.t),1+((G.lvq&&G.lvq[k])||0)]:0) };
+  const num=v=>typeof v==="number"?Math.max(0,r1(v)):v;
+  return [g,...PLS().map(P=>{ const o={}; for(const k of SLOWP){ let v=P[k]; if(k==="weapons"){ const w={}; for(const id in v) w[id]=[v[id].lvl,v[id].evo?1:0]; v=w; } else if(k==="buffs"){ const w={}; for(const id in v) if(v[id]>0) w[id]=r1(v[id]); v=w; } else if(k!=="fate"&&k!=="speed"&&k!=="area") v=num(v); o[k]=v; } return o; })]; }
+function sendSlow(){ if(!NET.host||!NET.inRound||!G) return; const S=slowState().map(o=>{ const r={}; for(const k in o) if(o[k]!==undefined) r[k]=JSON.stringify(o[k]); return r; });
+  for(const s of NET.rs){ if(!s.w||!s.pid) continue; const L0=s.last||(s.last=S.map(()=>({}))); let any=false; const out=S.map((o,i)=>{ const r={}; for(const k in o) if(L0[i][k]!==o[k]){ L0[i][k]=o[k]; r[k]=JSON.parse(o[k]); any=true; } return r; }); if(any) nTo(s,{ t:"sl", r:NET.round, s:out }); } }
+function gemDiff(full){ // Beute am Boden: nur neu, weg oder «fliegt zu Spieler k»
+  const S=NET.gm||(NET.gm=GM.map(()=>({on:false,gn:0,v:-1}))), out=[], all=[];
+  for(let i=0;i<GM.length;i++){ const g=GM[i], s=S[i], add=[1,i,GKIND.indexOf(g.k),Math.round(g.x),Math.round(g.y),g.t|0]; if(full && g.on) all.push(...add);
+    if(!g.on){ if(s.on){ s.on=false; out.push(0,i); } continue; }
+    if(!s.on || s.gn!==(g.gn|0) || s.t!==g.t){ if(s.on) out.push(0,i); s.on=true; s.gn=g.gn|0; s.t=g.t; s.v=-1; out.push(...add); }
+    if(g.sp>0){ const k=nearP(g.x,g.y).pid|0; if(s.v!==k){ s.v=k; out.push(2,i,k); } } }
+  return [out,all]; }
+const WB = new ArrayBuffer(65536), WV = new DataView(WB), WE = new TextEncoder();
+function packFast(s,seq,now){ // Bewegtes im Blickfeld dieses Mitspielers
+  let o=0; const u8=v=>{ WV.setUint8(o,v<0?0:v>255?255:v); o++; }, i16=v=>{ WV.setInt16(o,v>32767?32767:v<-32767?-32767:Math.round(v),true); o+=2; }, u16=v=>{ WV.setUint16(o,v<0?0:v>65535?65535:v,true); o+=2; }, f32=v=>{ WV.setFloat32(o,v,true); o+=4; };
+  const P=PLS(), me=P[s.pid], I=s.in, cx=I?I.x:me.x, cy=I?I.y:me.y, hw=(I?I.hw:900)+240, hh=(I?I.hh:700)+240, near=(x,y)=>Math.abs(x-cx)<hw && Math.abs(y-cy)<hh;
+  u8(1); u16(NET.round); WV.setUint32(o,seq,true); o+=4; WV.setFloat64(o,now,true); o+=8; u16(Math.min(3000,s.rtt||0)); u8(P.length);
+  for(const p of P){ i16(p.x*8); i16(p.y*8); f32(p.hp); u8((p.moving?1:0)|(p.down?2:0)|(p.gone?4:0)|(p.facing<0?8:0)|(p.inv>0?16:0)|(p.hurtT>0?32:0)|((p.hurtFx||0)>.1?64:0)); u8((p.atkT||0)*200); u8((p.revT||0)*80); f32(p.psx||0); f32(p.psy||0);
+    const W=Object.values(p.weapons); u8(W.length); for(const w of W){ i16(((w.ang||0)%TAU)*5000); u8((w.c||0)*250); u16(w.curR||0); }
+    const M=p.mins.slice(0,24); u8(M.length); for(const m of M){ i16(m.x*8); i16(m.y*8); u8((m.face<0?1:0)|(m.army?2:0)|(m.mv?4:0)); u8(Math.max(0,m.at)*200); u8(m.army?250:clamp(m.t,0,12)*20); u8(Math.max(0,m.up)*200); } }
+  { const at=o; let n=0; u16(0); for(let i=0;i<MAXE && o<52000;i++){ const e=E[i]; if(!e.on || (!e.boss && !near(e.x,e.y))) continue; const st=e.sw>0&&e.st==="walk"?6:ESI[e.st]||0; u16(i); u8(e.gn|0); u8(EKI[e.kind]); i16(e.x*8); i16(e.y*8); u8((e.boss?1:0)|(e.big?2:0)|(e.elite?4:0)|(e.ice?8:0)|(e.frozen>0?16:0)|(e.slow>0?32:0)|(e.face<0?64:0)|(e.fl>0?128:0)); u8((e.tier|0)*8+st); u8(e.r*2.5); u8(e.scale*60); u8((st===6?e.sw:e.stT||0)*100);
+      if(st===1){ i16(e.mx*8); i16(e.my*8); u8(e.mr); u8((e.stM||1)*100); } else if(st===2) u8((((e.aimA||0)%TAU+TAU)%TAU)/TAU*255); n++; } WV.setUint16(at,n,true); }
+  { const at=o; let n=0; u16(0); for(let i=0;i<PR.length && o<58000;i++){ const p=PR[i]; if(!p.on||!near(p.x,p.y)) continue; u16(i); u8(p.gn|0); const k=PKIND.indexOf(p.kind); u8(k<0?6:k); i16(p.x*8); i16(p.y*8); i16(p.vx); i16(p.vy); u8(p.r*2); u8((((p.rot||0)%TAU+TAU)%TAU)/TAU*255); u8((p.evo?1:0)|(Math.max(0,PELS.indexOf(p.el||null))<<1)); n++; } WV.setUint16(at,n,true); }
+  { const at=o; let n=0; u16(0); for(let i=0;i<EP.length;i++){ const p=EP[i]; if(!p.on||!near(p.x,p.y)) continue; u16(i); u8(p.gn|0); u8(Math.max(0,EPK.indexOf(p.kind))); i16(p.x*8); i16(p.y*8); i16(p.vx); i16(p.vy); u8(p.r*4); n++; } WV.setUint16(at,n,true); }
+  { const at=o; let n=0; u8(0); for(const t of NET.tx){ if(n>=60) break; if(!near(t[0],t[1])) continue; i16(t[0]*8); i16(t[1]*8); f32(t[2]); u8(t[3]|0); n++; } WV.setUint8(at,n); }
+  { const at=o; let n=0; u8(0); for(const b of NET.bu){ if(n>=60) break; if(!near(b[0],b[1])) continue; i16(b[0]*8); i16(b[1]*8); u8(b[2]); u8(b[3]); u16(b[4]); u8(b[5]*50); u8(b[6]*20); n++; } WV.setUint8(at,n); }
+  u8(shake*5); u8(flash*200); u8(kick*100);
+  const pets=P.map(p=>{ const q={}; if(p.sk&&p.sk.raben&&p.ravens.length) q.r=p.ravens.map(r=>[r.x,r.y,r.a%TAU,r.dive>0?1:0,r.sx||0,r.sy||0,r.tx||0,r.ty||0].map(r2)); if(p.pack&&p.pack.length) q.w=p.pack.map(r=>[r.x,r.y,r.bob%TAU,r.face].map(r1)); if(p.einh&&p.einh.length) q.e=p.einh.map(r=>[r.x,r.y,0,r.face].map(r1)); const V=p.vidar; if(V&&V.st!=="away"){ const v=plainFx(V); q.v=v; } return q; });
+  const js=pets.some(q=>Object.keys(q).length)? WE.encode(JSON.stringify(pets)) : new Uint8Array(0); u16(js.length); new Uint8Array(WB,o,js.length).set(js); o+=js.length;
+  return WB.slice(0,o); }
+function hostFlush(){ // ein Netz-Takt für alle Mitspieler
+  const now=lastT-acc*1000, seq=NET.seq=(NET.seq||0)+1, full=NET.rs.some(s=>s.fresh&&s.w), [gd,ga]=gemDiff(full);
+  const FX=NET.fx.splice(0), Q=NET.q.splice(0), FQ=NET.fq.splice(0), SN=NET.snd.splice(0), TS=NET.txs.splice(0), pf=[]; for(const [c,o] of FX) if(c!=="e"||pf.length<90) pf.push([c,plainFx(o)]);
+  for(const s of NET.rs){ if(!s.w||!s.pid) continue; const me=PLk(s.pid), hw=(s.in?s.in.hw:900)+300, hh=(s.in?s.in.hh:700)+300;
+    const fx=pf.filter(([c,o])=>c!=="e" || o.k==="rays" || o.x==null&&o.x1==null || (Math.abs((o.x??o.x1)-me.x)<hw+(o.r||0) && Math.abs((o.y??o.y1)-me.y)<hh+(o.r||0))), q=Q.filter(z=>z[2]==null||z[2]===s.pid), ev={ t:"ev", T:now, r:NET.round }; let any=false;
+    const put=(k,a)=>{ if(a.length){ ev[k]=a; any=true; } }; put("fx",fx); put("gm",s.fresh?ga:gd); if(s.fresh){ ev.gf=1; any=true; } put("q",q); put("fq",FQ); put("sn",SN); put("ts",TS); if(any) nTo(s,ev); s.fresh=false;
+    if(s.w) s.w.fast(packFast(s,seq,now)); }
+  NET.tx.length=0; NET.bu.length=0; }
 function netTick(dt){
   const now=performance.now();
-  if(NET.host){ if(G && state!=="over" && state!=="title"){ if(G.pid===0 || state==="level"){ NET.t-=dt; if(NET.t<=0){ NET.t=state==="play"?NET_DT:.25; NET.conn.send(snap()); } } if(now-NET.seen>30000) netClosed(); } return; }
-  if(NET.guest && G && state!=="over" && now-NET.seen>30000) netClosed();
+  if(NET.host){ for(const s of NET.slots.slice()) if(s.w && now-s.seen>25000){ const w=s.w; w.onClose=null; w.close(); slotClosed(s); }
+    if(!NET.inRound || !G || state==="over" || state==="title") return;
+    NET.t-=dt; if(NET.t<=0){ NET.t=Math.max(-NET_DT,NET.t)+(state==="play"?NET_DT:.2); if(G.pid) toP(0); hostFlush(); }
+    NET.slowT-=dt; if(NET.slowT<=0 || state!==NET.stSent){ NET.slowT=.2; NET.stSent=state; sendSlow(); }
+    NET.farT-=dt; if(NET.farT<=0){ NET.farT=.7; const a=[]; for(let i=0;i<MAXE;i+=2){ const e=E[i]; if(e.on) a.push(clamp(Math.round(e.x/15),-127,127),clamp(Math.round(e.y/15),-127,127)); } nRound({t:"far",d:new Int8Array(a).buffer}); }
+    voteTick(dt); return; }
+  if(NET.guest && NET.conn && now-NET.seen>25000) guestClosed();
 }
-const toI=x=> x instanceof ArrayBuffer? new Int16Array(x) : ArrayBuffer.isView(x)? new Int16Array(x.buffer.slice(x.byteOffset,x.byteOffset+x.byteLength)) : new Int16Array(0);
-const unQ=(x,sc)=>{ const a=toI(x), o=new Float32Array(a.length), n=sc.length; for(let j=0;j<a.length;j++) o[j]=a[j]/sc[j%n]; return o; };
-const fill=(arr,list,f)=>{ for(let i=0;i<arr.length;i++){ const o=arr[i]; if(i<list.length){ o.on=true; f(o,list[i]); } else o.on=false; } };
-function applySnap(m){
+
+/* ---- Gast ---- */
+function guestMsg(m){
+  if(!m || typeof m!=="object" || !NET.guest) return; NET.seen=performance.now();
+  if(m.t==="f"){ guestFast(m.b); return; }
+  if(m.t==="hbr"){ const p=performance.now()-m.T; NET.ping=NET.ping==null?p:NET.ping*.6+p*.4; return; }
+  if((m.t==="lob"||m.t==="lobby") && m.v!==GAME_VERSION){ const old=m.v>GAME_VERSION; netFail(old? `Der Gastgeber hat schon Version ${m.v}, du noch ${GAME_VERSION}. Lade die Seite neu, dann nochmals den Link öffnen.` : `Du hast schon Version ${GAME_VERSION}, der Gastgeber noch ${m.v}. Er muss die Seite neu laden und dir einen neuen Link schicken.`); if(old) $("btn-reload").hidden=false; return; }
+  if(m.t==="lob"){ const first=!NET.lob; NET.lob=m; NET.world=m.world; selWorld=m.world; koop=true; koopNet=true;
+    if(first && !G){ lobbyOpen(); const mine=m.slots.find(s=>s.k===m.me); if(!mine||!mine.god){ const free=[meta.lastGod,...Object.keys(GODS)].find(id=>GODS[id] && !m.slots.some(s=>s.god===id)); if(free) lobbyPick(free); } }
+    else lobbyRender(); return; }
+  if(m.t==="tolob"){ if(!G) lobbyOpen(); else if(state==="over") $("btn-again").textContent="Gastgeber wartet in der Lobby"; return; }
+  if(m.t==="full"){ netFail(`Diese Einladung ist schon voll (${MAXP_NET} Spieler).`); return; }
+  if(m.t==="end"){ netFail("Der Gastgeber hat das Spiel beendet."); return; }
+  if(m.t==="start"){ guestStart(m); return; }
+  if(m.t==="over"){ guestOver(m); return; }
   if(!G) return;
-  const fresh=!NET.p1; Object.assign(G, m.g); G.shrines=m.g.shrines.map(unFx);
-  const me=G.p2, a=m.p[0], b=m.p[1];
-  for(const k in a) if(k!=="x"&&k!=="y") G[k]=a[k];
-  NET.p1={x:a.x,y:a.y}; if(fresh){ G.x=a.x; G.y=a.y; }
-  for(const k in b) if(k!=="x"&&k!=="y"&&k!=="moving"&&k!=="dirx"&&k!=="diry"&&k!=="facing"&&k!=="walk") me[k]=b[k];
-  me.hx=b.x; me.hy=b.y; if(fresh || b.down){ me.x=b.x; me.y=b.y; }
-  const ea=unQ(m.e,ESC), seen=new Uint8Array(MAXE);
-  for(let j=0;j<ea.length;j+=NE){ const i=ea[j]|0, e=E[i]; seen[i]=1; if(!e.on){ e.on=true; e.x=ea[j+2]; e.y=ea[j+3]; }
-    e.nx=ea[j+2]; e.ny=ea[j+3]; e.kind=EKIND[ea[j+1]|0]||"draugr"; e.r=ea[j+4]; e.scale=ea[j+5]; e.bob=ea[j+6]; e.face=ea[j+7]; e.fl=ea[j+8]; const f=ea[j+9]|0;
-    e.boss=!!(f&1); e.big=!!(f&2); e.elite=!!(f&4); e.ice=!!(f&8); e.frozen=f&16?1:0; e.slow=f&32?1:0; e.tier=ea[j+10]; e.st=EST[ea[j+11]|0]; e.stT=ea[j+12]; e.stM=ea[j+13]; e.mx=ea[j+14]; e.my=ea[j+15]; e.mr=ea[j+16]; e.aimA=ea[j+17]; }
-  for(let i=0;i<MAXE;i++) if(!seen[i]) E[i].on=false;
-  G.bosses=m.b.map(([i,name,hp,max])=>{ const e=E[i]; e.name=name; e.hp=hp; e.maxHp=max; return e; }); G.boss=m.boss>=0?E[m.boss]:null;
-  $("bossbar").hidden=!G.bosses.length; if(G.bosses.length) $("bossname").textContent = G.bosses.length>1? `${G.bosses[0].name} und ${G.bosses.length-1} weitere` : G.bosses[0].name;
-  fill(PR,m.pr,(p,v)=>{ [p.kind,p.x,p.y,p.vx,p.vy,p.r,p.rot]=v; p.evo=!!v[7]; p.el=v[8]||null; });
-  fill(EP,m.ep,(p,v)=>{ [p.kind,p.x,p.y,p.vx,p.vy,p.r]=v; });
-  fill(GM,m.gm,(g,v)=>{ [g.k,g.x,g.y,g.t]=v; });
-  fill(TX,m.tx,(t,v)=>{ [t.x,t.y,t.v,t.l,t.c]=v; });
-  for(const [arr,list] of [[effects,m.fx.effects],[pools,m.fx.pools],[teles,m.fx.teles],[craters,m.fx.craters],[spirals,m.fx.spirals],[allies,m.fx.allies],[storms,m.fx.storms],[icewaves,m.fx.icewaves]]){ arr.length=0; for(const o of list) arr.push(unFx(o)); }
-  const pa=unQ(m.pt,PSC); for(let j=0;j<pa.length;j+=8){ const i=pHead; pHead=(pHead+1)%MAXPT; pt.x[i]=pa[j]; pt.y[i]=pa[j+1]; pt.vx[i]=pa[j+2]; pt.vy[i]=pa[j+3]; pt.l[i]=pa[j+4]; pt.m[i]=pa[j+5]; pt.s[i]=pa[j+6]; pt.c[i]=pa[j+7]; }
-  shake=Math.max(shake,m.fxs[0]); flash=Math.max(flash,m.fxs[1]); kick=Math.max(kick,m.fxs[2]);
-  for(const q of m.q) banner(q[0]||null,q[1]||null); for(const n of m.snd) sfx(n);
-  const sig=JSON.stringify([a.weapons,a.passives,b.weapons,b.passives].map(o=>Object.entries(o).map(([k,v])=>k+(v.lvl||v)+(v.evo?"*":"")))); if(sig!==NET.wsig){ NET.wsig=sig; renderSlots(); }
-  if(liveUiOn()) $("level-bar").firstChild.style.width=Math.max(0,m.g.lvt/LIVE_T*100)+"%";
-  liveBadge(m.st==="play" && $("cards").children.length ? (m.g.lvn||0) : 0);
-  guestState(m.st);
+  if(m.t==="sl"){ if(m.r===NET.round) applySlow(m.s); return; }
+  if(m.t==="ev"){ if(m.r===NET.round) applyEv(m); return; }
+  if(m.t==="far"){ NET.far=new Int8Array(m.d instanceof ArrayBuffer? m.d : ArrayBuffer.isView(m.d)? m.d.buffer.slice(m.d.byteOffset,m.d.byteOffset+m.d.byteLength) : 0); return; }
+  if(m.t==="cards"){ const fresh=!NET.gopen; liveUi(m.title, m.html, m.rerolls, NET.gopen); if(fresh) sfx("level"); return; }
+  if(m.t==="cardsoff"){ liveClose(); return; }
+  if(m.t==="fate"){ state="fate"; hide("ov-wait"); showFate(m.v,!!m.ok); return; } if(m.t==="fcount"){ fateCount(m.n,m.all); return; } if(m.t==="fateend"){ hide("ov-fate"); state="play"; renderSlots(); return; }
+  if(m.t==="coin"){ state="coin"; hide("ov-wait"); showCoin(); if(m.votes) showVotes(m.votes,m.left); return; } if(m.t==="votes"){ showVotes(m.v,m.left); return; } if(m.t==="coinflip"){ flipShow(); return; } if(m.t==="coinres"){ $("coin-msg").textContent=m.msg; $("coin-death").textContent=m.death; $("coin-token").classList.remove("spin"); $("coin-token").textContent=m.sym; return; } if(m.t==="coinend"){ hide("ov-coin"); state="play"; return; }
 }
-function guestState(st){
-  if(st==="play"){ if(state!=="play"){ hide("ov-wait"); if(!liveUiOn()) hide("ov-level"); state="play"; } return; }
-  if(state==="level") return;
-  const w = st==="pause"? ["Pause","Das Spiel ist für euch beide angehalten.",true] : st==="fate"? ["Schicksalswurf","Die Nornen werfen die Runen. Das Schicksal gilt für euch beide.",false]
-    : st==="coin"? ["Münzwurf","Spieler 1 entscheidet, ob ihr das Risiko eingeht.",false] : st==="level"? ["Stufenaufstieg","Spieler 1 wählt eine Gabe …",false] : ["Kurz warten","",false];
-  if(state!=="wait" || $("wait-title").textContent!==w[0]) showWait(w[0],w[1],w[2]); state="wait";
-}
+function guestClosed(bye){
+  if(!NET.conn) return; const code=NET.code, inGame=!!G && state!=="over", had=!!NET.lob; NET.conn.onData=NET.conn.onFast=NET.conn.onClose=null; NET.conn=null;
+  netFail(bye? "Der Gastgeber hat das Spiel beendet." : "Die Verbindung zum Gastgeber ist abgebrochen.");
+  if(!bye && code && (inGame||had)){ $("lobby-msg").textContent="Die Verbindung ist abgebrochen. Ich versuche, wieder zu euch zu kommen …"; setTimeout(()=>{ if(!NET.on && !G && !$("ov-lobby").hidden) netJoin(code); },1500); } }
 function guestStart(m){
-  selWorld=m.world; koop=true; NET.p1=null; NET.wsig=""; unlockAudio(); setMusic("battle");
-  newRun(m.g1, m.world, m.g2); if(Array.isArray(m.decor)){ DECOR=m.decor; decorWorld=m.world; }
-  only(null); liveClose(); $("hud").hidden=false; state="play"; lastT=performance.now(); renderSlots(); hud();
+  selWorld=m.world; koop=true; NET.me=m.me; NET.names=m.names.map(cleanNick); NET.round=m.round; NET.buf=[]; NET.cur=null; NET.clk=null; NET.seqG=0; NET.lastSeq=0; NET.pos=false; NET.rt=0; NET.kx=NET.ky=0; NET.far=null; NET.sendT=0; CZ=1; $("feed").innerHTML=""; unlockAudio(); setMusic("battle");
+  newRun(m.gods[0].god, m.world, m.gods.slice(1).map(g=>({ god:g.god, up:cleanUp({}), heroLv:{[g.god]:g.hl} }))); for(const e of E) e.on=false; for(let k=0;k<G.np;k++) PLk(k).hl=m.gods[k].hl|0; if(GODS[meta.lastGod]) linkForge(meta.lastGod); if(Array.isArray(m.decor)){ DECOR=m.decor; decorWorld=m.world; }
+  G.tips=[]; only(null); liveClose(); $("hud").hidden=false; state="play"; lastT=performance.now(); warmGods(); renderSlots(); hud(); const me=meP(); camX=me.x; camY=me.y;
   if(document.hidden && NET.conn) NET.conn.send({t:"pause"});   // Seite im Hintergrund: Spiel gleich anhalten, sonst steht der Gott still
-  $("btn-again").disabled=false; $("btn-again").textContent="Nochmals";
-}
-function guestTick(dt){
-  T+=dt; const me=G.p2; let mx=0,my=0;
+  if(m.re) showBanner("Wieder dabei","Du bist zurück in eurer Runde"); }
+function applySlow(S){ const g=S[0]||{}; 
+  for(const k in g){ if(k==="st"||k==="by"||k==="shr"||k==="bs"||k==="lv"||k==="time") continue; if(k==="cine"||k==="ultiDim"){ if(g[k]>(G[k]||0)) G[k]=g[k]; } else G[k]=g[k]; }
+  if(g.time!=null && Math.abs(g.time-G.time)>1) G.time=g.time; if(g.by!=null) NET.by=g.by;
+  if(g.shr) G.shrines=g.shr.map(([id,x,y,prog,life])=>({ ...SHRINES.find(s=>s.id===id), x, y, prog, life }));
+  if(g.bs){ G.bosses=g.bs.map(([i,name,hp,max])=>{ const e=E[i]; e.name=name; e.hp=hp; e.maxHp=max; return e; }); G.boss=G.bosses[0]||null; NET.bossN=G.bosses.length; $("bossbar").hidden=!G.bosses.length; if(G.bosses.length) $("bossname").textContent = G.bosses.length>1? `${G.bosses[0].name} und ${G.bosses.length-1} weitere` : G.bosses[0].name; }
+  let slots=false; for(let k=0;k<G.np;k++){ const p=PLk(k), d=S[k+1]||{}; for(const f in d){ if(f==="weapons"){ const w={}; for(const id in d.weapons){ const [lvl,evo]=d.weapons[id]; w[id]=Object.assign(p.weapons[id]||{id,ang:0,c:0,curR:0},{lvl,evo:!!evo}); } p.weapons=w; slots=true; } else { p[f]=d[f]; if(f==="passives"||f==="gone") slots=true; } } }
+  if(slots) renderSlots();
+  if(g.lv){ const L=g.lv[NET.me]; NET.lvn=L?L[1]:0; if(L && liveUiOn()) $("level-bar").firstChild.style.width=Math.max(0,L[0]/LIVE_T*100)+"%"; } liveBadge(state==="play" && $("cards").children.length ? (NET.lvn||0) : 0);
+  if(g.st) guestState(g.st); }
+function guestState(st){
+  if(st==="play"){ if(state==="wait"||state==="pause"){ hide("ov-wait"); state="play"; lastT=performance.now(); } return; }
+  if(st==="pause"){ state="wait"; showWait("Pause",`${pName(NET.by||0)} hat pausiert. Das Spiel ist für alle angehalten.`,true); } }
+const FXA = { e:effects, t:teles, p:pools, c:craters, s:spirals, a:allies, m:storms, i:icewaves };
+function applyEv(m){ const now=performance.now(), age=clamp(NET.clk?(now-NET.clk.base-m.T)/1000:0,0,.4), lead=age+Math.min(.2,(NET.rtt||0)/1000);
+  if(m.fx) for(const [c,o] of m.fx){ const a=FXA[c]; if(!a) continue; unFx(o); if(c==="t") o.t=Math.max(.02,o.t-lead); Array.prototype.push.call(a,o); if(c==="c"&&a.length>8) a.shift(); }
+  if(m.gf) for(const g of GM) g.on=false;
+  if(m.gm){ const a=m.gm; for(let i=0;i<a.length;){ const op=a[i], g=GM[a[i+1]]; if(!g) break; if(op===0){ g.on=false; i+=2; } else if(op===2){ if(g.on){ g.pull=a[i+2]; if(!(g.sp>0)) g.sp=60; } i+=3; } else { g.on=true; g.k=GKIND[a[i+2]]; g.x=a[i+3]; g.y=a[i+4]; g.t=a[i+5]; g.pull=-1; g.sp=0; i+=6; } } }
+  if(m.q) for(const q of m.q) showBanner(q[0]||null,q[1]||null); if(m.fq) for(const q of m.fq) showFeed(q[0],q[1]); if(m.sn) for(const n of m.sn) sfx(n);
+  if(m.ts) for(const t of m.ts) text(t[0],t[1],String(t[2]),t[3]); }
+function guestFast(b){ // Paket prüfen und einreihen; gezeigt wird es im Takt der eigenen Uhr
+  if(!NET.guest) return; if(!(b instanceof ArrayBuffer)) b=ArrayBuffer.isView(b)? b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength) : null; if(!b || b.byteLength<18) return; const now=performance.now(); NET.seen=now; if(!G) return;
+  const d=new DataView(b); if(d.getUint8(0)!==1 || d.getUint16(1,true)!==NET.round) return; const q=d.getUint32(3,true), Th=d.getFloat64(7,true); NET.rtt=d.getUint16(15,true);
+  const lag=now-Th, C=NET.clk||(NET.clk={ base:lag, jit:20, delay:90, T:Th, at:now, hist:[] });
+  C.hist.push(lag); if(C.hist.length>100) C.hist.shift(); C.base=Math.min(...C.hist); const over=lag-C.base; C.jit= over>C.jit? C.jit+(over-C.jit)*.35 : C.jit*.985;   // Schwankung der Leitung bestimmt die Verzögerung
+  if(Th>C.T){ C.T=Th; C.at=now; }
+  if(q<=NET.lastSeq-8 || (NET.cur && Th<=NET.cur.T)) return; const F=parseFast(d,Th,q); let i=NET.buf.length; while(i>0 && NET.buf[i-1].q>q) i--; if(i>0 && NET.buf[i-1].q===q) return; NET.buf.splice(i,0,F); if(NET.buf.length>40) NET.buf.shift();
+  if(q>NET.lastSeq){ NET.lastSeq=q; freshFast(F,now); } }
+function parseFast(d,Th,q){ let o=17; const u8=()=>d.getUint8(o++), i16=()=>{ const v=d.getInt16(o,true); o+=2; return v; }, u16=()=>{ const v=d.getUint16(o,true); o+=2; return v; }, f32=()=>{ const v=d.getFloat32(o,true); o+=4; return v; };
+  const F={ T:Th, q, P:[], E:new Map(), R:new Map(), S:[], tx:[], bu:[] }; const np=u8();
+  for(let k=0;k<np;k++){ const p={ x:i16()/8, y:i16()/8, hp:f32(), f:u8(), atk:u8()/200, rev:u8()/80, psx:f32(), psy:f32(), W:[], M:[] }; for(let n=u8();n>0;n--) p.W.push(i16()/5000,u8()/250,u16()); for(let n=u8();n>0;n--) p.M.push({ x:i16()/8, y:i16()/8, f:u8(), at:u8()/200, t:u8()/20, up:u8()/200 }); F.P.push(p); }
+  for(let n=u16();n>0;n--){ const i=u16(), e={ gn:u8(), kind:EKIND[u8()]||"draugr", x:i16()/8, y:i16()/8, f:u8(), ts:u8(), r:u8()/2.5, sc:u8()/60, stT:u8()/100 }; const st=e.ts&7; if(st===1){ e.mx=i16()/8; e.my=i16()/8; e.mr=u8(); e.stM=u8()/100; } else if(st===2) e.aim=u8()/255*TAU; F.E.set(i,e); }
+  for(let n=u16();n>0;n--){ const i=u16(); F.R.set(i,{ gn:u8(), kind:PKIND[u8()], x:i16()/8, y:i16()/8, vx:i16(), vy:i16(), r:u8()/2, rot:u8()/255*TAU, f:u8() }); }
+  for(let n=u16();n>0;n--) F.S.push({ i:u16(), gn:u8(), kind:EPK[u8()], x:i16()/8, y:i16()/8, vx:i16(), vy:i16(), r:u8()/4 });
+  for(let n=u8();n>0;n--) F.tx.push([i16()/8,i16()/8,f32(),u8()]); for(let n=u8();n>0;n--) F.bu.push([i16()/8,i16()/8,u8(),u8(),u16(),u8()/50,u8()/20]);
+  F.sh=[u8()/5,u8()/200,u8()/100]; const n=u16(); F.pets=n?JSON.parse(new TextDecoder().decode(new Uint8Array(d.buffer,o,n))):null; return F; }
+function freshFast(F,now){ // sofort gültig: Leben, eigener Schubs, feindliche Geschosse (vorausgerechnet, damit Ausweichen stimmt)
+  const me=F.P[NET.me], M=meP(); if(me){ if(!NET.pos){ NET.pos=true; M.x=me.x; M.y=me.y; NET.ax=me.psx; NET.ay=me.psy; camX=M.x; camY=M.y; } else { const dx=me.psx-NET.ax, dy=me.psy-NET.ay; if(dx||dy){ NET.ax=me.psx; NET.ay=me.psy; NET.kx=(NET.kx||0)+dx; NET.ky=(NET.ky||0)+dy; } }
+    const down=!!(me.f&2); if(down){ M.x=me.x; M.y=me.y; } M.down=down; M.hp=me.hp; M.revT=me.rev; M.inv=me.f&16?.2:0; if(me.f&32){ if(!(M.hurtT>0)) M.hurtT=.25; } if(me.f&64) M.hurtFx=Math.max(M.hurtFx||0,.5); }
+  const lead=clamp((now-NET.clk.base-F.T+NET.rtt)/1000,0,.25), seen=new Set(); for(const s of F.S){ const p=EP[s.i]; if(!p) continue; seen.add(s.i); const x=s.x+s.vx*lead, y=s.y+s.vy*lead; if(!p.on || p.gn!==s.gn || Math.hypot(p.x-x,p.y-y)>40){ p.on=true; p.gn=s.gn; p.x=x; p.y=y; } else { p.x+=(x-p.x)*.15; p.y+=(y-p.y)*.15; } p.vx=s.vx; p.vy=s.vy; p.r=s.r; p.kind=s.kind; }
+  for(let i=0;i<EP.length;i++) if(EP[i].on && !seen.has(i)) EP[i].on=false; }
+const lerpA=(a,b,k)=>{ let d=(b-a)%TAU; if(d>Math.PI) d-=TAU; if(d<-Math.PI) d+=TAU; return a+d*k; };
+function adopt(A,B){ // neuer Zielstand B: Gegner anlegen, ändern, entfernen
+  const hw=VW/2/ZOOM+60, hh=VH/2/ZOOM+60;
+  for(const [i,b] of B.E){ const e=E[i], a=A&&A.E.get(i); if(!e.on || e.gn!==b.gn){ if(e.on && e.gn!==b.gn) ghost(e); e.on=true; e.gn=b.gn; e.x=b.x; e.y=b.y; e.bob=Math.random()*TAU; e.fl=0; e.kx=e.ky=0; e.sw=0; }
+    e.ax=a&&a.gn===b.gn?a.x:e.x; e.ay=a&&a.gn===b.gn?a.y:e.y; e.bx=b.x; e.by=b.y; e.kind=b.kind; e.r=b.r; e.scale=b.sc; const f=b.f, st=b.ts&7; e.boss=!!(f&1); e.big=!!(f&2); e.elite=!!(f&4); e.ice=!!(f&8); e.frozen=f&16?1:0; e.slow=f&32?1:0; e.face=f&64?-1:1; if(f&128) e.fl=.09; e.tier=b.ts>>3;
+    if(st===6){ e.st="walk"; e.sw=b.stT; e.swM=1.05; } else { const s=EST[st]; if(e.st!==s || s!=="walk"){ e.st=s; e.stT=b.stT; } e.sw=0; } if(st===1){ e.mx=b.mx; e.my=b.my; e.mr=b.mr; e.stM=b.stM; } else if(st===2) e.aimA=b.aim; }
+  for(let i=0;i<MAXE;i++){ const e=E[i]; if(e.on && !B.E.has(i)){ e.on=false; if(Math.abs(e.x-camX)<hw && Math.abs(e.y-camY)<hh) ghost(e); } }
+  for(const [i,b] of B.R){ const p=PR[i], a=A&&A.R.get(i), old=p.on&&p.gn===b.gn; if(!old){ p.on=true; p.gn=b.gn; p.x=b.x; p.y=b.y; p.rot=b.rot; } p.ax=a&&a.gn===b.gn?a.x:old?p.x:b.x-b.vx*.05; p.ay=a&&a.gn===b.gn?a.y:old?p.y:b.y-b.vy*.05; p.bx=b.x; p.by=b.y; p.kind=b.kind; p.vx=b.vx; p.vy=b.vy; p.r=b.r; p.evo=!!(b.f&1); p.el=PELS[b.f>>1]; }
+  for(let i=0;i<PR.length;i++) if(PR[i].on && !B.R.has(i)) PR[i].on=false;
+  for(let k=0;k<G.np;k++){ const p=PLk(k), b=B.P[k]; if(!b) continue; if(k!==NET.me){ p.down=!!(b.f&2); p.gone=!!(b.f&4); p.facing=b.f&8?-1:1; p.moving=!!(b.f&1); p.hp=b.hp; p.revT=b.rev; p.inv=b.f&16?.2:0; if(b.f&32 && !(p.hurtT>0)) p.hurtT=.25; }
+    if(b.atk>(p.atkT||0)+.03) p.atkT=b.atk;
+    p.mins=b.M.map((m,j)=>{ const o=p.mins[j], c=o&&Math.hypot(o.x-m.x,o.y-m.y)<130; return { x:c?o.x:m.x, y:c?o.y:m.y, ax:c?o.x:m.x, ay:c?o.y:m.y, bx:m.x, by:m.y, face:m.f&1?-1:1, army:!!(m.f&2), mv:!!(m.f&4), at:m.at, t:m.t, up:m.up }; }); }
+  for(const t of B.tx) text(t[0],t[1],t[2],t[3]); for(const u of B.bu) burst(...u); shake=Math.max(shake,B.sh[0]); flash=Math.max(flash,B.sh[1]); kick=Math.max(kick,B.sh[2]); }
+function guestView(dt){ const C=NET.clk; if(!C) return; const now=lastT;   // Bildzeit statt Uhrzeit: gleich lange Schritte von Bild zu Bild
+
+  const want=clamp(C.jit*1.15+58,65,260); C.delay+=clamp(want-C.delay,-dt*25,dt*90); let rt=now-C.base-C.delay; if(NET.rt && rt<NET.rt) rt=NET.rt; NET.rt=rt;
+  if(!NET.cur){ if(!NET.buf.length) return; NET.cur=NET.buf.shift(); NET.prev=null; adopt(null,NET.cur); }
+  while(NET.cur.T<rt && NET.buf.length){ NET.prev=NET.cur; NET.cur=NET.buf.shift(); adopt(NET.prev,NET.cur); }
+  const A=NET.prev, B=NET.cur; if(!A) return; const k=clamp((rt-A.T)/Math.max(1,B.T-A.T),0,1.6), q=Math.min(1,k);   // ohne neues Paket kurz weiterlaufen lassen
+  for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on) continue; const x=e.ax+(e.bx-e.ax)*k, y=e.ay+(e.by-e.ay)*k, v=Math.hypot(e.bx-e.ax,e.by-e.ay)/Math.max(.02,(B.T-A.T)/1000); e.x=x; e.y=y; e.mv=v>8; e.bob+=dt*(6+Math.min(260,v)*.04); }
+  for(const p of PR) if(p.on){ p.x=p.ax+(p.bx-p.ax)*k; p.y=p.ay+(p.by-p.ay)*k; if(p.kind==="axe") p.rot+=dt*18; if(p.kind==="barrel") p.rot+=dt*Math.hypot(p.vx,p.vy)/16; if(p.kind==="soul" && Math.random()<.5) particle(p.x,p.y,rnd(-14,14),rnd(-14,14),.35,3.5,PIDX.green); }
+  for(let i=0;i<G.np;i++){ const p=PLk(i), a=A.P[i], b=B.P[i]; if(!a||!b) continue; if(i!==NET.me){ const far=Math.hypot(b.x-a.x,b.y-a.y)>300; p.x=far?b.x:a.x+(b.x-a.x)*k; p.y=far?b.y:a.y+(b.y-a.y)*k; if(p.moving) p.walk+=dt*10; }
+    let j=0; for(const id in p.weapons){ if(b.W[j]===undefined) break; const w=p.weapons[id], o=a.W[j]===undefined?b.W:a.W; w.ang=lerpA(o[j],b.W[j],q); w.c= b.W[j+1]<o[j+1]? b.W[j+1] : o[j+1]+(b.W[j+1]-o[j+1])*q; w.curR=o[j+2]+(b.W[j+2]-o[j+2])*q; j+=3; }
+    for(const m of p.mins){ m.x=m.ax+(m.bx-m.ax)*q; m.y=m.ay+(m.by-m.ay)*q; } 
+    const pb=B.pets&&B.pets[i], pa=A.pets&&A.pets[i], mix=(x,y)=>x.map((v,z)=>{ const w=y&&y[z], far=!w||Math.hypot(v[0]-w[0],v[1]-w[1])>200; return far?v:[w[0]+(v[0]-w[0])*q,w[1]+(v[1]-w[1])*q,lerpA(w[2],v[2],q),...v.slice(3)]; });
+    p.ravens=pb&&pb.r?mix(pb.r,pa&&pa.r).map(r=>({x:r[0],y:r[1],a:r[2],dive:r[3],sx:r[4],sy:r[5],tx:r[6],ty:r[7]})):[]; p.pack=pb&&pb.w?mix(pb.w,pa&&pa.w).map(r=>({x:r[0],y:r[1],bob:r[2],face:r[3]})):[]; p.einh=pb&&pb.e?mix(pb.e,pa&&pa.e).map(r=>({x:r[0],y:r[1],face:r[3]})):[];
+    p.vidar=pb&&pb.v?{...pb.v, x:pa&&pa.v?pa.v.x+(pb.v.x-pa.v.x)*q:pb.v.x, y:pa&&pa.v?pa.v.y+(pb.v.y-pa.v.y)*q:pb.v.y}:{st:"away"}; } }
+function guestTick(dt){ T+=dt; G.time+=dt; const me=meP(); let mx=0,my=0;
   if(keys.ArrowLeft||keys.KeyA) mx-=1; if(keys.ArrowRight||keys.KeyD) mx+=1; if(keys.ArrowUp||keys.KeyW) my-=1; if(keys.ArrowDown||keys.KeyS) my+=1;
   if(joy.on){ const dx=joy.x-joy.ox, dy=joy.y-joy.oy, d=Math.hypot(dx,dy); if(d>6){ const m=Math.min(1,d/50); mx=dx/d*m; my=dy/d*m; } }
   const m=Math.hypot(mx,my); if(m>1){ mx/=m; my/=m; }
-  if(!me.down){ me.moving=m>.05; if(me.moving){ me.dirx=mx; me.diry=my; if(Math.abs(mx)>.1) me.facing=mx>0?1:-1; me.walk+=dt*10; }   // eigene Figur sofort bewegen, dann sanft zum Stand von Spieler 1 ziehen
-    me.x=clamp(me.x+mx*(me.speed||200)*dt,-WORLD+20,WORLD-20); me.y=clamp(me.y+my*(me.speed||200)*dt,-WORLD+20,WORLD-20); }
-  if(me.hx!=null){ const dx=me.hx-me.x, dy=me.hy-me.y; if(dx*dx+dy*dy>180*180){ me.x=me.hx; me.y=me.hy; } else { const k=Math.min(1,dt*(me.moving?2:6)); me.x+=dx*k; me.y+=dy*k; } }
-  NET.sendT-=dt; const key=mx.toFixed(2)+","+my.toFixed(2); if(NET.conn && (key!==NET.lastIn || NET.sendT<=0)){ NET.conn.send({t:"in",mx,my}); NET.lastIn=key; NET.sendT=.2; }
-  if(NET.p1){ const k=Math.min(1,dt*12); G.x+=(NET.p1.x-G.x)*k; G.y+=(NET.p1.y-G.y)*k; }
-  const k=Math.min(1,dt*14); for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on||e.nx==null) continue; e.x+=(e.nx-e.x)*k; e.y+=(e.ny-e.y)*k; }
-  for(const p of PR) if(p.on){ p.x+=p.vx*dt; p.y+=p.vy*dt; if(p.kind==="axe") p.rot+=dt*18; }
-  for(const p of EP) if(p.on){ p.x+=p.vx*dt; p.y+=p.vy*dt; }
-  for(let i=0;i<MAXPT;i++){ if(pt.l[i]<=0) continue; pt.l[i]-=dt; pt.x[i]+=pt.vx[i]*dt; pt.y[i]+=pt.vy[i]*dt; pt.vx[i]*=.92; pt.vy[i]*=.92; }
-  for(const t of TX){ if(!t.on) continue; t.l-=dt; t.y-=40*dt; if(t.l<=0) t.on=false; }
-  for(let i=effects.length-1;i>=0;i--){ const f=effects[i]; if(f.d>0){ f.d-=dt; continue; } f.l-=dt; if(f.l<=0) effects.splice(i,1); }
-  shake*=Math.pow(.0005,dt); flash=Math.max(0,flash-dt*1.5);
-}
+  if(!me.down){ me.moving=m>.05; if(me.moving){ me.dirx=mx; me.diry=my; if(Math.abs(mx)>.1) me.facing=mx>0?1:-1; me.walk+=dt*10; }   // eigene Figur: sofort und endgültig, der Gastgeber übernimmt die Position
+    const spd=moveSpeed(me); let kx=0, ky=0; if(NET.kx||NET.ky){ const k=Math.min(1,dt*22); kx=NET.kx*k; ky=NET.ky*k; NET.kx-=kx; NET.ky-=ky; if(Math.abs(NET.kx)+Math.abs(NET.ky)<.05){ kx+=NET.kx; ky+=NET.ky; NET.kx=NET.ky=0; } }
+    me.x=clamp(me.x+mx*spd*dt+kx,-WORLD+20,WORLD-20); me.y=clamp(me.y+my*spd*dt+ky,-WORLD+20,WORLD-20); } else { mx=my=0; NET.kx=NET.ky=0; }
+  guestView(dt);
+  NET.sendT-=dt; const key=mx.toFixed(1)+","+my.toFixed(1); if(NET.conn && NET.pos && (NET.sendT<=0 || (key!==NET.lastIn && NET.sendT<.022))){ NET.lastIn=key; NET.sendT=1/30; const b=new ArrayBuffer(43), d=new DataView(b), C=NET.clk; d.setUint8(0,2); d.setUint16(1,NET.round,true); d.setUint32(3,++NET.seqG,true); d.setFloat32(7,me.x,true); d.setFloat32(11,me.y,true); d.setInt8(15,Math.round(mx*100)); d.setInt8(16,Math.round(my*100));
+    d.setUint16(17,Math.round(VW/2/ZOOM),true); d.setUint16(19,Math.round(VH/2/ZOOM),true); d.setFloat32(21,NET.ax-(NET.kx||0),true); d.setFloat32(25,NET.ay-(NET.ky||0),true); d.setFloat64(29,C?C.T+(performance.now()-C.at):0,true); NET.conn.fast(b); }
+  for(const p of EP) if(p.on){ p.x+=p.vx*dt; p.y+=p.vy*dt; if(p.kind!=="arrow" && Math.random()<.4) particle(p.x,p.y,0,0,.25,3,p.kind==="fire"?PIDX.fire:PIDX.frost); }
+  for(const g of GM){ if(!g.on||!(g.pull>=0)) continue; const p=PLk(g.pull); if(!p) continue; g.sp=Math.min(1100,g.sp+1600*dt); const dx=p.x-g.x, dy=p.y-g.y, d=Math.hypot(dx,dy)||1; if(d<14){ g.on=false; continue; } const s=Math.min(d,g.sp*dt); g.x+=dx/d*s; g.y+=dy/d*s; }
+  for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on) continue; if(e.fl>0) e.fl-=dt; if(e.st!=="walk"&&e.stT>0) e.stT=Math.max(.001,e.stT-dt); if(e.sw>0) e.sw-=dt; }
+  for(const p of PLS()){ if(p.hurtT>0) p.hurtT-=dt; if(p.atkT>0) p.atkT-=dt; if(p.inv>0 && p!==me) p.inv-=dt; for(const mi of p.mins){ if(mi.at>0) mi.at-=dt; if(mi.up>0) mi.up-=dt; } for(const f of ["frenzyT","bearT","hasteT","chillT"]) if(p[f]>0) p[f]-=dt; for(const b in p.buffs) if(p.buffs[b]>0) p.buffs[b]-=dt; }
+  if(G.phase==="fight") G.waveT-=dt; if(G.ultiDim>0) G.ultiDim-=dt; if(G.cine>0) G.cine-=dt; guestWorld(dt); ghostsTick(dt); fxTick(dt); }
+function guestWorld(dt){ // Effekte laufen beim Gast selbst weiter, ohne Schaden
+  const gone=(a,i)=>a.splice(i,1);
+  for(let i=craters.length-1;i>=0;i--) if((craters[i].t-=dt)<=0) gone(craters,i);
+  for(let i=pools.length-1;i>=0;i--){ const p=pools[i]; if((p.t-=dt)<=0){ gone(pools,i); continue; } poolFx(p); }
+  for(let i=teles.length-1;i>=0;i--) if((teles[i].t-=dt)<=0) gone(teles,i);
+  for(let i=storms.length-1;i>=0;i--) if((storms[i].t-=dt)<=0) gone(storms,i);
+  for(let i=spirals.length-1;i>=0;i--){ const s=spirals[i]; if((s.t+=dt)>=s.dur) gone(spirals,i); }
+  for(let i=allies.length-1;i>=0;i--){ const f=allies[i]; f.d+=f.sp*dt; f.fx=f.x0+f.dx*f.d; f.fy=f.y0+f.dy*f.d; const u=Math.max(0,1-f.d/f.dive); f.h=f.H*u*u*(1+.35*Math.sin(u*Math.PI)); if(f.d>=f.len) gone(allies,i); }
+  for(let i=icewaves.length-1;i>=0;i--){ const w=icewaves[i]; w.t+=dt; const k=Math.min(1,w.t/w.dur), r=w.F*(1-Math.pow(1-k,3)); if(k<1 && (!w.rows.length || r-w.rows[w.rows.length-1].r>26)) w.rows.push({r,born:w.t}); if(w.t>w.dur+1.6) gone(icewaves,i); } }
 function guestOver(m){
   state="over"; setMusic("title");
   meta.runes+=m.earned|0; meta.souls=(meta.souls||0)+(m.souls|0); meta.runs=(meta.runs||0)+1; meta.totalKills=(meta.totalKills||0)+(m.kills|0);
   meta.bestKoop=meta.bestKoop||{}; const K=meta.bestKoop[m.world]||{wave:0,kills:0,gods:[]}; const rec=m.waves>K.wave || (m.waves===K.wave && m.kills>K.kills); if(rec) meta.bestKoop[m.world]={wave:m.waves,kills:m.kills,gods:m.gods}; saveMeta();
   $("over-title").textContent=m.title; $("o-waves").textContent=m.reached??m.waves; $("o-waves-l").textContent=m.reached!=null?"Welle erreicht":"Wellen überlebt"; $("o-kills").textContent=m.kills; $("o-time").textContent=m.time; $("o-runes").textContent=m.earned;
-  $("o-record").textContent=`+${m.souls} Seelen und +${m.earned} Runen für dich. `+(rec&&m.waves>0?"Neuer Koop-Rekord! ":"")+"Spieler 1 kann eine neue Runde starten.";
-  $("o-dmg").innerHTML=m.dmg||""; $("o-boardwrap").hidden=true; $("btn-again").disabled=true; $("btn-again").textContent="Warte auf Spieler 1";
-  hide("ov-wait"); liveClose(); $("hud").hidden=true; $("bossbar").hidden=true; show("ov-over");
-}
-/* Online-Koop (v40): Karten ohne Unterbruch. Das Spiel läuft weiter, jeder wählt auf seinem Gerät.
-   Wer wählt, ist geschützt; nach LIVE_T Sekunden wird die erste Karte genommen. */
+  $("o-record").textContent=`+${m.souls} Seelen und +${m.earned} Runen für dich. `+(rec&&m.waves>0?"Neuer Koop-Rekord! ":"")+"Der Gastgeber kann gleich nochmals starten.";
+  $("o-dmg").innerHTML=m.dmg||""; $("o-boardwrap").hidden=true; $("btn-again").disabled=true; $("btn-again").textContent="Warte auf den Gastgeber"; $("btn-tolobby").hidden=false; $("btn-menu").textContent="Verlassen";
+  for(const o of ["ov-wait","ov-fate","ov-coin"]) hide(o); liveClose(); $("hud").hidden=true; $("bossbar").hidden=true; show("ov-over"); }
+$("btn-tolobby").addEventListener("click", toLobby);
+
+/* ---- Karten ohne Unterbruch: Das Spiel läuft weiter, jeder wählt auf seinem Gerät.
+   Wer wählt, ist geschützt; nach LIVE_T Sekunden wird die erste Karte genommen. ---- */
 const LIVE_T = 10;
 const liveOn = ()=> !!(G && !BOT.on && (G.coop ? NET.host : cardMode()==="live"));   // Solo: Karten im Kampf, wenn so eingestellt
 const liveUiOn = ()=> $("ov-level").classList.contains("live") && !$("ov-level").hidden;
+const cardName = o => o.t==="w"? `${WEAP[o.id].name} ${G.weapons[o.id]?G.weapons[o.id].lvl:1}` : o.t==="evo"? (EVO[o.id]?EVO[o.id].name:WEAP[o.id].name) : o.t==="p"? `${PASS[o.id].name} ${G.passives[o.id]||1}` : o.t==="heal"?"Heilung":o.t==="runes"?"Runen":"Macht";
+function liveTake(k,o){ asP(k,()=>{ applyCard(o); feed(`${pName(k)}: ${cardName(o)}`,k); }); renderSlots(); }
 function liveUpdate(dt){
-  if(!G.lvq) G.lvq=[0,0];
-  const n=G.coop?2:1;
-  if(G.pendingLv>0){ G.lvq[0]+=G.pendingLv; if(G.coop) G.lvq[1]+=G.pendingLv; G.pendingLv=0; G.chest=false; }   // jede Stufe gibt beiden eine Karte
-  if(G.coop && !NET.gotIn && G.time<15){ const p=PL2(); p.inv=Math.max(p.inv,.12); }                              // Gast geschützt, bis seine Steuerung ankommt
-  for(let k=0;k<n;k++){ const P=k?PL2():PL1(), L=NET.live[k];
-    if(k===1 && NET.lost){ NET.live[1]=null; G.lvq[1]=0; continue; }
+  if(!G.lvq) G.lvq=[0,0,0];
+  const n=G.coop?G.np:1;
+  if(G.pendingLv>0){ for(let k=0;k<n;k++) if(!PLk(k).gone) G.lvq[k]+=G.pendingLv; G.pendingLv=0; G.chest=false; }   // jede Stufe gibt allen eine Karte
+  for(let k=0;k<n;k++){ const P=PLk(k), L=NET.live[k], s=NET.rs[k];
+    if(k && P.gone){ NET.live[k]=null; G.lvq[k]=0; continue; }
+    if(k && s && !s.in && G.time<15) P.inv=Math.max(P.inv,.12);                                                    // Gast geschützt, bis seine Steuerung ankommt
     if(L){ if(L.open){ L.t-=dt; P.inv=Math.max(P.inv,.12); if(k===0) $("level-bar").firstChild.style.width=Math.max(0,L.t/LIVE_T*100)+"%"; if(L.t<=0) livePick(k,0); } }
     else if(G.lvq[k]>0 && !P.down){ G.lvq[k]--;
-      if(k? NET.auto2 : cardMode()==="auto"){ asP(k,()=>applyCard(botPick(buildOffers()))); renderSlots(); if(k===0){ sfx("level"); floatTxt("✦ neue Gabe"); } continue; }
+      if(k? s&&s.auto : cardMode()==="auto"){ const o=asP(k,()=>botPick(buildOffers())); liveTake(k,o); if(k===0){ sfx("level"); floatTxt("✦ "+asP(0,()=>cardName(o))); } else NET.txs.push([P.x,P.y-44,"✦ "+asP(k,()=>cardName(o)),2]); continue; }
       asP(k,()=>{ NET.live[k]={ o:buildOffers(), t:LIVE_T, open:false }; }); liveShow(k); } }
   liveBadge(NET.live[0]? 1+G.lvq[0] : 0);
 }
@@ -3183,17 +3357,17 @@ function liveBadge(n){ const b=$("livebtn"), hide=!(n>0) || liveUiOn() || state!
 function liveOpen(){ if(NET.guest){ if(!$("cards").children.length || !NET.conn) return; NET.gopen=true; NET.conn.send({t:"cardopen"}); $("ov-level").hidden=false; $("livebtn").hidden=true; return; }
   const L=NET.live[0]; if(!L) return; L.open=true; $("ov-level").hidden=false; $("livebtn").hidden=true; }
 function liveLater(){ if(NET.guest){ NET.gopen=false; NET.conn&&NET.conn.send({t:"cardclose"}); } else if(NET.live[0]) NET.live[0].open=false; $("ov-level").hidden=true; }
+function netCard(i){ if(!NET.conn) return; NET.conn.send({t:"card", i}); liveClose(); }
 function liveShow(k){ const L=NET.live[k]; if(!L) return;
   asP(k,()=>{ const title=`${GODS[G.god].name}: neue Gabe`+(G.lvq[k]>0?` (+${G.lvq[k]} offen)`:"")+(G.level>LV_SLOW?" · +3 % Schaden":""), html=L.o.map(cardHtml).join("");
-    if(k===0){ liveUi(title, html, G.rerolls, L.open); if(!L.open) sfx("level"); } else if(NET.conn) NET.conn.send({t:"cards", live:1, title, html, rerolls:G.rerolls}); }); }
+    if(k===0){ liveUi(title, html, G.rerolls, L.open); if(!L.open) sfx("level"); } else nTo(NET.rs[k],{t:"cards", title, html, rerolls:G.rerolls}); }); }
 function liveUi(title, html, rerolls, open){ const ov=$("ov-level"); ov.classList.add("live"); $("level-title").textContent=title; $("cards").innerHTML=html;
   $("level-hint").textContent="Das Spiel läuft weiter. Solange die Karten offen sind, bist du geschützt (10 s)."; $("level-bar").firstChild.style.width="100%";
   $("btn-reroll").hidden=!(rerolls>0); $("btn-reroll").textContent=`Neu würfeln (${rerolls})`; ov.hidden=!open; }
 function liveClose(){ const ov=$("ov-level"); $("livebtn").hidden=true; NET.gopen=false; if(!ov.classList.contains("live")) return; $("cards").innerHTML=""; ov.classList.remove("live"); ov.hidden=true; $("level-hint").textContent="Wähle eine Gabe der Götter"; }
-function livePick(k,i){ const L=NET.live[k]; if(!L) return; const o=L.o[i|0]||L.o[0]; NET.live[k]=null;
-  asP(k,()=>applyCard(o)); renderSlots(); if(k===0) liveClose(); else if(NET.conn) NET.conn.send({t:"cardsoff"}); }
+function livePick(k,i){ const L=NET.live[k]; if(!L) return; const o=L.o[i|0]||L.o[0]; NET.live[k]=null; liveTake(k,o); if(k===0) liveClose(); else nTo(NET.rs[k],{t:"cardsoff"}); }
 function liveReroll(k){ const L=NET.live[k]; if(!L) return; let ok=false; asP(k,()=>{ if(G.rerolls>0){ G.rerolls--; L.o=buildOffers(); ok=true; } }); if(ok) liveShow(k); }
-setInterval(()=>{ if(NET.conn) NET.conn.send({t:"hb"}); }, 1000);   // Herzschlag: hält die Verbindung auch im Menü oder im Hintergrund wach
+setInterval(()=>{ if(NET.guest && NET.conn) NET.conn.send({ t:"hb", T:performance.now(), p:NET.ping==null?undefined:Math.round(NET.ping) }); }, 1000);   // Herzschlag: hält die Verbindung wach und misst die Laufzeit
 $("livebtn").addEventListener("click", liveOpen);
 $("btn-later").addEventListener("click", liveLater);
 $("btn-lobby-copy").addEventListener("click", ()=>{ const v=$("lobby-link").value; const done=()=>{ $("btn-lobby-copy").textContent="Kopiert ✓"; setTimeout(()=>$("btn-lobby-copy").textContent="Link kopieren",1800); };
@@ -3214,7 +3388,7 @@ addEventListener("keydown", e=>{ keys[e.code]=true;
   if(state==="play" && e.code.startsWith("Arrow")) e.preventDefault();
 });
 addEventListener("keyup", e=>{ keys[e.code]=false; });
-addEventListener("blur", ()=>{ for(const k in keys) keys[k]=false; if(state==="play") pause(); });
+addEventListener("blur", ()=>{ for(const k in keys) keys[k]=false; if(state==="play" && !NET.on) pause(); });   // online hält nur eine wirklich verdeckte Seite alle an
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden && state==="play") pause(); });
 cv.addEventListener("pointerdown", e=>{ if(state!=="play") return; const J=(G&&G.coop&&!NET.host&&!NET.guest&&e.clientX>VW/2)?joy2:joy; J.on=true; J.id=e.pointerId; J.ox=J.x=e.clientX; J.oy=J.y=e.clientY; try{cv.setPointerCapture(e.pointerId);}catch(_){} });
 cv.addEventListener("pointermove", e=>{ for(const J of [joy,joy2]){ if(!J.on||e.pointerId!==J.id) continue; J.x=e.clientX; J.y=e.clientY; const dx=J.x-J.ox, dy=J.y-J.oy, d=Math.hypot(dx,dy); if(d>70){ J.ox=J.x-dx/d*70; J.oy=J.y-dy/d*70; } } });
@@ -3222,7 +3396,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 52;
+const GAME_VERSION = 53;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio
@@ -3306,7 +3480,7 @@ function simRun(god, opt={}){
   BOT.on=false; meta=JSON.parse(savedMeta); saveMeta(); G=null; state="title"; only("ov-title"); $("hud").hidden=true; $("bossbar").hidden=true;
   return res;
 }
-window.__gw = { cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>{ const sw=G.pid!==k; if(sw) swapP(); playerDown(); if(sw) swapP(); }, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Tor-Intro (reine Canvas-Zeichnung, kein Einfluss auf Spiellogik; Einladungslinks überspringen es) ----
 (function introTor(){
   const el=document.getElementById("intro"); if(!el) return;
