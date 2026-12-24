@@ -1,8 +1,17 @@
 # Status
 
-Stand: 24.12.2026, Version 57
+Stand: 24.12.2026, Version 58
 
 ## Zuletzt geändert
+- Version 58 (Claude, Wunsch Nico: Charaktere komplett neu, aus ihren Fähigkeiten gedacht). Alles in `heroRig`, gilt für Spiel, Götterangriffe, Menü und Lobby:
+  - **Donar:** Gewitterriese in Eisenpanzer, Wolken am Rücken, Bart aus Blitzen, Widderhelm.
+  - **Ulfr:** aufrechter Wolf mit glühender Mähne, Krallen und zwei Äxten.
+  - **Skadi:** Eisjägerin mit Geweih aus Eis, Schneemantel und Eisspeer, gleitet auf einer Kufe.
+  - **Hel:** schwebende Totenherrin, halb Schädel, halb Schatten, Seelenfeuer in den offenen Rippen, Knochenkrone.
+  - **Vidar** (Verbündeter): Kapuze, Eisenmaske, grosser Eisenschuh, zwei Äxte.
+  - Aussehen wächst weiter bei Heldengrad 1, 4, 7 und 10. Ulfrs Farbe ist überall Gold statt Rot (Rot heisst Gefahr).
+  - Zeichenfläche `HZ` 146 statt 104 Einheiten, damit weite Schläge nicht abgeschnitten werden. Werte und Fähigkeiten unverändert.
+  - Tempo bei Dauer-Götterangriffen (simuliertes langsames Handy): Version 57 58.2 und 54.8, Version 58 54.5 und 54.0 Bilder/s.
 - Version 57 (Claude, Wunsch Nico: Menü komplett neu, Upgrades beieinander):
   - **Titelbild und Start:** Fenrir verschlingt den Mond, die vier Götter stehen ihm auf der Klippe gegenüber (`renderMenu`, `menuScene`, `fenrirDraw`). Start: Auge im Dunkeln, Gebrüll, Schriftzug; antippen überspringt. Die Kamera fährt je nach Menü mit (`MCAMS`).
   - **Götterschmiede:** alle Upgrades an einem Ort. 15 Runen im Kreis um den Gott (Runen), Heldengrad in der Mitte (Seelen), Vidar und der Pfad nach Niflheim. Antippen zeigt Wirkung und Preis, gekauft wird mit dem Knopf darunter. Ersetzt Runenschmiede und Heldenhalle.
