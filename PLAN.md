@@ -67,4 +67,4 @@ Alle Punkte ändern dieselbe Datei: nacheinander, nicht parallel.
 - Karten im Online-Koop (v40, Nico 08.11.: «sonst gibt es ständig Unterbrüche»): kein Anhalten. Jede gemeinsame Stufe gibt beiden eine Karte, jeder wählt für sich in einer Leiste unten. Während der Wahl ist man geschützt, nach 10 s nimmt das Spiel die erste Karte. Lokaler Koop bleibt beim Abwechseln mit Pause (ein Bildschirm). Schicksal und Münzwurf halten weiter an, weil sie für beide gelten und selten sind.
 
 ## Nächster Schritt
-Version 55 (flüssiger) und die Töne aus 54 zu dritt mit echten Geräten testen, dann Koop feinjustieren. Offen: Versionen 35-39 ins claude.ai-Artifact veröffentlichen.
+Version 56 (flüssiger, neue Götterangriffe) und die Töne aus 54 zu dritt mit echten Geräten testen, dann Koop feinjustieren. Offen: Versionen 35-39 ins claude.ai-Artifact veröffentlichen.

@@ -78,8 +78,9 @@ test('Souls per run and hero bonuses reach the run', () => {
 test('Heldenhalle lives in the Ruhmeshalle, heroes drawn by stage', () => {
   assert.match(html, /id="hero-hall"/); assert.match(html, /id="souls-hall"/);
   assert.match(script, /renderHall\(\)/);
-  const spr = fnSource('drawGod');
+  const spr = fnSource('heroRig');
   for (const n of ['st>=2', 'st>=3', 'st>=4']) assert.ok(spr.includes(n), n);
+  assert.match(fnSource('heroSpr'), /heroRig\(g,id,st/);   // Menübilder zeigen dieselbe Figur wie das Spiel (v56)
   assert.match(script, /heroAnim\(G\.god,heroStage\(G\.hl\|\|0\)/);
 });
 

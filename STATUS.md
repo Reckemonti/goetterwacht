@@ -1,8 +1,13 @@
 # Status
 
-Stand: 24.12.2026, Version 55
+Stand: 24.12.2026, Version 56
 
 ## Zuletzt geändert
+- Version 56 (Claude, Wunsch Nico: alte Figuren weg, eigene Farben, lästiger Klang weg):
+  - **Götterangriffe:** grosse bewegte Figuren (`godArt`, `drawGods`, `drawGodsAfter`). Donar schlägt aus den Wolken, Ulfr und Skadi springen herab, Hel steigt aus einem Tor. Zonen in eigener Farbe mit Runenring (`GODC`): Donar blau, Ulfr gold, Skadi eisweiss, Hel grün. Rot heisst nur noch Gefahr durch Gegner.
+  - **Überall dieselben Figuren:** Heldenauswahl, Lobby und Halle zeigen `heroRig`, die alte Zeichnung `drawGod` ist entfernt. Vidar, Walküren, Hammer, Axt, Speer, Raben und Seelenfeuer neu gezeichnet.
+  - **Klang der grünen Seelen (Hel):** leiser Hauch mit weichem Zupfton statt Heulen, höchstens alle 0.45 s.
+  - Tests und Tempo wie Version 55 (Welle 18, 3 Läufe). Versionen 55 und 56 können nicht zusammen online spielen.
 - Version 55 (Claude mit drei Agents, Wunsch Nico: späte Wellen flüssiger, Umweg-Server prüfen):
   - **Befund:** Gezeichnet und verschickt wurde schon nur das Blickfeld, gerechnet aber alle Gegner. Ruckeln bei Mitspielern kam von zu grossen Paketen (bis 10 KB, 20-mal pro Sekunde): Auf langsamer Leitung staute es sich, Gegner standen beim Gast 77 bis 95 % der Zeit still. Ein nachgebauter Umweg-Server allein bremste nicht. Der echte (ExpressTURN) ist nicht gemessen.
   - **Gegner:** höchstens 260 / 320 / 380 gleichzeitig (1 / 2 / 3 Spieler, `CROWD`), schwache Geräte weniger; dafür zäher, etwas stärker und mit mehr Beute (`thick`, `TOUGH`). Unsichtbare Gegner nur jeder vierte Schritt (`farStep`).
