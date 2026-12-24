@@ -18,7 +18,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+Runic&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Grenze+Gotisch:wght@700;800&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+Runic&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: full-screen canvas game; HTML overlays (title, level-up cards, game over) float above it. Single dark look by design. */
 :root{
@@ -103,26 +103,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.03)}}
 @keyframes aura{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 0%,transparent)}50%{box-shadow:0 0 28px 2px color-mix(in srgb,var(--c) 35%,transparent)}}
-.logo{font-family:var(--font-display);font-weight:800;font-size:clamp(40px,9vw,92px);letter-spacing:.06em;line-height:1;text-align:center;
-  background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%),linear-gradient(180deg,#fff6d8,var(--gold) 55%,#9a6b14);background-size:250% 100%,100% 100%;animation:shimmer 7s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(242,193,78,.25))}
-.ver{margin-top:-10px;font-family:var(--font-ui);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,193,78,.75);border:1px solid rgba(242,193,78,.35);border-radius:999px;padding:2px 12px}
 .sub{color:var(--mute);letter-spacing:.24em;text-transform:uppercase;font-size:14px;text-align:center}
 .runes{font-family:var(--font-rune);color:rgba(242,193,78,.5);letter-spacing:.6em;font-size:14px}
 h2.t{font-family:var(--font-display);font-weight:800;letter-spacing:.06em;margin:0;font-size:clamp(24px,4vw,36px);text-align:center;text-wrap:balance}
-.gods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%}
-@media (max-width:1080px){.gods{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.gods{grid-template-columns:1fr}}
-.god{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;text-align:left;align-items:center;transition:border-color .15s, transform .15s}
-.god:hover,.god:focus-visible{border-color:var(--c);transform:translateY(-2px);box-shadow:0 0 34px color-mix(in srgb,var(--c) 30%,transparent)}
-.god:nth-child(2) canvas{animation-delay:-1s}.god:nth-child(3) canvas{animation-delay:-2s}.god:nth-child(4) canvas{animation-delay:-.5s}
-.logo::after{content:"";}
-@media (prefers-reduced-motion: reduce){.god canvas{animation:none}}
-.god canvas{animation:breathe 3.2s ease-in-out infinite, aura 3.2s ease-in-out infinite;width:96px;height:96px;border-radius:12px;background:radial-gradient(circle at 50% 60%, color-mix(in srgb,var(--c) 22%,transparent), transparent 70%)}
-.god h3{margin:0;font-family:var(--font-display);font-size:22px;letter-spacing:.04em;color:var(--c)}
-.god .ti{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.god p{margin:6px 0 8px;font-size:15px;line-height:1.35;color:#c9d3e0}
-.god .st{display:flex;gap:12px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.god .st b{color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .lobby-link{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;color:var(--mute);font:500 14px/1 inherit;padding:12px;width:min(340px,54vw)}#lobby-main{width:100%;display:grid;gap:14px;justify-items:center}#lobby-main[hidden]{display:none}
 .lslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
@@ -137,7 +120,6 @@ h2.t{font-family:var(--font-display);font-weight:800;letter-spacing:.06em;margin
 @media (max-width:820px){.lslots{grid-template-columns:1fr}.lslot{min-height:0;padding:8px;grid-template-columns:60px minmax(0,1fr)}.lslot canvas,.lwait{width:60px;height:60px}.lgod{width:76px}.lgod small{display:none}}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.slot{text-align:left;border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:10px 12px;color:inherit;font:inherit}.slot b{display:block;font-size:16px;margin-bottom:3px}.slot span{font-size:12px;opacity:.8}.slot.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.slot.on b{color:var(--gold)}
 .btn.danger{border-color:#c0503a;color:#ff9a84}.btn.danger.sure{background:#7a2416;color:#fff}
-.shop-gods{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.shop-gods button{border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:6px 14px;color:inherit;font:600 14px/1 inherit}.shop-gods button.on{border-color:var(--c,var(--gold));color:var(--c,var(--gold));box-shadow:0 0 0 1px var(--c,var(--gold)) inset}
 .btn{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;padding:10px 18px;font-weight:600;font-size:17px;letter-spacing:.06em}
 .btn:hover{border-color:var(--gold)}
 .btn.gold{background:linear-gradient(180deg,#f7d57a,var(--gold) 50%,#c08a1e);color:#1d1404;border-color:#ffe39a}
@@ -189,30 +171,10 @@ h2.t{font-family:var(--font-display);font-weight:800;letter-spacing:.06em;margin
 .board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board .g{color:var(--mute);font-size:14px}
 .board .w{font-variant-numeric:tabular-nums;font-weight:700}
-.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
-@media (max-width:980px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.shop{grid-template-columns:1fr}}
-.shop .card{animation:none;grid-template-columns:44px minmax(0,1fr)}
-.shop .card .ic{width:44px;height:44px;font-size:24px}
-.shop .card[disabled]{opacity:.45;cursor:default;transform:none}
-.shop .card.iceon[disabled]{opacity:1}
 .btn.big{font-size:20px;padding:12px 26px}.btn[disabled]{opacity:.45;cursor:default}
-.god.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 34px color-mix(in srgb,var(--c) 35%,transparent)}
-.god[disabled]{opacity:.5;cursor:default;transform:none;box-shadow:none}
-.worlds{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
-@media (max-width:720px){.worlds{grid-template-columns:1fr}}
-.wic{width:96px;height:96px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-rune);font-size:46px;color:var(--c);background:radial-gradient(circle at 50% 60%, color-mix(in srgb,var(--c) 26%,transparent), transparent 70%);border:1px solid var(--line)}
 .cost{font-family:var(--font-display);color:var(--gold);font-size:14px;margin-top:6px}
-.shop-grp{grid-column:1/-1;font-family:var(--font-display);font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px}
 .lvl-n{font-family:var(--font-ui);font-size:13px;color:var(--gold);letter-spacing:.06em;margin-left:4px}
 .bar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c08a1e,var(--gold))}
-.skill{margin-top:6px;padding:6px 8px;border-radius:8px;border:1px dashed var(--line);font-size:13px;line-height:1.3;color:var(--mute)}
-.skill b{display:block;color:#c9d3e0;font-weight:600}
-.skill.on{border-style:solid;border-color:rgba(242,193,78,.6);background:rgba(242,193,78,.08)}.skill.on b{color:var(--gold)}
-.vidar-panel{grid-column:1/-1;display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:16px;border-radius:14px;border:1px solid #6b2a1a;background:linear-gradient(135deg,rgba(80,20,10,.5),rgba(12,18,28,.9))}
-.vidar-panel .ic{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-family:var(--font-rune);font-size:30px;color:#ff9a5a;border:1px solid #6b2a1a}
-.vidar-panel h4{margin:0;font-family:var(--font-display);font-size:19px;color:#ffb07a}.vidar-panel p{margin:4px 0 0;font-size:14px;color:#c9d3e0}
-.vidar-panel.on{border-color:#ff7a3a;box-shadow:0 0 30px rgba(255,100,40,.3)}
 .tot{font-size:13px;color:#d9e2ee;margin-top:3px}
 .pips{display:flex;gap:3px;margin-top:4px}.pips i{width:12px;height:4px;border-radius:2px;background:var(--line)}.pips i.on{background:var(--gold)}
 .runesTotal{font-family:var(--font-display);color:var(--gold);font-size:18px}
@@ -222,16 +184,9 @@ input.nick{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius
 .keys kbd{font:600 13px var(--font-ui);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}
 .build{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 @media (prefers-reduced-motion: reduce){.card{animation:none}#banner{transition:none}}
-/* Tor-Intro: kurze Eröffnung nach dem Laden (ca. 2 s), Tippen überspringt */
+/* Start: Fenrirs Auge im Dunkeln, Tippen überspringt */
 #intro{position:fixed;inset:0;z-index:200;background:var(--night);touch-action:none;cursor:pointer;transition:opacity .3s ease-out}
 #intro.out{opacity:0;pointer-events:none}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#intro .itxt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none;opacity:0;animation:intro-txt .5s .15s ease-out forwards}
-#intro .i1{font:800 clamp(24px,7.4vw,52px)/1.15 var(--font-display);color:var(--gold);letter-spacing:.04em;text-shadow:0 0 18px rgba(242,193,78,.65),0 3px 10px #000,0 0 3px #000}
-#intro .i2{margin-top:10px;font:600 clamp(14px,3.6vw,22px) var(--font-ui);color:var(--frost);letter-spacing:.3em;text-transform:uppercase;text-shadow:0 2px 8px #000}
-#intro.reduced canvas{display:none}
-#intro.reduced .itxt{animation-duration:.2s;animation-delay:0s}
-@keyframes intro-txt{from{opacity:0;transform:translateY(-46%)}to{opacity:1;transform:translateY(-50%)}}
 /* Spiel-Knöpfe und Banner ausblenden, solange ein Menü offen ist (kein doppelter Aufruf zum Handeln) */
 body:has(.ov:not([hidden]):not(.live)) :is(#livebtn,#btn-auto3,#pausebtn,#banner){visibility:hidden;pointer-events:none}
 /* Klebende Knopfleiste unten (Heldenwahl, Schmiede), damit «Starten» und «Zurück» immer sichtbar sind */
@@ -239,6 +194,126 @@ body:has(.ov:not([hidden]):not(.live)) :is(#livebtn,#btn-auto3,#pausebtn,#banner
 .stickybar .row{gap:8px}.stickybar .btn{font-size:16px;padding:10px 16px}.stickybar .btn.big{font-size:19px}
 .btn.sm{font-size:14px;padding:7px 12px;letter-spacing:.03em}
 textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-save .panel{box-sizing:border-box;min-width:0;max-width:100%}
+/* ---- Menü v57: Fenrir-Bühne. Kohle, Knochen, Glut. Das Spielfeld-HUD behält seine eigenen Farben ---- */
+.ov{--font-menu:"Grenze Gotisch","Cinzel","Times New Roman",serif;--bone:#f2eadb;--mute:#b3a9a2;--line:#4a424c;--panel-2:rgba(27,23,31,.94);--gold:#ffb04a;--ink:#f2eadb;--ember:#ff7a2e;color:var(--bone)}
+.menu{background:none;padding:0;display:block;overflow-y:auto}
+.ig .menu{background:#0b090e}
+.menu>.ov-in{min-height:100%;width:min(1120px,100%);margin:0 auto;gap:14px;box-sizing:border-box;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));animation:mrise .34s cubic-bezier(.2,.9,.3,1) both}
+@keyframes mrise{from{opacity:0;transform:translateY(18px)}}
+.ov h2.t{font-family:var(--font-menu);font-weight:800;letter-spacing:.01em;font-size:clamp(30px,5vw,44px);line-height:1}
+.ov .runes{display:none}
+.ov .hint{color:var(--mute);line-height:1.35}
+/* Knöpfe: schräg geschlagene Klingen */
+.ov .btn{border:0;border-radius:0;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);background:linear-gradient(180deg,#433b47,#29232d);box-shadow:inset 0 1px 0 rgba(255,240,220,.22),inset 0 -3px 0 rgba(0,0,0,.4);padding:11px 22px;font-size:17px;letter-spacing:.02em;min-height:44px;transition:filter .12s,transform .12s}
+.ov .btn:hover{filter:brightness(1.18)}.ov .btn:active{transform:translateY(2px)}.ov .btn:focus-visible{outline-offset:-5px}
+.ov .btn.gold{background:linear-gradient(180deg,#ffc266,#ff8a34 55%,#d9551a);color:#240b02;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(110,30,0,.45)}
+.ov .btn.big{font-family:var(--font-menu);font-weight:800;font-size:26px;letter-spacing:.01em;padding:9px 30px 11px}
+.ov .btn[disabled]{opacity:1;background:#2a262d;color:#b8aeb6;filter:none}
+.ov .btn.danger{background:linear-gradient(180deg,#5a2a22,#391812);color:#ffc2b0}.ov .btn.danger.sure{background:#a5301a;color:#fff}
+.ov .card,.ov .panel,.ov .sum{border-radius:0;border:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(170deg,rgba(58,50,62,.95),rgba(24,20,28,.96) 60%);box-shadow:inset 0 1px 0 rgba(255,240,220,.16)}
+.ov .card h4{font-family:var(--font-menu);font-weight:700;font-size:23px;line-height:1.05;letter-spacing:0}
+.ov .card .ic{border:0;border-radius:0;clip-path:polygon(30% 0,72% 4%,100% 32%,94% 74%,66% 100%,26% 96%,0 66%,5% 26%);background:#15111a;color:var(--gold)}
+.ov .card.evo{background:linear-gradient(170deg,rgba(120,66,26,.95),rgba(36,22,22,.96) 70%);box-shadow:inset 0 0 0 1px rgba(255,176,74,.65)}
+.ov .card p{color:#ddd3cb}.ov .sum b{font-family:var(--font-menu)}
+/* Kopfzeile der Unterseiten */
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;width:100%;position:sticky;top:0;z-index:6}
+.mhead h2.t{margin:0;white-space:nowrap}@media (max-width:480px){.ov .mhead h2.t{font-size:27px}.mhead .purse{flex-direction:column;gap:0;align-items:flex-end;line-height:1.2;font-size:15px}.ov .mhead .btn{padding:9px 14px;font-size:16px}}
+.ov .runesTotal{font:700 17px var(--font-ui);color:var(--gold)}.mhead .r{justify-self:end;display:flex;gap:6px;align-items:center}
+.ov .back{white-space:nowrap;justify-self:start;background:none;border:0;padding:8px 10px 8px 0;min-height:44px;font-weight:600;font-size:16px;color:var(--bone);text-shadow:0 1px 4px #000}.back::before{content:"";display:inline-block;width:9px;height:9px;border-left:3px solid var(--ember);border-bottom:3px solid var(--ember);transform:rotate(45deg);margin:0 9px 1px 4px}.back:hover{color:var(--gold)}
+/* Titel */
+#ov-title>.ov-in{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:none}
+.t-top{display:flex;justify-content:space-between;width:100%;gap:8px;position:relative;z-index:2}.t-top .row{gap:4px;flex-wrap:nowrap}
+.ov .tgl{background:rgba(12,9,14,.55);border:0;color:#d9cfc6;font-size:14px;font-weight:600;padding:8px 10px;min-height:40px;white-space:nowrap}.ov .tgl:hover{color:#fff}
+.t-logo{position:relative;margin:clamp(0px,1.6vh,18px) 0 0;text-align:center;font-family:var(--font-menu);font-weight:800;font-size:clamp(58px,min(19vw,13vh),150px);line-height:.8;letter-spacing:-.01em;color:var(--bone);text-shadow:0 2px 0 #8b7f73,0 5px 0 #2a2128,0 10px 34px rgba(0,0,0,.95)}
+.t-logo span{display:block}.t-logo span+span{color:#ff9a3f;margin-left:.62em;text-shadow:0 2px 0 #9c3a10,0 5px 0 #2a120c,0 8px 40px rgba(255,100,20,.55)}
+.t-logo span:first-child{margin-right:.35em}
+.t-gap{flex:1 1 auto;min-height:12px}
+.t-act{display:grid;gap:8px;width:min(430px,100%)}
+.ov .battle{display:flex;align-items:baseline;justify-content:space-between;width:100%;padding:12px 30px 15px;font-size:clamp(28px,8vw,38px)!important;line-height:1;clip-path:polygon(22px 0,100% 0,calc(100% - 22px) 100%,0 100%)!important}
+.ov .battle small{font:600 15px var(--font-ui);opacity:.85}
+
+.ov .battle.two{font-size:clamp(22px,6.2vw,28px)!important;padding-block:9px 12px}
+.t-nav{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;width:min(430px,100%)}
+.ov .stonebtn{background:linear-gradient(180deg,rgba(62,54,66,.96),rgba(28,24,32,.96));border:0;box-shadow:inset 0 1px 0 rgba(255,240,220,.2);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:11px;align-items:center;text-align:left;padding:8px 13px;min-height:56px}
+.stonebtn i{font:normal 27px var(--font-rune);color:var(--gold);grid-row:span 2}.stonebtn b{font:700 21px/1 var(--font-menu)}.stonebtn small{font-size:14px;color:#cfc4bb;white-space:nowrap}
+.stonebtn:hover{filter:brightness(1.2)}.stonebtn.hot i{animation:hot 1.5s ease-in-out infinite}@keyframes hot{50%{opacity:.45}}
+.t-foot{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:center;font-size:13px;color:#a99f99;text-align:center;max-width:430px}
+.t-foot>*{color:inherit!important;font-size:13px!important;letter-spacing:0!important;margin:0!important;border:0!important;padding:0!important}.t-foot .keys kbd{font-size:12px}
+.ov .panel{box-sizing:border-box}.hinfo p,.gate p,.duo p{text-wrap:balance}
+#music-hint{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(48px + env(safe-area-inset-top,0px));color:var(--gold);font-size:13px;text-shadow:0 1px 3px #000}
+.pre .t-top,.pre .t-logo,.pre .t-act,.pre .t-nav,.pre .t-foot{opacity:0}
+.go .t-logo span{animation:slam .5s cubic-bezier(.15,1.4,.4,1) both}.go .t-logo span+span{animation-delay:.16s}@keyframes slam{from{opacity:0;transform:scale(1.9)}}
+.go :is(.t-act,.t-nav,.t-foot,.t-top){animation:mrise .5s .45s cubic-bezier(.2,.9,.3,1) both}
+@media (orientation:landscape){#ov-title>.ov-in{align-items:flex-start;padding-left:max(4vw,env(safe-area-inset-left,0px))}.t-logo{font-size:clamp(52px,min(10.5vw,19vh),150px);text-align:left}.t-foot{justify-content:flex-start;text-align:left}.t-act,.t-nav{width:min(430px,46vw)}}
+@media (orientation:landscape) and (max-height:480px){.t-top{position:absolute;right:0;top:0;width:auto;padding:6px 10px}.t-act{grid-template-columns:1.2fr 1fr}.ov .battle{padding:9px 20px 12px;font-size:25px!important}.ov .battle.two{font-size:20px!important;padding-inline:18px}.ov .battle small{display:none}#ov-title #credit,#ov-title .keys{display:none}#ov-title>.ov-in{gap:6px}.t-logo{font-size:70px;margin:0}.ov .stonebtn{min-height:48px;padding-block:5px}}
+@media (max-height:700px) and (orientation:portrait){.t-logo{font-size:min(17vw,70px)}.ov .stonebtn{min-height:50px;padding-block:5px}.ov .battle{padding-block:9px 12px}.ov .battle.two{padding-block:7px 9px}#ov-title>.ov-in{gap:6px}}
+/* Welten: zwei Tore */
+.worlds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,34px);width:min(820px,100%);margin:auto 0}
+.gate{background:none;border:0;padding:0;text-align:center;display:grid;gap:8px;align-content:start;justify-items:center;position:relative;transition:transform .2s}
+.gate canvas{width:100%;aspect-ratio:3/4;max-height:52vh;object-fit:cover;object-position:50% 70%;clip-path:polygon(0 100%,0 30%,8% 16%,24% 5%,50% 0,76% 5%,92% 16%,100% 30%,100% 100%);background:#15111a}
+.gate:hover:not([disabled]){transform:translateY(-6px)}.gate:hover:not([disabled]) canvas{filter:brightness(1.15)}
+.gate[disabled]{cursor:default}.gate[disabled] canvas{filter:grayscale(.7) brightness(.45)}
+.gate b.n{font:800 clamp(30px,8vw,50px)/.9 var(--font-menu);color:var(--c);margin-top:-.62em;position:relative;text-shadow:0 2px 0 #120c10,0 0 22px #000,0 0 8px #000}
+.gate p{margin:0;font-size:15px;line-height:1.3;color:#e5dcd3;max-width:34ch;text-shadow:0 1px 4px #000}.gate .rec{font-size:15px;font-weight:700;color:var(--c);text-shadow:0 1px 4px #000}
+/* Heldenwahl: eine grosse Figur, Totems darunter */
+#ov-heroes>.ov-in{height:100%;min-height:560px;gap:6px}
+.hstage{position:relative;flex:1 1 200px;min-height:170px;width:100%;display:grid;place-items:center}
+.hstage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.harr{position:absolute;top:50%;width:48px;height:64px;margin-top:-32px;background:none;border:0;z-index:2}.harr::before{content:"";display:block;width:16px;height:16px;margin:auto;border-left:4px solid var(--bone);border-bottom:4px solid var(--bone);transform:rotate(45deg)}.harr.l{left:0}.harr.r{right:0}.harr.r::before{transform:rotate(225deg)}.harr:hover::before{border-color:var(--ember)}
+.hinfo{width:min(560px,100%);display:grid;gap:5px;text-align:center;justify-items:center}
+.hinfo h3{margin:0;font:800 clamp(44px,12vw,68px)/.8 var(--font-menu);color:var(--c);text-shadow:0 2px 0 #1a1218,0 0 26px rgba(0,0,0,.9)}
+.hinfo .ti{font-size:16px;font-weight:600;color:var(--bone)}.hinfo p{margin:0;font-size:15px;line-height:1.3;color:#e2d8cf;max-width:52ch}.hinfo .pv{color:var(--c);font-weight:600;font-size:15px}
+.hst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}.hst span{font-size:14px;text-align:left;color:#cfc4bb;display:flex;flex-wrap:wrap;justify-content:space-between}.hst b{color:var(--bone)}.hst i{flex:0 0 100%;height:5px;background:#3a333d;display:block}.hst i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);transition:width .3s}
+#gods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(460px,100%)}
+#gods .god{background:rgba(34,29,38,.92);border:0;padding:3px 2px 6px;display:grid;justify-items:center;clip-path:polygon(50% 0,100% 13%,100% 100%,0 100%,0 13%);box-shadow:inset 0 -3px 0 #4a424c;transition:background .15s}
+#gods .god canvas{width:min(62px,15vw);height:min(62px,15vw)}#gods .god b{font:700 18px/1 var(--font-menu)}
+#gods .god.sel{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 42%,#1c1720),#1c1720);box-shadow:inset 0 -4px 0 var(--c)}#gods .god.sel b{color:var(--c)}#gods .god[disabled]{opacity:.35;cursor:default}
+#startbar{position:static;background:none;padding:4px 0 0;gap:7px}#startbar .row{width:min(560px,100%);flex-wrap:nowrap}#btn-start{flex:1 1 auto;padding-inline:12px;white-space:nowrap;font-size:clamp(20px,6vw,27px)}#btn-shop3{padding-inline:16px;white-space:nowrap}#btn-run-box{font-size:15px;min-height:40px;padding-block:6px}
+#ov-heroes .sub{letter-spacing:0;text-transform:none;font-size:15px;color:#e2d8cf;text-shadow:0 1px 4px #000}
+@media (orientation:landscape){#ov-heroes>.ov-in{min-height:340px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto minmax(0,.55fr);column-gap:26px;align-items:center;justify-items:center}#ov-heroes .mhead,#ov-heroes .sub{grid-column:1/-1}#ov-heroes .hstage{grid-column:1;grid-row:3/9;height:100%}#ov-heroes :is(.hinfo,#gods,#best-heroes,#startbar){grid-column:2}#ov-heroes .hinfo{align-self:end}}
+@media (max-height:480px){.hinfo p{display:none}.hinfo h3{font-size:40px}#gods .god canvas{width:42px;height:42px}#best-heroes:empty{display:none}#ov-heroes>.ov-in{gap:4px}}
+@media (max-height:720px) and (orientation:portrait){.hinfo p{font-size:14px;line-height:1.22}#gods .god canvas{width:46px;height:46px}}
+/* Götterschmiede: Runenkreis um den Helden */
+.purse{display:flex;gap:12px;font-weight:700;font-size:16px;text-shadow:0 1px 4px #000;white-space:nowrap}#runes-shop{color:var(--gold)}#souls-hall{color:#7dffb4}
+.shop-gods{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;width:100%;margin:0}
+.ov .shop-gods button{border:0;border-radius:0;background:rgba(40,34,44,.95);clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);padding:8px clamp(9px,2.6vw,20px);min-height:42px;font:700 clamp(18px,4.8vw,21px)/1 var(--font-menu);color:#d9cfc6;box-shadow:none}
+.ov .shop-gods button.on{background:var(--c);color:#120c10;box-shadow:none}
+.forge{display:grid;gap:10px;width:100%;justify-items:center}
+#shop{display:block;position:relative;width:min(100%,max(276px,calc(100dvh - 345px)),620px);aspect-ratio:1}
+#shop>canvas{position:absolute;inset:0;width:100%;height:100%}
+.st0{position:absolute;width:13.4%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;padding:0;background:none;z-index:2;display:grid;place-items:center;color:var(--bone)}
+.st0 .s{position:absolute;inset:0;clip-path:polygon(28% 0,74% 4%,100% 30%,95% 74%,68% 100%,26% 96%,0 68%,5% 25%);background:linear-gradient(0deg,var(--g) var(--f),color-mix(in srgb,var(--g) 45%,#4a424f) var(--f),#5a515f)}
+.st0 .s::after{content:"";position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(0deg,color-mix(in srgb,var(--g) 62%,#120d14) var(--f),#1d1822 var(--f),#2b2530)}
+.st0 em{position:relative;font:normal clamp(20px,5.6vw,30px)/1 var(--font-rune);margin-top:-22%;text-shadow:0 1px 3px #000}
+.st0 .lvl-n{position:absolute;bottom:11%;left:0;right:0;text-align:center;margin:0;font:700 12px/1 var(--font-ui);letter-spacing:0;color:#f7efe4;text-shadow:0 0 3px #000,0 1px 2px #000}
+.st0:hover .s,.st0.on .s{filter:brightness(1.35)}.st0.on{transform:translate(-50%,-50%) scale(1.2);z-index:3}.st0.on .s{background:var(--bone)}
+.st0.can::before{content:"";position:absolute;right:4%;top:4%;width:8px;height:8px;transform:rotate(45deg);background:#ffdf9a;box-shadow:0 0 7px 2px var(--ember);z-index:2}
+.st0.mk::after{content:"✦";position:absolute;left:-2%;top:-8%;font-size:15px;color:#fff0c8;text-shadow:0 0 6px var(--g),0 1px 2px #000;z-index:2}
+.st0.lock{opacity:.62}
+#hero-hall{position:absolute;left:50%;top:50%;width:44%;height:50%;transform:translate(-50%,-50%);background:none;border:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding:0}
+#hero-hall span{font:700 17px/1 var(--font-ui);padding:6px 14px 7px;background:rgba(18,14,20,.9);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);color:var(--c)}#hero-hall.on span{background:var(--c);color:#120c10}
+.finfo{width:min(520px,100%);box-sizing:border-box;padding:13px 16px;background:linear-gradient(170deg,rgba(62,54,66,.97),rgba(24,20,28,.98) 65%);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);display:grid;gap:7px;min-height:150px;align-content:start}
+.finfo h3{margin:0;font:800 28px/1 var(--font-menu);color:var(--g,var(--c));display:flex;justify-content:space-between;gap:10px;align-items:baseline}.finfo h3 small{font:700 16px var(--font-ui);color:var(--bone);white-space:nowrap}
+.finfo p{margin:0;font-size:16px;line-height:1.32;color:#e8dfd6}.finfo .mk{color:#ffd59a}.finfo .now b{color:#fff}
+.finfo .btn{width:100%;margin-top:3px}.finfo .bar{height:7px;border-radius:0;background:#17131b;margin:0}.finfo .bar i{background:var(--g,var(--c))}
+.vstrip{background:none;border:0;padding:4px 10px;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#ffb18a;min-height:36px}.vstrip span{display:flex;gap:4px}.vstrip i{width:7px;height:14px;background:#4a3a3c;clip-path:polygon(50% 0,100% 60%,50% 100%,0 60%)}.vstrip i.on{background:#ff8a3c;box-shadow:0 0 6px #ff8a3c}
+#hero-msg{min-height:20px;color:#ffd59a;font-weight:600;text-align:center}#hero-msg:empty{min-height:0}
+@media (orientation:landscape){.forge{grid-template-rows:1.5fr 1fr;grid-template-columns:auto minmax(280px,420px);justify-content:center;align-items:center;column-gap:clamp(18px,4vw,56px)}#shop{width:min(52vw,calc(100dvh - 118px),660px);grid-row:1/3}.finfo{align-self:end;min-height:190px}.vstrip{align-self:start}.st0 em{font-size:clamp(17px,4.6vh,32px)}}
+@media (orientation:landscape) and (max-height:480px){#ov-shop>.ov-in{gap:4px;padding-block:4px}#ov-shop h2.t{font-size:24px}#shop{width:calc(100dvh - 58px);margin-top:-46px;align-self:start}.shop-gods{justify-content:flex-end}.st0 .lvl-n{font-size:11px}}
+/* Ruhm, Spielstand, Koop, Lobby */
+.mtabs{display:flex;gap:6px}
+#ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:9px;width:100%}#ach-list .card{padding:10px 13px;align-items:center;grid-template-columns:44px minmax(0,1fr);animation:none}#ach-list .ic{width:44px;height:44px;font-size:24px}#ach-list .cost{font:700 15px var(--font-ui);margin-top:2px;color:var(--gold)}#ach-list .card p{margin-top:1px}
+.ov .card:not(button){cursor:default}#ach-list .todo .ic{color:#9b9099}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(820px,100%);margin:auto 0}.duo>div{display:grid;gap:10px;align-content:start}.duo p{margin:0;font-size:16px;line-height:1.35;text-shadow:0 1px 4px #000}
+.ov .duo .btn{width:100%;font-size:clamp(23px,6vw,34px);padding:26px 12px;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+@media (max-width:620px){.duo{grid-template-columns:1fr;gap:20px}}
+.lslot{border:0;border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(170deg,rgba(58,50,62,.95),rgba(24,20,28,.96));border-left:5px solid var(--c)}.lslot.ok{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 34%,#2a2430),rgba(24,20,28,.96))}.lslot.empty{border-left-color:#5a515c}.lslot h4{font:700 22px/1.1 var(--font-menu)}
+.lgod{border:0;border-radius:0;background:rgba(34,29,38,.92);clip-path:polygon(50% 0,100% 13%,100% 100%,0 100%,0 13%);box-shadow:inset 0 -3px 0 #4a424c;padding-top:10px}.lgod.sel{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 42%,#1c1720),#1c1720);box-shadow:inset 0 -4px 0 var(--c)}.lgod b{font:700 19px/1 var(--font-menu)}
+.ov :is(.slot,.lobby-link,textarea.code,input.nick,.lname input){border-radius:0;border-color:#5a515c;background:rgba(14,11,16,.85)}.ov .slot.on{border-color:var(--gold)}.ov .slot b{font:700 21px/1.1 var(--font-menu)}.ov .slot span{font-size:14px;opacity:1;color:#cfc4bb}
+.ov .board li{border-radius:0}.ov .board .p{font-family:var(--font-menu)}
+.ov .shop-gods,.ov .stickybar{border:0}
+@media (prefers-reduced-motion:reduce){.menu>.ov-in,.go *,.ov .battle.gold,.stonebtn.hot i{animation:none!important}}
+#intro{background:none}#intro .skip{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font:600 15px var(--font-ui);color:#a99f99}
 </style>
 
 <canvas id="game" aria-label="Spielfeld"></canvas>
@@ -264,49 +339,36 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 </div>
 
 <!-- title -->
-<div class="ov" id="ov-title">
+<div class="ov menu pre" id="ov-title">
   <div class="ov-in">
-    <div class="runes" aria-hidden="true">ᚷᛟᛏᛏᛖᚱᚹᚨᚲᚺᛏ</div>
-    <div class="logo">Götterwacht</div>
-    <div class="ver" id="ver">Version 56</div>
-    <div class="hint" id="credit">Made by a Legend NMO</div>
-    <div class="sub">Überlebe die Wellen. Erobere die Welten.</div>
-    <div class="row"><button class="btn gold big" id="btn-solo" type="button">Spiel starten · Solo</button><button class="btn big" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät">Spiel starten · Koop</button></div>
-    <div class="row">
-      <button class="btn" id="btn-shop" type="button">Runenschmiede <span class="runesTotal" id="runes-title"></span></button>
-      <button class="btn" id="btn-hall" type="button">Helden <span class="runesTotal" id="souls-title"></span></button>
-      <button class="btn" id="btn-ach" type="button">Erfolge <span class="runesTotal" id="ach-count"></span></button>
-    </div>
-    <div class="row">
-      <button class="btn sm" id="btn-save" type="button">Spielstand</button>
-      <button class="btn sm" id="btn-board" type="button">Ruhmeshalle</button>
-      <button class="btn sm" id="btn-sound" type="button">Ton: an</button>
-      <button class="btn sm" id="btn-music" type="button">Musik: an</button>
-    </div>
-    <div class="keys" id="keys-desktop"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> oder Pfeile bewegen</span><span><kbd>Esc</kbd> Pause</span><span>Koop: Spieler 1 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, Spieler 2 Pfeile</span></div>
-    <div class="keys" id="keys-touch" hidden><span>Daumen irgendwo aufs Spielfeld legen und ziehen, um zu laufen</span><span>❚❚ oben rechts: Pause</span><span>Koop: linke Bildhälfte Spieler 1, rechte Bildhälfte Spieler 2</span></div>
-    <div class="hint" id="best-title"></div>
-    <div class="hint" id="music-hint" style="color:var(--gold)">♪ Tippe irgendwo, um die Musik zu starten</div>
+    <div class="t-top"><button class="tgl" id="btn-save" type="button">Spielstand</button><div class="row"><button class="tgl" id="btn-sound" type="button">Ton: an</button><button class="tgl" id="btn-music" type="button">Musik: an</button></div></div>
+    <div id="music-hint">Tippe irgendwo für Musik</div>
+    <h1 class="t-logo" aria-label="Götterwacht"><span aria-hidden="true">Götter</span><span aria-hidden="true">wacht</span></h1>
+    <div class="t-gap"></div>
+    <div class="t-act"><button class="btn gold big battle" id="btn-solo" type="button">Kämpfen <small>allein</small></button><button class="btn big battle two" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät">Gemeinsam <small>Koop bis 3 Spieler</small></button></div>
+    <div class="t-nav"><button class="stonebtn" id="btn-shop" type="button"><i aria-hidden="true">ᚦ</i><b>Götterschmiede</b><small><span id="runes-title"></span>, <span id="souls-title"></span></small></button><button class="stonebtn" id="btn-ach" type="button"><i aria-hidden="true">ᛏ</i><b>Ruhm</b><small><span id="ach-count"></span> Erfolge</small></button></div>
+    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Bewegen mit <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 57</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
   </div>
 </div>
 
-<div class="ov" id="ov-worlds" hidden><div class="ov-in">
-  <div class="runes" aria-hidden="true">ᛗᛁᛞᚷᚨᚱᛞ</div><h2 class="t">Wähle die Welt</h2><div class="hint">Jede Welt beginnt bei Welle 1. Schaffst du Welle 20, öffnet sich die nächste.</div>
-  <div class="gods worlds" id="worlds"></div>
-  <div class="row"><button class="btn" id="btn-worldsback" type="button">Hauptmenü</button></div>
+<div class="ov menu" id="ov-worlds" hidden><div class="ov-in">
+  <div class="mhead"><button class="back" id="btn-worldsback" type="button">Zurück</button><h2 class="t">Wähle die Welt</h2><span></span></div>
+  <div class="worlds" id="worlds"></div>
 </div></div>
-<div class="ov" id="ov-heroes" hidden><div class="ov-in">
-  <h2 class="t" id="heroes-title">Midgard</h2><div class="sub" id="heroes-sub">Wähle deinen Gott</div>
-  <div class="gods" id="gods"></div>
+<div class="ov menu" id="ov-heroes" hidden><div class="ov-in">
+  <div class="mhead"><button class="back" id="btn-heroes-menu" type="button">Hauptmenü</button><h2 class="t" id="heroes-title">Midgard</h2><div class="r"><button class="tgl" id="btn-heroes-worlds" type="button">Welt wechseln</button></div></div>
+  <div class="sub" id="heroes-sub">Wähle deinen Gott</div>
+  <div class="hstage"><canvas id="hero-stage"></canvas><button class="harr l" id="btn-hero-prev" type="button" aria-label="Vorheriger Gott"></button><button class="harr r" id="btn-hero-next" type="button" aria-label="Nächster Gott"></button></div>
+  <div class="hinfo" id="hero-info"></div>
+  <div id="gods"></div>
   <div class="hint" id="best-heroes"></div>
-  <div class="row"><button class="btn" id="btn-heroes-worlds" type="button">Welt wechseln</button><button class="btn" id="btn-heroes-menu" type="button">Hauptmenü</button></div>
   <div class="stickybar" id="startbar">
-    <div class="row" id="run-box" hidden><button class="btn gold" id="btn-run-box" type="button"></button></div>
-    <div class="row"><button class="btn gold big" id="btn-start" type="button" disabled>Ragnarök starten</button><button class="btn" id="btn-shop3" type="button">Runenschmiede <span class="runesTotal" id="runes-heroes"></span></button></div>
+    <div class="row" id="run-box" hidden><button class="btn" id="btn-run-box" type="button"></button></div>
+    <div class="row"><button class="btn gold big" id="btn-start" type="button" disabled>Ragnarök starten</button><button class="btn" id="btn-shop3" type="button">Stärken <span class="runesTotal" id="runes-heroes"></span></button></div>
   </div>
 </div></div>
 
-<div class="ov" id="ov-resume" hidden><div class="ov-in">
+<div class="ov menu" id="ov-resume" hidden><div class="ov-in">
   <div class="runes" aria-hidden="true">ᚱ</div><h2 class="t">Gespeicherte Runde</h2>
   <div class="hint" id="resume-info"></div>
   <div class="row"><button class="btn gold big" id="btn-run-go" type="button">Fortfahren</button><button class="btn big" id="btn-run-new" type="button">Neues Spiel</button></div>
@@ -332,14 +394,14 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 <div class="ov" id="ov-pause" hidden><div class="ov-in"><h2 class="t">Pause</h2><div class="hint" id="pause-by"></div><div class="build" id="pause-build"></div>
   <div class="row"><button class="btn gold" id="btn-resume" type="button">Weiter</button><button class="btn" id="btn-sound2" type="button">Ton: an</button><button class="btn" id="btn-music2" type="button">Musik: an</button><button class="btn" id="btn-quit" type="button">Aufgeben</button></div></div></div>
 
-<div class="ov" id="ov-koop" hidden><div class="ov-in">
-  <div class="runes" aria-hidden="true">ᚷᛖᛗᛖᛁᚾ</div><h2 class="t">Koop</h2>
-  <div class="row"><button class="btn gold big" id="btn-koop-net" type="button">Online mit Link</button><button class="btn big" id="btn-koop-local" type="button">Am gleichen Gerät</button></div>
-  <div class="hint">Online für 2 bis 3 Spieler: Du wählst die Welt und schickst den Link aus der Lobby. Dort sieht jeder, wer dabei ist, und wählt seinen Gott. Gestartet wird, wenn alle bereit sind.</div>
-  <div class="hint">Am gleichen Gerät für 2 Spieler: Spieler 1 W A S D, Spieler 2 Pfeiltasten. Auf dem Handy linke und rechte Bildhälfte.</div>
-  <div class="row"><button class="btn" id="btn-koop-back" type="button">Hauptmenü</button></div>
+<div class="ov menu" id="ov-koop" hidden><div class="ov-in">
+  <div class="mhead"><button class="back" id="btn-koop-back" type="button">Hauptmenü</button><h2 class="t">Gemeinsam</h2><span></span></div>
+  <div class="duo">
+    <div><button class="btn gold big" id="btn-koop-net" type="button">Online mit Link</button><p>Für 2 bis 3 Spieler. Du wählst die Welt und schickst den Link aus der Lobby. Dort sieht jeder, wer dabei ist, und wählt seinen Gott. Gestartet wird, wenn alle bereit sind.</p></div>
+    <div><button class="btn big" id="btn-koop-local" type="button">Am gleichen Gerät</button><p>Für 2 Spieler. Spieler 1 läuft mit W A S D, Spieler 2 mit den Pfeiltasten. Auf dem Handy gehört die linke Bildhälfte Spieler 1, die rechte Spieler 2.</p></div>
+  </div>
 </div></div>
-<div class="ov" id="ov-lobby" hidden><div class="ov-in">
+<div class="ov menu" id="ov-lobby" hidden><div class="ov-in">
   <div class="runes" aria-hidden="true">ᚷᛖᛗᛖᛁᚾ</div><h2 class="t" id="lobby-title">Lobby</h2>
   <div class="hint" id="lobby-msg" role="status"></div>
   <div id="lobby-main" hidden>
@@ -349,7 +411,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
     <div class="lgods" id="lobby-gods"></div>
     <div class="hint" id="lobby-world"></div>
   </div>
-  <div class="row"><button class="btn gold big" id="btn-lobby-start" type="button" hidden>Ragnarök starten</button><button class="btn gold big" id="btn-lobby-ready" type="button" hidden>Bereit</button><button class="btn" id="btn-lobby-shop" type="button" hidden>Runenschmiede</button><button class="btn" id="btn-lobby-leave" type="button">Abbrechen</button><button class="btn" id="btn-reload" type="button" hidden>Seite neu laden</button></div>
+  <div class="row"><button class="btn gold big" id="btn-lobby-start" type="button" hidden>Ragnarök starten</button><button class="btn gold big" id="btn-lobby-ready" type="button" hidden>Bereit</button><button class="btn" id="btn-lobby-shop" type="button" hidden>Götterschmiede</button><button class="btn" id="btn-lobby-leave" type="button">Abbrechen</button><button class="btn" id="btn-reload" type="button" hidden>Seite neu laden</button></div>
 </div></div>
 <div class="ov" id="ov-wait" hidden><div class="ov-in"><h2 class="t" id="wait-title">Kurz warten</h2><div class="hint" id="wait-msg" role="status"></div>
   <div class="row"><button class="btn gold" id="btn-wait-resume" type="button" hidden>Weiter</button><button class="btn" id="btn-wait-leave" type="button">Runde verlassen</button></div></div></div>
@@ -365,20 +427,18 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
   <div class="hint" id="o-record"></div>
   <div class="panel" id="o-dmgwrap"><div class="hint" style="text-align:left;margin-bottom:8px">Schaden nach Gabe</div><div id="o-dmg" class="dmgbars"></div></div>
   <div class="panel" id="o-boardwrap"><div class="hint" style="text-align:left;margin-bottom:8px">Ruhmeshalle</div><ul class="board" id="o-board"></ul><div class="hint" id="o-boardnote" style="margin-top:8px"></div></div>
-  <div class="row"><button class="btn gold" id="btn-again" type="button">Nochmals</button><button class="btn" id="btn-tolobby" type="button" hidden>Zur Lobby</button><button class="btn" id="btn-shop2" type="button">Runenschmiede</button><button class="btn" id="btn-menu" type="button">Heldenauswahl</button></div>
+  <div class="row"><button class="btn gold" id="btn-again" type="button">Nochmals</button><button class="btn" id="btn-tolobby" type="button" hidden>Zur Lobby</button><button class="btn" id="btn-shop2" type="button">Götterschmiede</button><button class="btn" id="btn-menu" type="button">Heldenauswahl</button></div>
 </div></div>
 
-<div class="ov" id="ov-shop" hidden><div class="ov-in">
-  <h2 class="t">Runenschmiede</h2>
-  <div class="hint" id="shop-hint">Dauerhafte Stärkung für den gewählten Gott. Runen verdienst du mit jeder Welle und jedem Boss.</div>
+<div class="ov menu" id="ov-shop" hidden><div class="ov-in">
+  <div class="mhead"><button class="back" id="btn-shopback" type="button">Zurück</button><h2 class="t">Götterschmiede</h2><div class="purse r"><span id="runes-shop"></span><span id="souls-hall"></span></div></div>
   <div class="shop-gods" id="shop-gods"></div>
-  <div class="runesTotal" id="runes-shop"></div>
-  <div class="shop" id="shop"></div>
-  <div class="stickybar"><div class="row"><button class="btn gold" id="btn-shopback" type="button">Zurück</button></div></div>
+  <div class="forge"><div id="shop"></div><div class="finfo" id="forge-info"></div><button class="vstrip" id="vidar-strip" type="button"></button></div>
+  <div id="hero-msg" role="status"></div>
 </div></div>
 
-<div class="ov" id="ov-save" hidden><div class="ov-in">
-  <h2 class="t">Spielstand</h2>
+<div class="ov menu" id="ov-save" hidden><div class="ov-in">
+  <div class="mhead"><button class="back" id="btn-saveback" type="button">Hauptmenü</button><h2 class="t">Spielstand</h2><span></span></div>
   <div class="hint">Dein Fortschritt wird automatisch in diesem Browser gespeichert. Du hast drei Plätze, zum Beispiel für verschiedene Spieler. Sichere ihn hier zusätzlich, damit er nicht verloren geht oder auf ein anderes Gerät mitkommt.</div>
   <div class="panel" style="display:flex;flex-direction:column;gap:10px">
     <div class="hint" style="text-align:left">Spielstand wählen</div>
@@ -398,27 +458,19 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
     <div class="row" style="justify-content:flex-start"><button class="btn" id="btn-load" type="button">Code laden</button><label class="btn" for="load-file" style="cursor:pointer">Datei laden</label><input type="file" id="load-file" accept=".json,.txt,.gwsave,application/json,text/plain" hidden></div>
     <div class="hint" style="text-align:left" id="load-msg" role="status"></div>
   </div>
-  <div class="row"><button class="btn gold" id="btn-saveback" type="button">Zurück</button></div>
 </div></div>
-<div class="ov" id="ov-ach" hidden><div class="ov-in">
-  <h2 class="t">Erfolge</h2><div class="hint">Jeder Erfolg bringt einmalig Runen für die Runenschmiede.</div>
-  <div class="shop" id="ach-list"></div>
-  <div class="row"><button class="btn gold" id="btn-achback" type="button">Zurück</button></div>
+<div class="ov menu" id="ov-ach" hidden><div class="ov-in">
+  <div class="mhead"><button class="back" id="btn-achback" type="button">Hauptmenü</button><h2 class="t">Erfolge</h2><div class="r"><button class="btn" id="btn-board" type="button">Ruhmeshalle</button></div></div>
+  <div class="hint">Jeder Erfolg bringt einmalig Runen für die Götterschmiede.</div>
+  <div id="ach-list"></div>
 </div></div>
-<div class="ov" id="ov-hall" hidden><div class="ov-in">
-  <h2 class="t">Heldenhalle</h2>
-  <div class="hint">Seelen bekommst du am Ende jeder Runde. Hier machst du jeden Gott stärker (Heldengrad 1 bis 10).</div>
-  <div class="panel"><div class="hint" style="text-align:left;margin-bottom:8px"><span id="souls-hall" style="color:var(--gold)"></span></div><div class="cards" id="hero-hall"></div><div class="hint" id="hero-msg" role="status" style="margin-top:8px"></div></div>
-  <div class="row"><button class="btn gold" id="btn-hallback" type="button">Zurück</button></div>
-</div></div>
-<div class="ov" id="ov-board" hidden><div class="ov-in">
-  <h2 class="t">Ruhmeshalle</h2>
+<div class="ov menu" id="ov-board" hidden><div class="ov-in">
+  <div class="mhead"><button class="back" id="btn-boardback" type="button">Hauptmenü</button><h2 class="t">Ruhmeshalle</h2><div class="r"><button class="btn" id="btn-board-ach" type="button">Erfolge</button></div></div>
   <div class="panel"><ul class="board" id="board"></ul><div class="hint" id="boardnote" style="margin-top:8px"></div></div>
-  <div class="row"><label class="hint" for="nick">Dein Name</label><input class="nick" id="nick" maxlength="16" autocomplete="off"></div>
-  <div class="row"><button class="btn gold" id="btn-boardback" type="button">Zurück</button></div>
+  <div class="row" style="align-items:center"><label class="hint" for="nick">Dein Name</label><input class="nick" id="nick" maxlength="16" autocomplete="off"></div>
 </div></div>
 
-<div id="intro" aria-hidden="true"><canvas></canvas><div class="itxt"><div class="i1">Open the Gate<br>to Götterwacht</div><div class="i2">Das Tor öffnet sich</div></div></div>
+<div id="intro" aria-hidden="true"><div class="skip">Tippen zum Überspringen</div></div>
 
 <script>
 (() => {
@@ -2074,7 +2126,7 @@ function buildOffers(){
 }
 function cardHtml(o,i){
   if(o.t==="heal") return `<button class="card" data-i="${i}"><div class="ic">ᛃ</div><div><h4>Met der Götter</h4><p>Heilt 40 % deines Lebens.</p></div></button>`;
-  if(o.t==="runes") return `<button class="card" data-i="${i}"><div class="ic">ᚱ</div><div><h4>Runenbeutel</h4><p>+8 Runen für die Runenschmiede.</p></div></button>`;
+  if(o.t==="runes") return `<button class="card" data-i="${i}"><div class="ic">ᚱ</div><div><h4>Runenbeutel</h4><p>+8 Runen für die Götterschmiede.</p></div></button>`;
   if(o.t==="might") return `<button class="card" data-i="${i}"><div class="ic">ᚢ</div><div><h4>Kraftrune</h4><p>+4 % Schaden für diese Runde. Stapelbar.</p></div></button>`;
   if(o.t==="evo"){ const ev=EVO[o.id]; return `<button class="card evo" data-i="${i}"><div class="ic">${WEAP[o.id].rune}</div><div><div class="lvl">Verschmelzung</div><h4>${ev.name}</h4><p>${ev.d}</p></div></button>`; }
   if(o.t==="w"){ const w=G.weapons[o.id], l=w?w.lvl+1:1, D=WEAP[o.id];
@@ -2345,7 +2397,7 @@ function drawDown(c){ // Koop: gefallener Spieler liegt am Boden, der Ring zeigt
 }
 function render(dt){
   const c=ctx; c.setTransform(DPR,0,0,DPR,0,0);
-  if(!G){ renderTitleBg(dt); return; }
+  if(MCUR) menuStages(dt); if(!G){ renderMenu(dt); return; }
   const OWN = G.coop&&netCoop()? meP() : G, CC = netCoop()? OWN : ctr();
   if(G.coop && !netCoop()){ const o=G.p2, need=Math.max(1, Math.abs(G.x-o.x)/Math.max(200,VW/ZOOM-200), Math.abs(G.y-o.y)/Math.max(200,VH/ZOOM-240)); CZ+=(clamp(1/need,CZMIN,1)-CZ)*Math.min(1,dt*4); } else CZ=1;
   camX += (CC.x-camX)*Math.min(1,dt*9); camY += (CC.y-camY)*Math.min(1,dt*9);
@@ -2541,9 +2593,6 @@ function drawWeather(c,dt){
   if(ice){ c.fillStyle="rgba(150,200,255,.05)"; c.fillRect(0,0,VW,VH); return; }
   if(tier>=4){ redBolt-=dt; if(redBolt<=0){ redBolt=rnd(3,7); flash=Math.max(flash,.12); } if(redBolt>rnd(2.9,3)){ } c.fillStyle="rgba(120,0,0,.06)"; c.fillRect(0,0,VW,VH); }
 }
-// title background: drifting aurora + snow over the ground
-const snow = Array.from({length:120},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,2),v:rnd(10,40)}));
-let titleT=0;
 function drawHand(c,x,y,ang,s,k){ c.save(); c.translate(x,y); c.rotate(ang); c.scale(s,s);
   c.strokeStyle="#2a0606"; c.lineCap="round"; c.lineWidth=14; c.beginPath(); c.moveTo(0,0); c.lineTo(0,-60*k); c.stroke();
   c.fillStyle="#3b0909"; c.beginPath(); c.ellipse(0,-64*k,12,10,0,0,TAU); c.fill(); c.strokeStyle="#5c0f0f"; c.lineWidth=5;
@@ -2562,34 +2611,143 @@ function drawVidar(c){
   if(pull<1){ const sink=pull*46, sc=1-pull*.5; c.save(); c.beginPath(); c.rect(V.x-80,V.y-120,160,130); c.clip(); c.globalAlpha=1-pull*.6; { const A=heroAnim("vidar",0); c.translate(V.x,V.y+sink); blit(c,A,A.img,AW,0,138*sc); } c.restore(); c.globalAlpha=1; }
   if(grab>0 && close<1){ const k=grab*(1-pull*.7); drawHand(c,V.x-34,V.y+16,-.5,1,k); drawHand(c,V.x+34,V.y+16,.5,1,k); }
 }
-const tBolts=[]; let tBoltT=1.5, tFlash=0; const embers=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),v:rnd(.02,.07),s:rnd(1,2.6),ph:Math.random()*TAU}));
-function titleBolt(){ const x0=rnd(.05,.95)*VW, pts=[[x0,0]]; let x=x0, y=0; const yEnd=rnd(.35,.75)*VH; while(y<yEnd){ y+=rnd(18,46); x+=rnd(-34,34); pts.push([x,y]); }
-  const br=[]; for(let i=2;i<pts.length-2;i+=3){ if(Math.random()<.6){ let [bx,by]=pts[i]; const b=[[bx,by]]; for(let j=0;j<4;j++){ bx+=rnd(-40,40); by+=rnd(15,35); b.push([bx,by]); } br.push(b); } }
-  tBolts.push({pts,br,l:.35}); tFlash=.5; }
-function renderTitleBg(dt){
-  titleT+=dt; const c=ctx;
-  if(!groundPattern) groundPattern=c.createPattern(TILE,"repeat");
-  c.save(); c.translate(-(titleT*12)%512, -(titleT*6)%512); c.fillStyle=groundPattern; c.fillRect(0,0,VW+512,VH+512); c.restore();
-  c.fillStyle="rgba(4,7,12,.55)"; c.fillRect(0,0,VW,VH);
-  c.globalCompositeOperation="lighter";
-  for(let k=0;k<3;k++){ const y=VH*(.18+k*.07); c.beginPath(); for(let x=0;x<=VW;x+=24){ const yy=y+Math.sin(x*.004+titleT*(.3+k*.1)+k)*40+Math.sin(x*.011+titleT*.7)*12; x?c.lineTo(x,yy):c.moveTo(x,yy); }
-    c.strokeStyle=["rgba(80,255,170,.10)","rgba(90,170,255,.09)","rgba(190,120,255,.07)"][k]; c.lineWidth=60; c.stroke(); }
-  c.globalCompositeOperation="source-over";
-  // mountain silhouettes
-  for(let L2=0;L2<2;L2++){ c.fillStyle=L2?"#0b1320":"#16233a"; c.beginPath(); c.moveTo(0,VH); const base=VH*(L2?.82:.72), amp=VH*(L2?.12:.18);
-    for(let x=0;x<=VW+40;x+=40){ const h=Math.abs(Math.sin(x*.004+L2*2))*amp+Math.abs(Math.sin(x*.013+L2))*amp*.4; c.lineTo(x,base-h+titleT*0); } c.lineTo(VW,VH); c.closePath(); c.fill(); }
-  // lightning
-  tBoltT-=dt; if(tBoltT<=0){ tBoltT=rnd(1.8,5); titleBolt(); if(Math.random()<.35) setTimeout(titleBolt,140); }
-  if(tFlash>0){ c.fillStyle=`rgba(190,215,255,${tFlash*.35})`; c.fillRect(0,0,VW,VH); tFlash-=dt*2.2; }
-  c.globalCompositeOperation="lighter";
-  for(let i=tBolts.length-1;i>=0;i--){ const b=tBolts[i]; b.l-=dt; if(b.l<=0){ tBolts.splice(i,1); continue; } const k=b.l/.35;
-    const line=(pts,w,a)=>{ c.beginPath(); pts.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y)); c.lineWidth=w; c.strokeStyle=`rgba(170,210,255,${a})`; c.stroke(); };
-    line(b.pts,10,.25*k); line(b.pts,2.5,.95*k); for(const br of b.br) line(br,1.5,.6*k); }
-  // embers
-  for(const e of embers){ e.y-=e.v*dt; e.x+=Math.sin(titleT*1.3+e.ph)*.0006; if(e.y<-.02){ e.y=1.02; e.x=Math.random(); } c.fillStyle=`rgba(255,${140+Math.floor(60*Math.sin(e.ph+titleT*3))},60,${.5+.4*Math.sin(titleT*4+e.ph)})`; c.fillRect(e.x*VW,e.y*VH,e.s,e.s); }
-  c.globalCompositeOperation="source-over";
-  c.fillStyle="rgba(235,245,255,.7)"; for(const s of snow){ s.y+=s.v*dt/VH; s.x+=Math.sin(titleT+s.y*10)*.0004; if(s.y>1) s.y=0; c.fillRect(s.x*VW,s.y*VH,s.s,s.s); }
+// ---- Menü-Bühne (v57): Fenrir verschlingt den Mond, die vier Götter stehen ihm auf der Klippe gegenüber ----
+const gcol = (id,a=1) => `rgba(${GODC[id].rgb},${a})`;
+let mGone=0;
+function menuBite(){ mBite=1; mFlash=.7; ui("crash"); }
+let MCUR="ov-title", MT=0, mSky=null, mWolf=null, mRidge=null, mFig={}, mBite=0, mRoar=0, mIntro=1, mFlash=0, mBoltT=4, mPx=0, mPy=0, mTx=0, mTy=0;
+const mCam={ x:0, y:0, z:1, dim:0 }, mEmb=Array.from({length:64},()=>({ x:Math.random(), y:Math.random(), v:rnd(.03,.1), s:rnd(1,2.8), ph:Math.random()*TAU })), mSnow=Array.from({length:70},()=>({ x:Math.random(), y:Math.random(), v:rnd(.05,.16), s:rnd(1,3), ph:Math.random()*TAU })), mEyes=Array.from({length:9},(_,i)=>({ x:(i+.5)/9+rnd(-.04,.04), y:rnd(.1,.8), ph:Math.random()*9, s:rnd(.7,1.2) })), mRav=[];
+const mReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+addEventListener("pointermove", e=>{ if(G) return; mTx=(e.clientX/VW-.5)*2; mTy=(e.clientY/VH-.5)*2; }, {passive:true});
+const mRand = s => { let a=s; return ()=>{ a=(a*16807)%2147483647; return a/2147483647; }; };   // fester Zufall: das Bild sieht jedes Mal gleich aus
+function furEdge(pts,len,seed,lean=.6){ // Kontur mit Fellzotteln zwischen den Punkten
+  const r=mRand(seed), out=[]; for(let i=0;i<pts.length-1;i++){ const [x0,y0]=pts[i], [x1,y1]=pts[i+1], d=Math.hypot(x1-x0,y1-y0), n=Math.max(1,Math.round(d/(len*1.15))), tx=(x1-x0)/d, ty=(y1-y0)/d, nx=ty, ny=-tx;
+    for(let k=0;k<n;k++){ const a=k/n, b=(k+.62)/n, h=len*(.55+r()*.8); out.push([x0+(x1-x0)*a,y0+(y1-y0)*a]); out.push([x0+(x1-x0)*b+nx*h+tx*h*lean, y0+(y1-y0)*b+ny*h+ty*h*lean]); } }
+  out.push(pts[pts.length-1]); return out; }
+const mPath=(g,p,close)=>{ g.beginPath(); p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); if(close) g.closePath(); };
+// Wolfskopf im Raster 900 x 760, Blick nach links, Kiefergelenk bei (400,300), Mond bei (190,262)
+const WJ=[400,300], WM=[178,262], WR=92;
+function wolfUpper(g){
+  const top=[[62,150],[74,128],[104,116],[160,104],[222,92],[276,74],[318,46],[352,22],[388,4]], ear=[[388,4],[404,-54],[446,-120],[466,-60],[486,14]], ear2=[[330,34],[334,-26],[366,-86],[392,-40],[404,8]];
+  const nape=furEdge([[486,14],[560,44],[650,70],[760,120],[900,150]],30,71,.9);
+  // hinteres Ohr
+  g.fillStyle="#0b0d14"; mPath(g,ear2,true); g.fill();
+  const under=[[900,760],[560,760],[470,520],[418,420],[400,300],[352,246],[300,214],[238,192],[176,184],[120,186],[84,190],[66,178]];
+  const q=g.createLinearGradient(60,60,620,420); q.addColorStop(0,"#39414f"); q.addColorStop(.35,"#232936"); q.addColorStop(.7,"#12151e"); q.addColorStop(1,"#07080d"); g.fillStyle=q; mPath(g,[...top,...ear,...nape,...under],true); g.fill();
+  // Fellflächen: helle und dunkle Büschel wie bei den Spielfiguren
+  const tuft=(x,y,l,w,a,c)=>{ g.save(); g.translate(x,y); g.rotate(a); g.fillStyle=c; g.beginPath(); g.moveTo(0,-w); g.quadraticCurveTo(l*.5,-w*1.1,l,0); g.quadraticCurveTo(l*.5,w*.7,0,w); g.closePath(); g.fill(); g.restore(); };
+  const r=mRand(9); for(let i=0;i<260;i++){ const x=390+r()*460, y=40+r()*640, lim=60+(x-480)*.22; if(y<lim) continue; const d=(x-390)/460; tuft(x,y,20+r()*34,2+r()*4,.45+r()*.5+(y>330?.35:0), r()<.45? `rgba(104,120,148,${.2*(1-d*.8)})` : `rgba(4,5,9,${.5})`); }
+  for(let i=0;i<34;i++){ const x=300+r()*130, y=70+r()*150; if(y>90+(x-300)*1.5+60) continue; tuft(x,y,18+r()*20,2+r()*3,.35+r()*.5,r()<.5?"rgba(130,146,174,.22)":"rgba(4,5,9,.4)"); }
+  // Schnauze: Rücken, Lefzen, Falten
+  g.fillStyle="rgba(150,166,194,.2)"; mPath(g,[[104,116],[160,104],[222,92],[276,74],[318,46],[300,92],[232,122],[150,138],[96,140]],true); g.fill();
+  g.strokeStyle="rgba(4,5,9,.75)"; g.lineWidth=5; g.lineCap="round"; for(const [x,y,l] of [[150,132,30],[180,124,34],[212,116,36],[244,106,36]]){ g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+4,y+l*.5,x-10,y+l); g.stroke(); }
+  g.fillStyle="#06070b"; mPath(g,[[60,150],[72,128],[100,116],[112,132],[100,152],[78,164],[64,176]],true); g.fill(); g.fillStyle="rgba(190,205,230,.35)"; g.beginPath(); g.ellipse(84,130,13,4,-.4,0,TAU); g.fill();
+  g.fillStyle="#1a0a0a"; mPath(g,[[400,300],[352,246],[300,214],[238,192],[176,184],[120,186],[84,190],[90,200],[176,200],[236,208],[296,232],[344,266]],true); g.fill();
+  // Ohr innen
+  g.fillStyle="#2a1a20"; mPath(g,[[414,0],[424,-46],[445,-94],[456,-48],[466,8]],true); g.fill();
+  // Zähne oben
+  const tooth=(x,y,w,l,a)=>{ g.save(); g.translate(x,y); g.rotate(a); const t=g.createLinearGradient(0,0,0,l); t.addColorStop(0,"#b9a98c"); t.addColorStop(.4,"#f1e8d4"); t.addColorStop(1,"#ffffff"); g.fillStyle=t; g.beginPath(); g.moveTo(-w,-3); g.quadraticCurveTo(-w*.7,l*.6,w*.25,l); g.quadraticCurveTo(w*.75,l*.45,w,-3); g.closePath(); g.fill(); g.restore(); };
+  tooth(112,196,11,58,.08); tooth(86,194,5,20,.05); tooth(98,196,5,17,.02); tooth(142,196,7,24,.05); for(const [x,y,l] of [[172,198,22],[198,200,26],[226,205,30],[256,215,30],[286,227,27],[314,243,22]]) tooth(x,y,9,l,-.12);
+  // Braue
+  g.fillStyle="#07080c"; mPath(g,[[250,92],[300,68],[356,58],[340,84],[296,98]],true); g.fill();
 }
+function wolfLower(g){
+  const out=[[400,300],[356,330],[300,352],[236,366],[172,372],[120,366],[96,372],[92,392],[112,410],[160,420]], bot=furEdge([[560,560],[470,500],[420,470],[340,446],[260,434],[160,420]].reverse(),20,33,.7);
+  const q=g.createLinearGradient(90,360,520,520); q.addColorStop(0,"#2c3340"); q.addColorStop(.5,"#161a24"); q.addColorStop(1,"#08090e"); g.fillStyle=q; mPath(g,[...out,...bot,[560,380]],true); g.fill();
+  g.fillStyle="#3a1012"; mPath(g,[[400,300],[356,330],[300,352],[236,366],[172,372],[120,366],[124,356],[176,358],[236,350],[300,334],[350,308]],true); g.fill();
+  const t2=g.createLinearGradient(140,340,390,300); t2.addColorStop(0,"#d2553c"); t2.addColorStop(1,"#4a1214"); g.fillStyle=t2; g.beginPath(); g.moveTo(392,300); g.quadraticCurveTo(320,310,262,334); g.quadraticCurveTo(200,352,160,342); g.quadraticCurveTo(150,356,176,362); g.quadraticCurveTo(290,362,392,308); g.closePath(); g.fill();
+  const tooth=(x,y,w,l,a)=>{ g.save(); g.translate(x,y); g.rotate(a); const t=g.createLinearGradient(0,0,0,-l); t.addColorStop(0,"#b9a98c"); t.addColorStop(.4,"#f1e8d4"); t.addColorStop(1,"#fff"); g.fillStyle=t; g.beginPath(); g.moveTo(-w,4); g.quadraticCurveTo(-w*.6,-l*.6,w*.1,-l); g.quadraticCurveTo(w*.7,-l*.45,w,4); g.closePath(); g.fill(); g.restore(); };
+  tooth(126,368,10,50,-.1); tooth(106,372,5,17,-.08); for(const [x,y,l] of [[158,372,16],[186,372,20],[214,369,23],[244,364,25],[274,357,24],[302,350,20]]) tooth(x,y,8,l,.1);
+}
+function wolfRim(g,pts,w,a){ g.save(); g.lineJoin="round"; g.lineCap="round"; g.strokeStyle=`rgba(226,236,255,${a})`; g.lineWidth=w; mPath(g,pts); g.stroke(); g.restore(); }
+function fenrirDraw(c,open,t){ // Kopf aus zwei vorbereiteten Bildern, Kiefer drehen sich ums Gelenk
+  const W=mWolf, br=Math.sin(t*.9)*.012;
+  c.save(); c.translate(WJ[0],WJ[1]); c.rotate(-.1+(1-open)*.36*-1+br*-1); c.translate(-WJ[0],-WJ[1]); c.drawImage(W.lo,-20,-160,W.w,W.h); c.restore();
+  c.save(); c.translate(WJ[0],WJ[1]); c.rotate(.05-(open-1)*.3+(1-open)*.02+br); c.translate(-WJ[0],-WJ[1]); c.drawImage(W.up,-20,-160,W.w,W.h);
+  // Auge glüht und blinzelt
+  const bl=(t%5.3)<.13?.1:1, k=(.8+.2*Math.sin(t*2.6))*(1+mRoar*.6);
+  c.globalCompositeOperation="lighter"; c.globalAlpha=Math.min(1,.75*k)*bl; c.drawImage(GLOW.fire,302-85,88-85,170,170); c.globalAlpha=1; c.globalCompositeOperation="source-over";
+  c.save(); c.translate(303,92); c.rotate(-.3); c.scale(1,bl); c.fillStyle="#ffb13d"; c.beginPath(); c.moveTo(-23,5); c.quadraticCurveTo(-3,-14,24,-7); c.quadraticCurveTo(6,12,-23,5); c.fill(); c.fillStyle="#fff3c4"; c.beginPath(); c.ellipse(0,-1,8,6,0,0,TAU); c.fill(); c.fillStyle="#150500"; c.beginPath(); c.ellipse(mPx*3,-1,2.6,6.4,.2,0,TAU); c.fill(); c.restore();
+  c.restore();
+}
+function sceneBox(){ // Lage der Szene: Hochformat Wolf in der Mitte, Querformat rechts
+  const port=VH>VW*1.05, vis=MCUR==="ov-title"&&!$("ov-title").hidden, act=vis?document.querySelector(".t-act").offsetTop:VH-248, logo=vis?document.querySelector(".t-logo").getBoundingClientRect().bottom:VH*.21, fig0=Math.min(VH*.125,VW*.27), ridge=act-14;   // Platz zwischen Schriftzug und Knöpfen
+  const s = port? Math.min(VW/480, Math.max((ridge-fig0*.9-logo)/335, VW*.00135)) : Math.min(VH/620, VW*.56/640);
+  return port? { port, s, wx:VW*.5-WM[0]*s-VW*.12, wy:logo+12+186*s-WM[1]*s, ridge, rx:VW*.5, rw:VW*.92, fig:Math.min(VH*.125,VW*.27) } : { port, s, wx:VW*.6-WM[0]*s, wy:VH*.37-WM[1]*s, ridge:VH*.83, rx:VW*.72, rw:VW*.5, fig:Math.min(VH*.2,VW*.13) }; }
+function menuBuild(){ // teure Teile einmal zeichnen, danach nur noch verschieben
+  const B=sceneBox(), vis=MCUR==="ov-title", q=Math.min(DPR,1.5); mSky={ B, vis, k:VW+"x"+VH+"x"+DPR };
+  mSky.img=mk(Math.round(VW*1.12*q),Math.round(VH*1.08*q),(g,w,h)=>{ g.scale(q,q); const W=VW*1.12, H=VH*1.08;
+    let s=g.createLinearGradient(0,0,0,H*.8); s.addColorStop(0,"#05060c"); s.addColorStop(.36,"#131426"); s.addColorStop(.62,"#3b1d2c"); s.addColorStop(.8,"#8d3a22"); s.addColorStop(.92,"#e07a30"); s.addColorStop(1,"#ffb45a"); g.fillStyle=s; g.fillRect(0,0,W,H);
+    const r=mRand(5); for(let i=0;i<130;i++){ g.fillStyle=`rgba(230,238,255,${.15+r()*.6})`; const z=r()<.1?2:1.1; g.fillRect(r()*W,r()*H*.45,z,z); }
+    // zerrissene Wolkenbänder, von unten angeglüht
+    for(let i=0;i<26;i++){ const x=r()*W, y=H*(.1+r()*.52), l=W*(.12+r()*.3), t=H*(.006+r()*.016); g.fillStyle= y>H*.42? `rgba(255,140,70,${.05+r()*.09})` : `rgba(120,130,170,${.03+r()*.05})`; g.beginPath(); g.moveTo(x-l/2,y); for(let k=1;k<9;k++) g.lineTo(x-l/2+l*k/9,y-t*(r()*1.4)); g.lineTo(x+l/2,y); for(let k=8;k>0;k--) g.lineTo(x-l/2+l*k/9,y+t*r()); g.closePath(); g.fill(); }
+    for(let L=0;L<3;L++){ const base=H*(.64+L*.05), amp=H*(.11-L*.025); g.fillStyle=["#4a2230","#28131f","#120a13"][L]; g.beginPath(); g.moveTo(0,H); let y=base; const n=9+L*5; for(let i=0;i<=n;i++){ const x=W*i/n, pk=i%2? amp*(.55+r()*.65) : amp*(r()*.25); g.lineTo(x,base-pk); if(i<n) g.lineTo(x+W/n*.45,base-pk*.55-amp*r()*.12); } g.lineTo(W,H); g.closePath(); g.fill(); }
+    s=g.createLinearGradient(0,H*.66,0,H); s.addColorStop(0,"rgba(8,6,10,0)"); s.addColorStop(.35,"rgba(8,6,10,.94)"); s.addColorStop(1,"#08060a"); g.fillStyle=s; g.fillRect(0,H*.66,W,H*.34); });
+  const z=Math.min(1.6,B.s*DPR*1.05), w=920, h=920; mWolf={ w, h, up:mk(Math.round(w*z),Math.round(h*z),g=>{ g.scale(z,z); g.translate(20,160); wolfUpper(g); wolfRim(g,[[62,150],[74,128],[104,116],[160,104],[222,92],[276,74],[318,46],[352,22],[388,4],[404,-54],[446,-120]],2.6,.62); wolfRim(g,[[84,190],[120,186],[176,184],[238,192],[300,214],[352,246]],3,.5); }), lo:mk(Math.round(w*z),Math.round(h*z),g=>{ g.scale(z,z); g.translate(20,160); wolfLower(g); wolfRim(g,[[350,331],[300,352],[236,366],[172,372],[120,366],[96,372],[92,392]],2.6,.5); }) };
+  // Klippe mit Schneekante und Speeren
+  const rw=VW*1.1, rh=VH-B.ridge+VH*.12; mRidge={ w:rw, h:rh, img:mk(Math.round(rw*q),Math.round(rh*q),g=>{ g.scale(q,q); const r=mRand(21), y0=VH*.05, pts=[[0,y0+rh*.1]]; const L=B.rx-B.rw/2+VW*.05, R=B.rx+B.rw/2+VW*.05; if(!B.port) pts[0]=[0,y0+rh*1.6];
+    if(!B.port){ pts.push([L*.66,y0+rh*.9],[L*.86,y0+rh*.24]); } pts.push([L,y0+6]); for(let i=1;i<9;i++) pts.push([L+(R-L)*i/9,y0+(r()-.5)*7]); pts.push([R,y0+4],[rw,y0+rh*.07]);
+    const s=g.createLinearGradient(0,y0,0,y0+rh*.5); s.addColorStop(0,"#23202b"); s.addColorStop(.3,"#120f17"); s.addColorStop(1,"#08060a"); g.fillStyle=s; mPath(g,[...pts,[rw,rh],[0,rh]],true); g.fill();
+    g.lineJoin="round"; g.strokeStyle="rgba(222,232,250,.9)"; g.lineWidth=4; mPath(g,pts); g.stroke(); g.strokeStyle="rgba(150,168,205,.45)"; g.lineWidth=5; mPath(g,pts.map(([x,y])=>[x,y+4])); g.stroke();
+    for(let i=0;i<26;i++){ const x=r()*rw, y=y0+14+r()*rh*.35, l=12+r()*34; g.fillStyle=`rgba(${r()<.5?"170,180,215,.07":"0,0,0,.35"})`; g.beginPath(); g.moveTo(x,y); g.lineTo(x+l,y+l*.3); g.lineTo(x+l*.4,y+l*.9); g.closePath(); g.fill(); }
+ }) };
+  mFig={};
+}
+function menuFig(id,px,a){ const st=heroStage(heroLv(id)), S=Math.round(Math.min(560,px*1.9*Math.min(DPR,1.5))), k=id+st+"_"+S+"_"+a; if(mFig[k]) return mFig[k]; return mFig[k]=mk(S,S,g=>{ const z=S/104; g.translate(S/2,S*.66); g.scale(z,z); heroRig(g,id,st,{ p:null, a:a??null, big:true }); }); }   // Füsse bei 88 % der Höhe
+const MCAMS={ "ov-title":[0,0,1,0], "ov-koop":[-.04,.06,1.35,.5], "ov-worlds":[0,.02,2.3,.5], "ov-heroes":[0,.3,1.7,.45], "ov-shop":[.06,-.1,1.25,.72], "ov-lobby":[0,.22,1.5,.6] };
+let mBuf=null, mAcc=0, mN=0, mSlow=0, mLite=false, mDirty=30, mCurLast="";
+function renderMenu(dt){ // teure Szene in einen Zwischenspeicher, darüber nur Funken und Schnee
+  MT+=dt; const c0=ctx, key=VW+"x"+VH+"x"+DPR; if(!mSky||mSky.k!==key||!mSky.vis&&MCUR==="ov-title") menuBuild(); const B=mSky.B, C=MCAMS[MCUR]||[0,.05,1.15,.7], e=1-Math.pow(.0015,dt);
+  mCam.x+=(C[0]*VW-mCam.x)*e; mCam.y+=(C[1]*VH-mCam.y)*e; mCam.z+=(C[2]-mCam.z)*e; mCam.dim+=(C[3]-mCam.dim)*e; mPx+=((MOBILE?Math.sin(MT*.35)*.6:mTx)-mPx)*Math.min(1,dt*3); mPy+=((MOBILE?Math.cos(MT*.27)*.4:mTy)-mPy)*Math.min(1,dt*3);
+  mSlow+=((dt>.024?1:0)-mSlow)*Math.min(1,dt*.9); if(mSlow>.6&&MT>2) mLite=true;   // schwaches Gerät: Szene steht still, sobald die Kamera ruht
+  if(MCUR!==mCurLast){ mCurLast=MCUR; mDirty=2; } mDirty-=dt; mAcc=Math.min(.1,mAcc+dt); const move=mDirty>0||mRoar>0||mBite>0||mIntro<1; mN++;
+  if(!mBuf||mBuf.width!==cv.width||mBuf.height!==cv.height){ mBuf=mk(cv.width,cv.height,()=>{}); mDirty=.5; }
+  if(move? (!mLite||mN%2===0) : (MCUR==="ov-title"&&!mLite&&mN%2===0)) { menuScene(mBuf.getContext("2d"),mAcc,B); mAcc=0; }
+  c0.setTransform(1,0,0,1,0,0); c0.drawImage(mBuf,0,0); c0.setTransform(DPR,0,0,DPR,0,0); menuFront(c0,dt,B);
+}
+function menuScene(c,dt,B){
+  c.setTransform(DPR,0,0,DPR,0,0);
+  mBite=Math.max(0,mBite-dt*(mBite>.5?.9:1.6)); mRoar=Math.max(0,mRoar-dt*.8); mFlash=Math.max(0,mFlash-dt*2.4);
+  const mx=B.wx+WM[0]*B.s, my=B.wy+WM[1]*B.s, sh=mRoar>.05&&!mReduced? mRoar*7:0;
+  c.fillStyle="#08060a"; c.fillRect(0,0,VW,VH);
+  c.save(); c.translate(mx+rnd(-sh,sh),my+rnd(-sh,sh)); c.scale(mCam.z,mCam.z); c.translate(-mx-mCam.x,-my-mCam.y);
+  c.drawImage(mSky.img,-VW*.06-mPx*VW*.008,-VH*.04-mPy*VH*.006,VW*1.12,VH*1.08);
+  if(mFlash>0){ c.fillStyle=`rgba(210,222,255,${mFlash*.5})`; c.fillRect(-VW,-VH,VW*3,VH*3); }
+  // Wetterleuchten hinter dem Wolf
+  mBoltT-=dt; if(mBoltT<=0&&!mReduced){ mBoltT=rnd(4,9); mFlash=Math.max(mFlash,.55); }
+  c.save(); c.translate(B.wx-mPx*VW*.014,B.wy-mPy*VH*.01); c.scale(B.s,B.s);
+  // Glut im Rachen, Mond, Risse
+  c.globalCompositeOperation="lighter"; c.globalAlpha=.5+.12*Math.sin(MT*1.7); c.drawImage(GLOW.fire,WM[0]-140,WM[1]-190,460,380); c.globalAlpha=.5; c.drawImage(GLOW.white,WM[0]-250,WM[1]-250,500,500); c.globalAlpha=1; c.globalCompositeOperation="source-over";
+  const away=MCUR==="ov-worlds"||MCUR==="ov-heroes"||MCUR==="ov-lobby"||MCUR==="ov-shop"; mGone+=((away?1:0)-mGone)*Math.min(1,dt*(away?5:2.5)); const eaten=clamp(mGone,0,1); if(eaten<1){ c.save(); c.globalAlpha=1-eaten; moonDraw(c); c.restore(); }
+  const open=1-Math.min(1,mBite*1.9)*.92+mRoar*.35+Math.sin(MT*.9)*.03; fenrirDraw(c,open,MT);
+  // heisser Atem
+  for(let i=0;i<5;i++){ const k=((MT*.22+i/5)%1), x=330-k*330, y=300+Math.sin(i*2+MT)*10-k*60, r=40+k*110; c.globalAlpha=.11*Math.sin(k*Math.PI); c.drawImage(GLOW.white,x-r,y-r,r*2,r*2); } c.globalAlpha=1; c.restore();
+  // Raben
+  if(mRav.length<3&&Math.random()<dt*.35) mRav.push({ x:-.1, y:rnd(.12,.5), v:rnd(.05,.1), s:rnd(16,30), ph:rnd(0,9), d:Math.random()<.5?1:-1 });
+  for(let i=mRav.length-1;i>=0;i--){ const r=mRav[i]; r.x+=r.v*dt; if(r.x>1.15){ mRav.splice(i,1); continue; } const x=(r.d>0?r.x:1-r.x)*VW, y=(r.y+Math.sin(MT*.8+r.ph)*.015)*VH; c.save(); c.translate(x,y); c.rotate(r.d*.12); c.scale(1,.35+.65*Math.abs(Math.sin(MT*6+r.ph))); c.globalAlpha=.9; c.drawImage(SPR.raven,-r.s,-r.s,r.s*2,r.s*2); c.restore(); } c.globalAlpha=1;
+  // Klippe und Götter
+  const rx=-VW*.05+mPx*VW*.012, ry=B.ridge-VH*.05+mPy*VH*.006; if(MCUR!=="ov-heroes"&&MCUR!=="ov-shop"){ const ids=["ulfr","donar","skadi","hel"], lead=meta.lastGod&&GODS[meta.lastGod]?meta.lastGod:"donar", rest=ids.filter(i=>i!==lead), row=[rest[0],rest[1],lead,rest[2]], fx=B.port?[.11,.35,.63,.89]:[.12,.36,.62,.88];
+    row.forEach((id,i)=>{ const big=id===lead, f=B.fig*(big?1.32:.98), D=f*1.9, x=B.rx-B.rw/2+B.rw*fx[i]+mPx*VW*.012, y=B.ridge+3, bob=Math.sin(MT*1.6+i*1.4)*.012;
+      c.globalCompositeOperation="lighter"; c.globalAlpha=(big?.62:.34)+.08*Math.sin(MT*2+i); c.drawImage(GLOW[GODC[id].glow],x-f*.95,y-f*1.35,f*1.9,f*1.9); c.globalAlpha=1; c.globalCompositeOperation="source-over";
+      c.save(); c.translate(x,y); c.scale(1-bob*.5,1+bob); c.drawImage(menuFig(id,f,big?.45:.22),-D/2,-D*.876,D,D); c.restore(); }); }
+  c.drawImage(mRidge.img,rx,ry,mRidge.w,mRidge.h);
+  // Draugr-Augen im Dunkeln unter der Klippe
+  for(const y of mEyes){ const k=Math.sin(MT*.5+y.ph); if(k<.1||Math.sin(MT*3+y.ph*5)>.97) continue; const x=y.x*VW, yy=B.ridge+(VH-B.ridge)*(.3+y.y*.6), s=2.1*y.s; c.globalAlpha=Math.min(.75,k); c.fillStyle="#7fe6ff"; c.beginPath(); c.arc(x-4.5*y.s,yy,s,0,TAU); c.arc(x+4.5*y.s,yy,s,0,TAU); c.fill(); } c.globalAlpha=1;
+  c.restore();
+  if(mCam.dim>.01){ c.fillStyle=`rgba(8,6,10,${mCam.dim})`; c.fillRect(0,0,VW,VH); }
+}
+function menuFront(c,dt,B){
+  // Funken steigen, Schnee treibt nah vorbei
+  c.globalCompositeOperation="lighter"; for(const f of mEmb){ f.y-=f.v*dt*(1+mRoar*4); f.x+=(Math.sin(MT*1.2+f.ph)*.012-.01)*dt; if(f.y<-.02){ f.y=1.02; f.x=Math.random(); } c.fillStyle=`rgba(255,${130+Math.floor(60*Math.sin(f.ph+MT*3))},50,${.55+.4*Math.sin(MT*4+f.ph)})`; c.fillRect(f.x*VW,f.y*VH,f.s,f.s); }
+  c.globalCompositeOperation="source-over"; c.fillStyle="rgba(238,243,255,.75)"; for(const s of mSnow){ s.y+=s.v*dt; s.x-=(.03+Math.sin(MT+s.ph)*.012)*dt; if(s.y>1.02){ s.y=-.02; s.x=Math.random()*1.1; } if(s.x<-.02) s.x=1.02; c.fillRect(s.x*VW,s.y*VH,s.s,s.s); }
+  // Start: erst nur zwei Augen, dann reisst der Himmel auf
+  if(mIntro<1){ const a=1-clamp((mIntro-.42)/.3,0,1); if(a>0){ c.fillStyle=`rgba(4,3,6,${a})`; c.fillRect(0,0,VW,VH); const k=clamp(mIntro/.22,0,1), ex=B.wx+303*B.s, ey=B.wy+92*B.s, r=70*B.s*k; c.globalCompositeOperation="lighter"; c.globalAlpha=k*a; c.drawImage(GLOW.fire,ex-r*2,ey-r*2,r*4,r*4); c.globalAlpha=1; c.globalCompositeOperation="source-over"; c.save(); c.translate(ex,ey); c.rotate(-.25); c.scale(B.s*1.15,B.s*1.15*k); c.globalAlpha=a; c.fillStyle="#ffb13d"; c.beginPath(); c.moveTo(-23,5); c.quadraticCurveTo(-3,-14,24,-7); c.quadraticCurveTo(6,12,-23,5); c.fill(); c.fillStyle="#150500"; c.beginPath(); c.ellipse(0,-1,2.6,6.4,.2,0,TAU); c.fill(); c.restore(); c.globalAlpha=1; } }
+}
+let mMoon=null;
+function moonDraw(c){ if(!mMoon) mMoon=mk(420,420,g=>{ g.translate(210,210); g.scale(2,2); const q=g.createRadialGradient(-28,-30,10,0,0,WR); q.addColorStop(0,"#ffffff"); q.addColorStop(.55,"#dfe6f2"); q.addColorStop(1,"#8f9bb4"); g.fillStyle=q; g.beginPath(); g.arc(0,0,WR,0,TAU); g.fill(); g.save(); g.clip();
+    const r=mRand(77); for(let i=0;i<16;i++){ const a=r()*TAU, d=r()*WR*.9, s=5+r()*17; g.fillStyle=`rgba(110,124,158,${.12+r()*.2})`; g.beginPath(); g.ellipse(Math.cos(a)*d,Math.sin(a)*d,s,s*.8,r()*3,0,TAU); g.fill(); }
+    g.lineJoin="round"; for(const b of [[[-70,-62],[-46,-34],[-50,-10],[-22,6]],[[-46,-34],[-20,-40]],[[60,72],[38,40],[44,14],[20,2]],[[38,40],[8,48]],[[-60,78],[-38,52],[-30,58]]]){ g.strokeStyle="rgba(255,120,40,.9)"; g.lineWidth=3.4; mPath(g,b); g.stroke(); g.strokeStyle="rgba(40,16,14,.95)"; g.lineWidth=1.7; mPath(g,b); g.stroke(); } g.restore(); });
+  c.drawImage(mMoon,WM[0]-105,WM[1]-105,210,210); }
 
 /* ---------------- HUD ---------------- */
 const hudEls = { hp:$("hpfill"), hpt:$("hptext"), lv:$("lvtext"), xp:$("xpfill"), wave:$("wavetext"), sub:$("wavesub"), kills:$("kills"), boss:$("bossfill"), runes:$("runes"), runehud:$("runehud"), buffs:$("buffs") };
@@ -2614,20 +2772,20 @@ function hud(){
 }
 
 /* ---------------- overlays & flow ---------------- */
-const OVS=["ov-ach","ov-title","ov-worlds","ov-heroes","ov-level","ov-pause","ov-over","ov-shop","ov-board","ov-fate","ov-save","ov-hall","ov-coin","ov-koop","ov-lobby","ov-wait","ov-resume"];
+const OVS=["ov-ach","ov-title","ov-worlds","ov-heroes","ov-level","ov-pause","ov-over","ov-shop","ov-board","ov-fate","ov-save","ov-coin","ov-koop","ov-lobby","ov-wait","ov-resume"];
 function show(id){ $(id).hidden=false; }
 function hide(id){ $(id).hidden=true; }
-function only(id){ OVS.forEach(o=>$(o).hidden = o!==id); }
+function only(id){ OVS.forEach(o=>$(o).hidden = o!==id); MCUR=id; document.body.classList.toggle("ig",!!G); }
 
 function renderGods(){
-  if(!selGod && meta.lastGod && GODS[meta.lastGod] && meta.lastGod!==blockGod) selGod=meta.lastGod;
+  if(!selGod||selGod===blockGod) selGod = GODS[meta.lastGod]&&meta.lastGod!==blockGod? meta.lastGod : Object.keys(GODS).find(i=>i!==blockGod);
   $("btn-start").disabled=!selGod; $("runes-heroes").textContent=`ᚱ ${meta.runes}`; if(typeof shop3Txt==="function") shop3Txt();
   const Bh = selWorld==="eis"? meta.bestEis : meta.best; $("best-heroes").textContent = Bh&&Bh.wave? `Rekord in ${WORLDS[selWorld].name}: ${Bh.wave} Wellen mit ${GODS[Bh.god]?.name||"?"}` : "";
   if(typeof koop!=="undefined" && koop){ const K=(meta.bestKoop||{})[selWorld]; $("best-heroes").textContent = K&&K.wave? `Koop-Rekord in ${WORLDS[selWorld].name}: ${K.wave} Wellen (${(K.gods||[]).map(g=>GODS[g]?.name||"?").join(" + ")})` : `Noch kein Koop-Rekord in ${WORLDS[selWorld].name}`; }
-  $("gods").innerHTML = Object.entries(GODS).map(([id,g])=>`<button class="god${id===selGod?" sel":""}" type="button" data-god="${id}" style="--c:${g.color}"${id===blockGod?" disabled title=\"Schon von Spieler 1 gewählt\"":""}><canvas width="192" height="192" data-portrait="${id}"></canvas><div><h3>${g.name}</h3><div class="ti">${g.title}</div><p>${g.desc}</p><div class="st"><span>Leben <b>${g.hp}</b></span><span>Tempo <b>${g.speed}</b></span><span>Schaden <b>${Math.round(g.dmg*100)} %</b></span></div><div class="st" style="margin-top:4px"><span>Start: <b>${WEAP[g.start].name}</b></span></div><div class="st" style="margin-top:2px"><span style="color:var(--c)">${g.passive}</span></div>${heroLv(id)?`<div class="st" style="margin-top:2px"><span>Heldengrad <b>${heroLv(id)}/${HERO_MAX}</b> · ${HERO_STAGE[heroStage(heroLv(id))]}</span></div>`:""}</div></button>`).join("");
+  $("gods").innerHTML = Object.entries(GODS).map(([id,g])=>`<button class="god${id===selGod?" sel":""}" type="button" data-god="${id}" style="--c:${gcol(id)}"${id===blockGod?" disabled title=\"Schon von Spieler 1 gewählt\"":""}><canvas width="192" height="192" data-portrait="${id}"></canvas><b>${g.name}</b></button>`).join(""); heroInfo();
   document.querySelectorAll("[data-portrait]").forEach(cv=>{ const g=cv.getContext("2d"); g.clearRect(0,0,192,192); g.drawImage(heroSpr(cv.dataset.portrait,heroStage(heroLv(cv.dataset.portrait))).img,0,0,192,192); });
-  $("runes-title").textContent = `ᚱ ${meta.runes}`; $("souls-title").textContent = `${meta.souls||0} Seelen`; meta.ach=meta.ach||{}; $("ach-count").textContent=`${ACH.filter(a=>meta.ach[a.id]).length}/${ACH.length}`;
-  $("best-title").textContent = (meta.best.wave? `Rekord Midgard: ${meta.best.wave} Wellen mit ${GODS[meta.best.god]?.name||"?"}, ${meta.best.kills} Kills` : "") + (meta.bestEis&&meta.bestEis.wave? ` · Niflheim: ${meta.bestEis.wave} Wellen` : worldOpen("eis")? " · Niflheim ist offen!" : "");
+  $("runes-title").textContent = `${meta.runes} Runen`; $("btn-shop").classList.toggle("hot",forgeHot()); $("souls-title").textContent = `${meta.souls||0} Seelen`; meta.ach=meta.ach||{}; $("ach-count").textContent=`${ACH.filter(a=>meta.ach[a.id]).length}/${ACH.length}`;
+  $("best-title").textContent = (meta.best.wave? `Rekord Midgard: ${meta.best.wave} Wellen mit ${GODS[meta.best.god]?.name||"?"}, ${meta.best.kills} Kills` : "") + (meta.bestEis&&meta.bestEis.wave? `, Niflheim: ${meta.bestEis.wave} Wellen` : worldOpen("eis")? ", Niflheim ist offen!" : "");
   $("btn-sound").textContent = $("btn-sound2").textContent = `Ton: ${meta.sound?"an":"aus"}`; autoTxt();
   runBox();
 }
@@ -2648,18 +2806,19 @@ function floatTxt(v){ if(G) text(G.x, G.y-44, v, 2); }
 let selWorld = meta.lastWorld && worldOpen(meta.lastWorld) ? meta.lastWorld : "mittgard", selGod = null;
 function renderWorlds(){
   $("worlds").innerHTML = Object.entries(WORLDS).map(([id,w])=>{ const open=worldOpen(id), B=id==="eis"?meta.bestEis:meta.best;
-    return `<button class="god${id===selWorld&&open?" sel":""}" type="button" data-world="${id}" style="--c:${w.col}" ${open?"":"disabled"}><div class="wic">${open?w.rune:"🔒"}</div><div><h3>${w.name}</h3><div class="ti">${open?"Welle 1 bis endlos":"Gesperrt"}</div><p>${w.d}</p><div class="st">${open?(B&&B.wave?`<span>Rekord <b>${B.wave} Wellen</b></span>`:"<span>Noch kein Rekord</span>"):`<span style="color:var(--c)">${w.lock}</span>`}</div></div></button>`; }).join("");
+    return `<button class="gate" type="button" data-world="${id}" style="--c:${w.col}" ${open?"":"disabled"}><canvas data-gate="${id}"></canvas><b class="n">${w.name}</b><span class="rec">${open?(B&&B.wave?`Rekord ${B.wave} Wellen`:"Noch kein Rekord"):`Gesperrt: ${w.lock}`}</span><p>${w.d}</p></button>`; }).join("");
+  document.querySelectorAll("[data-gate]").forEach(x=>gateDraw(x,x.dataset.gate));
 }
 function openWorlds(){ renderWorlds(); only("ov-worlds"); }
-function openHeroes(){ if(!NET.guest && !worldOpen(selWorld)) selWorld="mittgard"; koopStep=0; blockGod=null; renderGods(); $("heroes-title").textContent = WORLDS[selWorld].name + (koop?" · Koop":""); heroSub(); only("ov-heroes"); }
+function openHeroes(){ if(!NET.guest && !worldOpen(selWorld)) selWorld="mittgard"; koopStep=0; blockGod=null; renderGods(); $("heroes-title").textContent = WORLDS[selWorld].name + (koop?", Koop":""); heroSub(); only("ov-heroes"); }
 let koop=false, koopNet=false, koopStep=0, koopGod1=null, blockGod=null;   // Koop-Menü: erst Spieler 1, dann Spieler 2 wählt
 function heroSub(){ const touch=!$("keys-touch").hidden;
   if(!koop){ $("heroes-sub").textContent="Wähle deinen Gott"; $("btn-start").textContent="Ragnarök starten"; return; }
-  $("heroes-sub").textContent = koopStep===0 ? `Koop · Spieler 1 (${touch?"linke Bildhälfte":"W A S D"}): wähle deinen Gott` : `Koop · Spieler 2 (${touch?"rechte Bildhälfte":"Pfeiltasten"}): wähle deinen Gott. Spieler 1 spielt ${GODS[koopGod1].name}`;
+  $("heroes-sub").textContent = koopStep===0 ? `Spieler 1 (${touch?"linke Bildhälfte":"W A S D"}): wähle deinen Gott` : `Spieler 2 (${touch?"rechte Bildhälfte":"Pfeiltasten"}): wähle deinen Gott. Spieler 1 spielt ${GODS[koopGod1].name}`;
   $("btn-start").textContent = koopStep===0 ? "Weiter zu Spieler 2" : "Ragnarök starten"; }
 function pickStart(id){ if(id===blockGod) return;
   if(!koop){ const r=runRead(); if(r){ askRun(id,r); return; } startGame(id); return; } if(koopStep===0){ koopGod1=id; koopStep=1; blockGod=id; if(selGod===id) selGod=null; renderGods(); heroSub(); return; } startGame(koopGod1, id); }
-$("btn-solo").addEventListener("click", ()=>{ audioInit(); koop=false; koopNet=false; openWorlds(); });
+$("btn-solo").addEventListener("click", ()=>{ audioInit(); menuBite(); koop=false; koopNet=false; openWorlds(); });
 $("btn-koop").addEventListener("click", ()=>{ audioInit(); only("ov-koop"); });
 $("btn-koop-local").addEventListener("click", ()=>{ koop=true; koopNet=false; openWorlds(); });
 $("btn-koop-net").addEventListener("click", ()=>{ koop=true; koopNet=true; openWorlds(); });
@@ -2667,13 +2826,12 @@ $("btn-koop-back").addEventListener("click", toTitle);
 $("btn-worldsback").addEventListener("click", toTitle);
 $("worlds").addEventListener("click", e=>{ const b=e.target.closest("[data-world]"); if(!b||b.disabled) return; selWorld=b.dataset.world; meta.lastWorld=selWorld; saveMeta(); if(koopNet){ audioInit(); netHost(); } else openHeroes(); });
 $("gods").addEventListener("click", e=>{ const b=e.target.closest("[data-god]"); if(!b||b.disabled) return; const id=b.dataset.god;
-  if(selGod===id){ pickStart(id); return; }
-  selGod=id; meta.lastGod=id; saveMeta(); document.querySelectorAll("#gods .god").forEach(x=>x.classList.toggle("sel", x.dataset.god===id)); $("btn-start").disabled=false; shop3Txt(); });
-function shop3Txt(){ const b=$("btn-shop3"); b.disabled=!selGod; b.firstChild.textContent = selGod? `Runenschmiede ${GODS[selGod].name} ` : "Runenschmiede "; }
+  godPick(id); });
+function shop3Txt(){ const b=$("btn-shop3"); b.disabled=!selGod; b.firstChild.textContent = "Stärken "; }
 $("btn-start").addEventListener("click", ()=>{ if(selGod) pickStart(selGod); });
 $("btn-heroes-worlds").addEventListener("click", openWorlds);
 $("btn-heroes-menu").addEventListener("click", ()=>{ toTitle(); });
-$("btn-shop3").addEventListener("click", ()=>{ if(!selGod) return; linkForge(selGod); shopFrom="ov-heroes"; renderShop(); only("ov-shop"); });
+$("btn-shop3").addEventListener("click", ()=>{ if(!selGod) return; linkForge(selGod); forgeOpen("ov-heroes"); });
 function startGame(god, god2, m2){ unlockAudio(); setMusic("battle"); lastGod=god; lastGod2=god2||null; CZ=1; NET.fx.length=0; newRun(god, selWorld, god2||null, m2||null); only(null); $("hud").hidden=false; state="play"; lastT=performance.now(); acc=0; warmGods(); renderSlots(); hud(); }
 function warmGods(){ ANIMQ.length=0; for(const p of G.coop?PLS():[G]){ heroAnim(p.god,heroStage(p.hl||0),G.world==="eis"); if(p.god==="hel") ANIMQ.push(["skelett",0,false]); } animWarm(1,G.world==="eis"); if(G.ice&&G.ice.rudel) ANIMQ.push(["wolf",0,true]); }
 /* ---------------- Laufende Runde speichern (nur Solo) ----------------
@@ -2760,7 +2918,7 @@ function gameOver(){
   saveMeta();
   $("over-title").textContent = `Gefallen in ${WORLDS[G.world].name}, Welle ${G.wave}${G.coop?" (Koop)":""}`;
   $("o-waves").textContent=G.wave; $("o-waves-l").textContent="Welle erreicht"; $("o-kills").textContent=G.kills; $("o-time").textContent=fmt(G.time); $("o-runes").textContent=earned;
-  const na=(G.newAch||[]); const nowOpen=!G.world||G.world==="mittgard" ? (worldOpen("eis") && !meta.eisNotified) : false; if(nowOpen){ meta.eisNotified=true; saveMeta(); } $("o-record").textContent = `+${souls} Seelen für die Heldenhalle (Menü «Helden»). ` + (nowOpen? "Niflheim ist jetzt offen: Wähle die Eiswelt im Solo-Menü. Die Runenschmiede hat 10 Ränge mehr pro Upgrade. " : "") + (na.length? `Neue Erfolge: ${na.map(a=>a.name).join(", ")}. ` : "") + (G.coop? (record&&waves>0? "Neuer Koop-Rekord! " : `Koop-Rekord in ${WORLDS[G.world].name}: ${meta.bestKoop[G.world].wave} Wellen. `) : record&&waves>0? "Neuer persönlicher Rekord! " : `Rekord in ${WORLDS[G.world].name}: ${(ice?meta.bestEis:meta.best).wave} Wellen. `);
+  const na=(G.newAch||[]); const nowOpen=!G.world||G.world==="mittgard" ? (worldOpen("eis") && !meta.eisNotified) : false; if(nowOpen){ meta.eisNotified=true; saveMeta(); } $("o-record").textContent = `+${souls} Seelen für die Götterschmiede. ` + (nowOpen? "Niflheim ist jetzt offen: Wähle die Eiswelt im Solo-Menü. Die Runenschmiede hat 10 Ränge mehr pro Upgrade. " : "") + (na.length? `Neue Erfolge: ${na.map(a=>a.name).join(", ")}. ` : "") + (G.coop? (record&&waves>0? "Neuer Koop-Rekord! " : `Koop-Rekord in ${WORLDS[G.world].name}: ${meta.bestKoop[G.world].wave} Wellen. `) : record&&waves>0? "Neuer persönlicher Rekord! " : `Rekord in ${WORLDS[G.world].name}: ${(ice?meta.bestEis:meta.best).wave} Wellen. `);
   { const NAMES={ passive:["Göttliche Eigenschaft","ᛝ"], skills:["Schmiede-Meisterkräfte","ᛜ"], vidar:["Vidar","ᚢ"], eispfad:["Pfad nach Niflheim","ᛁ"], other:["Sonstiges","ᛝ"] }; const tot=Object.values(G.dmgBy).reduce((a,b)=>a+b,0)||1;
     const rows=Object.entries(G.dmgBy).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([k,v])=>{ const n=WEAP[k]?[WEAP[k].name,WEAP[k].rune]:(NAMES[k]||[k,"ᛝ"]); const pc=v/tot*100;
       return `<div class="dmgrow"><span class="r">${n[1]}</span><span>${n[0]}</span><span class="b"><i style="width:${pc.toFixed(1)}%"></i></span><span class="v">${pc<1?"<1":Math.round(pc)} %</span></div>`; }).join("");
@@ -2775,44 +2933,109 @@ $("btn-menu").addEventListener("click", ()=>{ if(NET.guest||NET.host) netLeave()
 function toTitle(){ setMusic("title"); G=null; state="title"; $("hud").hidden=true; renderGods(); only("ov-title"); }
 function toHeroes(){ setMusic("title"); G=null; state="title"; $("hud").hidden=true; openHeroes(); }
 
-function iceShopHtml(){ if(!worldOpen("eis")) return `<div class="shop-grp">Pfad nach Niflheim</div><div class="hint" style="grid-column:1/-1">Gesperrt. Er öffnet sich, sobald du Welle 20 in Midgard schaffst.</div>`;
-  const own=ICE_SKILLS.filter(k=>iceOwned(k.id)).length;
-  let h=`<div class="shop-grp">Pfad nach Niflheim · ${own}/${ICE_SKILLS.length}</div><div class="hint" style="grid-column:1/-1;margin-top:-4px">Diese Eiskräfte gelten für alle Götter und wirken in der Eiswelt Niflheim. Jede braucht die Kraft davor.</div>`;
-  for(const k of ICE_SKILLS){ const on=iceOwned(k.id), ok=k.need.every(iceOwned), can=!on&&ok&&meta.runes>=k.cost;
-    const need=k.need.length? `Braucht: ${k.need.map(n=>ICE_SKILLS.find(x=>x.id===n).name).join(", ")}` : "Ohne Voraussetzung";
-    h+=`<button class="card${on?" evo iceon":""}" type="button" data-ice="${k.id}" ${can?"":"disabled"}><div class="ic">${k.rune}</div><div><h4>${k.name} <span class="lvl-n">${k.br} ${k.tier}</span></h4><p>${k.d}</p><div class="tot">${on?"Gelernt":need}</div><div class="cost">${on?"Freigeschaltet":`ᚱ ${k.cost}`}</div></div></button>`; }
-  return h; }
 function buyIce(id){ const k=ICE_SKILLS.find(x=>x.id===id); if(!k || iceOwned(id) || !k.need.every(iceOwned) || meta.runes<k.cost) return false;
   meta.runes-=k.cost; meta.ice[id]=true; saveMeta(); return true; }
-// shop
-function renderShop(){
-  const fg=meta.forgeGod, lock = shopFrom==="ov-heroes"||shopFrom==="ov-lobby";   // aus der Heldenwahl: nur der gewählte Held
-  $("shop-gods").innerHTML = lock? "" : Object.entries(GODS).map(([g,d])=>`<button type="button" data-shopgod="${g}" class="${g===fg?"on":""}" style="--c:${d.color}">${d.name}</button>`).join("");
-  $("shop-hint").textContent = `Dauerhafte Stärkung für ${GODS[fg].name}. Jeder Gott hat seine eigene Schmiede. Runen verdienst du mit jeder Welle und jedem Boss.`+(worldOpen("eis")?" Der Pfad nach Niflheim ganz unten gilt für alle Götter.":"");
-  document.querySelector("#ov-shop h2.t").textContent = `Runenschmiede · ${GODS[fg].name}`;
-  $("runes-shop").textContent=`ᚱ ${meta.runes} Runen`;
-  let last="", h="";
-  for(const [id,m] of Object.entries(META)){ const mx=metaMax(id), l=meta.up[id], maxed=l>=mx, cost=m.cost(l), can=!maxed&&meta.runes>=cost;
-    if(m.grp!==last){ last=m.grp; h+=`<div class="shop-grp">${m.grp}</div>`; }
-    const sk=SKILLS.find(k=>k.req===id), skOn=sk&&l>=sk.lvl;
-    const skH = sk? `<div class="skill ${skOn?"on":""}"><b>${skOn?"Freigeschaltet":`Meisterkraft ab Rang ${sk.lvl}`}: ${sk.name}</b><span>${sk.d}</span></div>` : "";
-    h+=`<button class="card" type="button" data-up="${id}" ${can?"":"disabled"}><div class="ic">${m.rune}</div><div><h4>${m.name} <span class="lvl-n">${l}/${mx}</span></h4><p>${m.d} pro Rang</p><div class="bar"><i style="width:${l/mx*100}%"></i></div><div class="tot">${l?m.tot(l):"noch nicht gelernt"}</div>${skH}<div class="cost">${maxed?"Voll ausgebaut":`ᚱ ${cost}`}</div></div></button>`; }
-  const nOn=unlockedSkills().length;
-  h+=`<div class="vidar-panel ${nOn===SKILLS.length?"on":""}"><div class="ic">ᚢ</div><div><h4>Vidar, der schweigende Rächer <span class="lvl-n">${nOn}/${SKILLS.length} Meisterkräfte</span></h4>
-    <p>Schalte alle ${SKILLS.length} Meisterkräfte frei (je ab Rang 5 eines Upgrades). Dann erscheint Vidar zufällig für 2 Minuten im Kampf, frühestens alle 5 Minuten. Er hat ein Drittel deines Lebens und mäht alles nieder. Danach reisst ihn ein Höllenportal zurück in die Tiefe.</p>
-    <div class="bar"><i style="width:${nOn/SKILLS.length*100}%"></i></div></div></div>`;
-  h += iceShopHtml();
-  $("shop").innerHTML = h + (meta.refunded?`<div class="shop-grp" style="color:var(--gold)">Die Schmiede wurde neu gebaut: ${meta.refunded} Runen aus deinen alten Upgrades wurden dir zurückgegeben.</div>`:"");
-  if(meta.refunded){ meta.refunded=0; saveMeta(); }
-}
-$("shop-gods").addEventListener("click", e=>{ const b=e.target.closest("[data-shopgod]"); if(!b) return; linkForge(b.dataset.shopgod); saveMeta(); renderShop(); });
-$("shop").addEventListener("click", e=>{ const ib=e.target.closest("[data-ice]"); if(ib){ if(ib.disabled) return; const id=ib.dataset.ice; if(buyIce(id)){ audioInit(); ui("win"); renderShop(); $("runes-shop").textContent=`Gelernt: ${ICE_SKILLS.find(x=>x.id===id).name}`; } return; } const b=e.target.closest("[data-up]"); if(!b||b.disabled) return; const id=b.dataset.up, m=META[id], l=meta.up[id], cost=m.cost(l); if(l>=metaMax(id)||meta.runes<cost) return;
-  const before=unlockedSkills().length; meta.runes-=cost; meta.up[id]++; saveMeta(); audioInit(); ui("level"); renderShop();
-  const sk=SKILLS.find(k=>k.req===id && k.lvl===meta.up[id]); if(sk){ $("runes-shop").textContent=`Neue Meisterkraft freigeschaltet: ${sk.name}`; ui("win"); }
-  if(before<SKILLS.length && unlockedSkills().length===SKILLS.length){ $("runes-shop").textContent="Vidar ist freigeschaltet. Er wird in deinen Kämpfen erscheinen."; } });
 let shopFrom="ov-title";
-$("btn-shop").addEventListener("click", ()=>{ shopFrom="ov-title"; renderShop(); only("ov-shop"); });
-$("btn-shop2").addEventListener("click", ()=>{ shopFrom="ov-over"; linkForge(NET.guest? meta.lastGod : lastGod); renderShop(); only("ov-shop"); });
+/* ---------------- Menü v57: Heldenbühne, Runenkreis, Tore ---------------- */
+const MENUS={ "ov-title":1,"ov-koop":1,"ov-worlds":1,"ov-heroes":1,"ov-shop":1,"ov-lobby":1,"ov-ach":1,"ov-board":1,"ov-save":1,"ov-resume":1 };
+const HRUNE={ donar:"ᚦ", ulfr:"ᚢ", skadi:"ᛁ", hel:"ᚺ" }, HSTAT=[["hp","Leben",165],["speed","Tempo",185],["dmg","Schaden",1.25]];
+let hsT=9, hsId="", forgeSel="hero", forgeView="gott", fPulse=0, fPulseId="";
+function godStep(d){ const ids=Object.keys(GODS); let i=ids.indexOf(selGod); do{ i=(i+d+ids.length)%ids.length; }while(ids[i]===blockGod); godPick(ids[i]); }
+function godPick(id){ if(!GODS[id]||id===blockGod) return; hsT=0; selGod=id; meta.lastGod=id; saveMeta(); document.querySelectorAll("#gods .god").forEach(x=>x.classList.toggle("sel", x.dataset.god===id)); $("btn-start").disabled=false; heroInfo(); shop3Txt(); }
+function heroInfo(){ const id=selGod, g=GODS[id], el=$("hero-info"); if(!g){ el.innerHTML=""; return; } const l=heroLv(id);
+  el.style.setProperty("--c",gcol(id)); el.innerHTML=`<h3>${g.name}</h3><div class="ti">${g.title}, ${l?`Heldengrad ${l} (${HERO_STAGE[heroStage(l)]})`:"noch sterblich"}</div><p>${g.desc}</p><div class="hst">${HSTAT.map(([k,n,m])=>`<span>${n} <b>${k==="dmg"?Math.round(g.dmg*100)+" %":g[k]}</b><i style="--w:${Math.round(clamp(g[k]/m,0,1)*100)}%"></i></span>`).join("")}</div><div class="pv">${g.passive}</div>`; }
+$("btn-hero-prev").addEventListener("click", ()=>godStep(-1)); $("btn-hero-next").addEventListener("click", ()=>godStep(1));
+{ const el=$("hero-stage"); let sx=null; el.addEventListener("pointerdown", e=>{ sx=e.clientX; }); addEventListener("pointerup", e=>{ if(sx==null) return; const d=e.clientX-sx; sx=null; if(Math.abs(d)>36) godStep(d<0?1:-1); else hsT=0; }); addEventListener("pointercancel", ()=>{ sx=null; }); }
+function fitCv(cv){ const q=Math.min(devicePixelRatio||1,mLite?1.25:2), w=cv.clientWidth, h=cv.clientHeight, W=Math.round(w*q), H=Math.round(h*q); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const g=cv.getContext("2d"); g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
+function heroBig(g,id,x,y,z,t){ // Figur mit Atem und Schlag: x,y = Füsse, z = Massstab
+  const k=t/.75, a=k<1? .22+k*.74 : null, st=heroStage(heroLv(id)), b=Math.sin(MT*1.9)*.012; g.save(); g.translate(x,y);
+  if(a!=null){ g.scale(z*(1-b*.4),z*(1+b)); g.translate(0,-22.5); g.lineJoin="round"; heroRig(g,id,st,{ p:null, a, big:true }); }
+  else { const q=g.getTransform().a, S=Math.ceil(z*104*q), k=id+st+"_"+S; if(hbKey!==k){ hbKey=k; hbImg=mk(S,S,h=>{ const s=S/104; h.scale(s,s); h.translate(52,68); h.lineJoin="round"; heroRig(h,id,st,{ p:null, a:null, big:true }); }); } g.scale(1-b*.4,1+b); g.drawImage(hbImg,-52*z,-90.5*z,104*z,104*z); }   // ruhig stehend: fertiges Bild
+  g.restore(); }
+let hbKey="", hbImg=null, hrKey="", hrImg=null, stN=0, stAcc=0;
+function menuStages(dt){ stAcc+=dt; if(mLite&&++stN%2) return; dt=stAcc; stAcc=0; if(MCUR==="ov-heroes") heroStageDraw(dt); else if(MCUR==="ov-shop") forgeDraw(dt); }
+function heroStageDraw(dt){ const [g,w,h]=fitCv($("hero-stage")), id=selGod||"donar"; if(!w||!h) return; if(hsId!==id){ hsId=id; hsT=0; } hsT+=dt; const c=gcol(id), z=Math.min(w/86,h/67), x=w/2, y=Math.min(h*.93,h*.5+z*33), inn=1-Math.pow(1-clamp(hsT/.3,0,1),3), glow=GLOW[GODC[id].glow];
+  g.globalCompositeOperation="lighter"; g.globalAlpha=.55; g.drawImage(glow,x-z*52,y-z*66,z*104,z*92); g.globalAlpha=1; g.globalCompositeOperation="source-over";
+  { const q=g.getTransform().a, S=Math.ceil(z*82*q), k=id+S; if(hrKey!==k){ hrKey=k; hrImg=mk(S,S,h=>{ h.scale(S/82,S/82); h.translate(41,41); h.strokeStyle=h.fillStyle=c; h.lineWidth=.4; for(const r of [32,39]){ h.beginPath(); h.arc(0,0,r,0,TAU); h.stroke(); } h.font="5.4px 'Noto Sans Runic','Segoe UI Historic',serif"; h.textAlign="center"; h.textBaseline="middle"; for(const r of "ᚷᛟᛏᛏᛖᚱᚹᚨᚲᚺᛏ"+HRUNE[id]+HRUNE[id]+HRUNE[id]){ h.rotate(TAU/14); h.fillText(r,0,-35.5); } }); }
+    g.save(); g.translate(x,y-z*27); g.rotate(MT*.07); g.globalAlpha=.42*inn; g.drawImage(hrImg,-41*z,-41*z,82*z,82*z); g.restore(); }
+  // Runenring am Boden
+  g.save(); g.translate(x,y); g.scale(1,.3); g.strokeStyle=c; g.globalAlpha=.85; g.lineWidth=2.5; g.beginPath(); g.arc(0,0,z*25*inn,0,TAU); g.stroke(); g.globalAlpha=.45; g.lineWidth=1.5; g.beginPath(); g.arc(0,0,z*32*inn,0,TAU); g.stroke(); g.rotate(MT*.25); for(let i=0;i<12;i++){ g.rotate(TAU/12); g.beginPath(); g.moveTo(z*26*inn,0); g.lineTo(z*(i%3?29:31)*inn,0); g.stroke(); } g.restore();
+  heroBig(g,id,x,y,z*(.86+.14*inn),hsT);
+  if(hsT>.38&&hsT<.75){ const k=(hsT-.38)/.37; g.save(); g.translate(x,y); g.scale(1,.3); g.globalAlpha=1-k; g.strokeStyle=c; g.lineWidth=5; g.beginPath(); g.arc(0,0,z*(20+k*40),0,TAU); g.stroke(); g.restore(); }
+  g.globalCompositeOperation="lighter"; for(let i=0;i<16;i++){ const k=(MT*(.16+i%4*.04)+i*.137)%1, a=i*2.4, px=x+Math.cos(a)*z*(16+i%5*5), py=y-k*z*56, r=z*(1.1+i%3*.5)*(1-k*.6); g.globalAlpha=Math.sin(k*Math.PI)*.85; g.drawImage(glow,px-r*2,py-r*2,r*4,r*4); } g.globalAlpha=1; g.globalCompositeOperation="source-over"; }
+// ---- Götterschmiede: 15 Runen im Kreis um den Gott, Eispfad als Gipfel ----
+const FGRP={ "Körper":"#59d99a", "Kampf":"#ff8a4a", "Glück":"#ffc94f", "Schicksal":"#b79bff" }, FROSTC="#8fdcff";
+const FPOS=(()=>{ const P={}, ks=Object.keys(META), gap=.62; let n=ks.length+4*gap, k=.5, last=null; for(const id of ks){ const m=META[id]; if(last&&m.grp!==last) k+=gap; last=m.grp; P[id]={ a:-Math.PI/2+(k+gap/2)/n*TAU, c:FGRP[m.grp] }; k++; } return { P, n, gap }; })();
+const IPOS={ pelz:[.17,.8], glut:[.21,.56], funke:[.29,.33], frostklinge:[.5,.84], splitter:[.5,.6], ymir:[.5,.37], schuh:[.83,.8], nordlicht:[.79,.56], rudel:[.71,.33], krone:[.5,.11] };
+const forgeCan = id => { const m=META[id], l=meta.up[id]; return l<metaMax(id)&&meta.runes>=m.cost(l); }, iceCan = k => !iceOwned(k.id)&&worldOpen("eis")&&k.need.every(iceOwned)&&meta.runes>=k.cost, heroCan = id => heroLv(id)<HERO_MAX&&(meta.souls||0)>=heroCost(heroLv(id));
+function renderShop(){
+  const fg=meta.forgeGod, lock=shopFrom==="ov-heroes"||shopFrom==="ov-lobby"||shopFrom==="ov-over"&&NET.on, ice=forgeView==="eis", open=worldOpen("eis");   // aus der Heldenwahl: nur der gewählte Held
+  $("ov-shop").style.setProperty("--c",ice?FROSTC:gcol(fg));
+  $("shop-gods").innerHTML=Object.entries(GODS).filter(([g])=>!lock||g===fg).map(([g,d])=>`<button type="button" data-shopgod="${g}" class="${!ice&&g===fg?"on":""}" style="--c:${gcol(g)}">${d.name}</button>`).join("")+`<button type="button" data-fview="eis" class="${ice?"on":""}" style="--c:${FROSTC}">Niflheim</button>`;
+  $("runes-shop").textContent=`ᚱ ${meta.runes} Runen`;
+  const stone=(at,x,y,col,f,on,cls,rune,lv,name)=>`<button class="st0${on?" on":""}${cls}" type="button" ${at} aria-label="${name}" style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;--g:${col};--f:${Math.round(f*100)}%"><span class="s"></span><em>${rune}</em><span class="lvl-n">${lv}</span></button>`;
+  let h=`<canvas id="forge-cv"></canvas>`;
+  if(!ice){ for(const [id,m] of Object.entries(META)){ const l=meta.up[id], mx=metaMax(id), sk=SKILLS.find(k=>k.req===id), p=FPOS.P[id]; h+=stone(`data-up="${id}"`,.5+Math.cos(p.a)*.425,.5+Math.sin(p.a)*.425,p.c,l/mx,forgeSel===id,(forgeCan(id)?" can":"")+(sk&&l>=sk.lvl?" mk":""),m.rune,`${l}/${mx}`,m.name); }
+    h+=`<button id="hero-hall" type="button" class="${forgeSel==="hero"?"on":""}" aria-label="${GODS[fg].name} stärken"></button>`; }
+  else for(const k of ICE_SKILLS){ const [x,y]=IPOS[k.id], own=iceOwned(k.id); h+=stone(`data-ice="${k.id}"`,x,y,FROSTC,own?1:0,forgeSel===k.id,(iceCan(k)?" can":"")+(own||open&&k.need.every(iceOwned)?"":" lock"),k.rune,own?"✓":k.cost,k.name); }
+  $("shop").innerHTML=h; const n=unlockedSkills().length; $("vidar-strip").hidden=ice; $("vidar-strip").innerHTML=`Vidar <span aria-hidden="true">${SKILLS.map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span> ${n} von ${SKILLS.length}`;
+  renderHall(); forgeInfo();
+  if(meta.refunded){ $("hero-msg").textContent=`Die Schmiede wurde neu gebaut: ${meta.refunded} Runen aus deinen alten Upgrades wurden dir zurückgegeben.`; meta.refunded=0; saveMeta(); }
+}
+function renderHall(){ const id=meta.forgeGod, l=heroLv(id); $("souls-hall").textContent=`${meta.souls||0} Seelen`; const b=$("hero-hall"); if(b) b.innerHTML=`<span>Grad ${l}/${HERO_MAX}${heroCan(id)?" ▲":""}</span>`; }
+const buyBtn=(at,can,txt,cost,have,unit)=>`<button class="btn gold" type="button" ${at} ${can?"":"disabled"}>${can?`${txt}, ${cost} ${unit}`:have<cost?`Dir fehlen ${cost-have} ${unit}`:txt}</button>`;
+function forgeInfo(){ const el=$("forge-info"), fg=meta.forgeGod, s=forgeSel; let h="", col="";
+  if(forgeView==="eis"){ const k=ICE_SKILLS.find(x=>x.id===s)||ICE_SKILLS[0], own=iceOwned(k.id), open=worldOpen("eis"), miss=k.need.filter(n=>!iceOwned(n)).map(n=>ICE_SKILLS.find(x=>x.id===n).name); col=FROSTC;
+    h=`<h3>${k.name}<small>${ICE_SKILLS.filter(x=>iceOwned(x.id)).length} von ${ICE_SKILLS.length} gelernt</small></h3><p>${k.d}</p><p class="mk">Gilt für alle Götter und wirkt in Niflheim.</p>`;
+    h+= own? `<p><b>Gelernt</b></p>` : !open? `<button class="btn" type="button" disabled>Öffnet sich nach Welle 20 in Midgard</button>` : miss.length? `<button class="btn" type="button" disabled>Braucht zuerst: ${miss.join(", ")}</button>` : buyBtn(`id="btn-forge"`,iceCan(k),"Lernen",k.cost,meta.runes,"Runen"); }
+  else if(s==="vidar"){ const n=unlockedSkills().length; col="#ff9a5a"; h=`<h3>Vidar, der Rächer<small>${n} von ${SKILLS.length}</small></h3><p>Wecke alle ${SKILLS.length} Meisterkräfte. Dann erscheint Vidar zufällig für 2 Minuten im Kampf, frühestens alle 5 Minuten. Er hat ein Drittel deines Lebens und mäht alles nieder, bis ihn ein Höllenportal zurück in die Tiefe reisst.</p><div class="bar"><i style="width:${n/SKILLS.length*100}%"></i></div>`; }
+  else if(META[s]){ const m=META[s], l=meta.up[s], mx=metaMax(s), cost=m.cost(l), sk=SKILLS.find(k=>k.req===s), on=sk&&l>=sk.lvl; col=FGRP[m.grp];
+    h=`<h3>${m.name}<small>Rang ${l} von ${mx}</small></h3><div class="bar"><i style="width:${l/mx*100}%"></i></div><p class="now">${l?`Jetzt <b>${m.tot(l)}</b>`:m.d+" pro Rang"}${l<mx?l?`, danach <b>${m.tot(l+1)}</b>`:"":""}</p>${sk?`<p class="mk"><b>${on?"✦ Meisterkraft":`Meisterkraft ab Rang ${sk.lvl}:`} ${sk.name}.</b> ${sk.d}</p>`:""}`;
+    h+= l>=mx? `<p><b>Voll ausgebaut</b></p>` : buyBtn(`id="btn-forge"`,forgeCan(s),"Schmieden",cost,meta.runes,"Runen"); }
+  else { const l=heroLv(fg), H=HERO[fg], nx=[1,4,7,10].find(x=>x>l); col=gcol(fg);
+    h=`<h3>${GODS[fg].name}<small>${HERO_STAGE[heroStage(l)]}</small></h3><div class="bar"><i style="width:${l/HERO_MAX*100}%"></i></div><p>Jeder Heldengrad gibt +${Math.round(H.hp*100)} % Leben, +${Math.round(H.dmg*100)} % Schaden und +${String(+(H.spd*100).toFixed(1))} % Tempo. ${H.sp}.</p>${nx?`<p class="mk">Neues Aussehen ab Heldengrad ${nx}. Seelen bekommst du am Ende jeder Runde.</p>`:""}`;
+    h+= l>=HERO_MAX? `<p><b>Höchster Heldengrad</b></p>` : buyBtn(`data-hero-up="${fg}"`,heroCan(fg),"Aufsteigen",heroCost(l),meta.souls||0,"Seelen"); }
+  el.style.setProperty("--g",col); el.innerHTML=h; }
+function forgeDraw(dt){ const cv2=$("forge-cv"); if(!cv2) return; const [g,S]=fitCv(cv2); if(!S) return; fPulse=Math.max(0,fPulse-dt*1.4); hsT+=dt; const C=S/2, R=S*.425;
+  if(forgeView==="eis"){ // Gipfel mit drei Graten zur Krone
+    const q=g.createLinearGradient(0,0,0,S); q.addColorStop(0,"rgba(190,235,255,.34)"); q.addColorStop(.5,"rgba(60,110,160,.26)"); q.addColorStop(1,"rgba(20,30,50,0)"); g.fillStyle=q; g.beginPath(); g.moveTo(S*.5,0); for(const [x,y] of [[.58,.13],[.64,.12],[.73,.26],[.8,.27],[.88,.48],[.93,.5],[1,.98],[0,.98],[.07,.5],[.13,.48],[.2,.27],[.27,.26],[.36,.12],[.42,.13]]) g.lineTo(x*S,y*S); g.closePath(); g.fill();
+    g.lineCap="round"; for(const k of ICE_SKILLS) for(const n of k.need){ const a=IPOS[n], b=IPOS[k.id], on=iceOwned(n); g.strokeStyle=on?"rgba(150,225,255,.95)":"rgba(150,190,220,.28)"; g.lineWidth=on?5:3; g.shadowColor=FROSTC; g.shadowBlur=on?12:0; g.beginPath(); g.moveTo(a[0]*S,a[1]*S); g.lineTo(b[0]*S,b[1]*S); g.stroke(); } g.shadowBlur=0;
+    g.fillStyle="#cfeeff"; g.font="600 15px 'Barlow Condensed',sans-serif"; g.textAlign="center"; for(const [t,x,y] of [["Wärme",.17,.905],["Eis",.5,.945],["Wandel",.83,.905]]) g.fillText(t,x*S,y*S); return; }
+  const id=meta.forgeGod, c=gcol(id), glow=GLOW[GODC[id].glow];
+  g.globalCompositeOperation="lighter"; g.globalAlpha=.42+fPulse*.4; g.drawImage(glow,C-R*1.05,C-R*1.05,R*2.1,R*2.1); g.globalAlpha=1;
+  // Kraftlinien: je höher der Rang, desto heller fliesst es zum Gott
+  for(const u in META){ const f=meta.up[u]/metaMax(u), p=FPOS.P[u], hit=fPulseId===u?fPulse:0; if(f<=0&&!hit) continue; const x=C+Math.cos(p.a)*R*.86, y=C+Math.sin(p.a)*R*.86, x1=C+Math.cos(p.a)*R*.3, y1=C+Math.sin(p.a)*R*.3+S*.03; g.strokeStyle=p.c; g.globalAlpha=.16+f*.5+hit*.4; g.lineWidth=1.5+f*5+hit*7; g.beginPath(); g.moveTo(x,y); g.lineTo(x1,y1); g.stroke(); const k=(MT*.55+p.a)%1, r=3+f*5+hit*9; g.globalAlpha=(.4+f*.6)*Math.sin(((k%1)+1)%1*Math.PI); const kk=((k%1)+1)%1; g.drawImage(GLOW.white,x+(x1-x)*kk-r,y+(y1-y)*kk-r,r*2,r*2); }
+  g.globalAlpha=1; g.globalCompositeOperation="source-over";
+  // Ring, Gruppenbögen und Namen auf dem Bogen
+  const fs=Math.max(13,Math.min(17,S*.037)); g.font=`700 ${fs}px 'Barlow Condensed',sans-serif`; g.textAlign="center"; g.textBaseline="middle"; for(const [n,col] of Object.entries(FGRP)){ const ids=Object.keys(META).filter(u=>META[u].grp===n), a0=FPOS.P[ids[0]].a-.5/FPOS.n*TAU*.86, a1=FPOS.P[ids[ids.length-1]].a+.5/FPOS.n*TAU*.86, am=(a0+a1)/2, rr=R*.79; const wd=g.measureText(n).width*1.12/rr; g.strokeStyle=col; g.lineWidth=2.5; g.globalAlpha=.85; g.beginPath(); g.arc(C,C,rr,a0,am-wd/2-.05); g.stroke(); g.beginPath(); g.arc(C,C,rr,am+wd/2+.05,a1); g.stroke(); g.globalAlpha=1; g.fillStyle=col; const low=Math.sin(am)>.15; let acc2=-wd/2; for(const ch of n){ const w=g.measureText(ch).width*1.12/rr, a=low? am-(acc2+w/2) : am+acc2+w/2; g.save(); g.translate(C+Math.cos(a)*rr,C+Math.sin(a)*rr); g.rotate(a+(low?-Math.PI/2:Math.PI/2)); g.fillText(ch,0,0); g.restore(); acc2+=w; } }
+  g.save(); g.translate(C,S*.665); g.scale(1,.32); g.strokeStyle=c; g.lineWidth=2.5; g.globalAlpha=.8; g.beginPath(); g.arc(0,0,S*.15,0,TAU); g.stroke(); g.globalAlpha=.4; g.beginPath(); g.arc(0,0,S*(.17+.05*((MT*.5)%1)),0,TAU); g.stroke(); g.restore(); g.globalAlpha=1;
+  heroBig(g,id,C,S*.665,S*.4/64*(1+fPulse*.06),hsT); }
+$("shop-gods").addEventListener("click", e=>{ const v=e.target.closest("[data-fview]"), b=e.target.closest("[data-shopgod]"); if(!v&&!b) return; $("hero-msg").textContent=""; if(v){ forgeView="eis"; forgeSel=(ICE_SKILLS.find(iceCan)||ICE_SKILLS.find(k=>!iceOwned(k.id))||ICE_SKILLS[0]).id; } else { forgeView="gott"; forgeSel="hero"; linkForge(b.dataset.shopgod); saveMeta(); hsT=0; } renderShop(); });
+$("shop").addEventListener("click", e=>{ const b=e.target.closest("[data-up],[data-ice],#hero-hall"); if(!b) return; forgeSel=b.dataset.up||b.dataset.ice||"hero"; if(forgeSel==="hero") hsT=0; $("hero-msg").textContent=""; renderShop(); });
+$("vidar-strip").addEventListener("click", ()=>{ forgeSel="vidar"; renderShop(); });
+$("forge-info").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b||b.disabled) return; const say=t=>{ $("hero-msg").textContent=t; };
+  if(b.dataset.heroUp){ const id=b.dataset.heroUp, st0=heroStage(heroLv(id)); if(!buyHero(id)) return; const st=heroStage(heroLv(id)); audioInit(); ui(st>st0?"win":"level"); hsT=0; fPulse=1; renderShop(); say(st>st0? `${GODS[id].name} wird sichtbar mächtiger: ${HERO_STAGE[st]}` : `${GODS[id].name} steigt auf Heldengrad ${heroLv(id)}`); return; }
+  const id=forgeSel; if(forgeView==="eis"){ if(buyIce(id)){ audioInit(); ui("win"); renderShop(); say(`Gelernt: ${ICE_SKILLS.find(x=>x.id===id).name}`); } return; }
+  const m=META[id]; if(!m) return; const l=meta.up[id], cost=m.cost(l); if(l>=metaMax(id)||meta.runes<cost) return;
+  const before=unlockedSkills().length; meta.runes-=cost; meta.up[id]++; saveMeta(); audioInit(); ui("level"); fPulse=1; fPulseId=id; renderShop(); say("");
+  const sk=SKILLS.find(k=>k.req===id && k.lvl===meta.up[id]); if(sk){ say(`Neue Meisterkraft freigeschaltet: ${sk.name}`); ui("win"); hsT=0; }
+  if(before<SKILLS.length && unlockedSkills().length===SKILLS.length) say("Vidar ist freigeschaltet. Er wird in deinen Kämpfen erscheinen."); });
+function forgeOpen(from,view){ shopFrom=from; forgeView=view||"gott"; forgeSel="hero"; $("hero-msg").textContent=""; renderShop(); only("ov-shop"); }
+const forgeHot = () => Object.keys(META).some(forgeCan) || Object.keys(GODS).some(heroCan);
+// ---- Welttore: gemalte Landschaft mit den echten Gegnern der Welt ----
+function gateDraw(cv2,id){ const w=cv2.width=360, h=cv2.height=480, g=cv2.getContext("2d"), ice=id==="eis", r=mRand(ice?14:8); let q=g.createLinearGradient(0,0,0,h*.75); (ice?["#07131f","#12466a","#7fc8e6"]:["#0a1016","#1f3b33","#e59a45"]).forEach((c,i)=>q.addColorStop([0,.55,1][i],c)); g.fillStyle=q; g.fillRect(0,0,w,h);
+  for(let i=0;i<70;i++){ g.fillStyle=`rgba(255,255,255,${.2+r()*.6})`; g.fillRect(r()*w,r()*h*.45,1.6,1.6); }
+  g.globalCompositeOperation="lighter"; for(let k=0;k<4;k++){ g.strokeStyle=ice?`rgba(120,210,255,.12)`:`rgba(90,255,170,.12)`; g.lineWidth=26+k*9; g.beginPath(); for(let x=-10;x<=w+10;x+=20){ const y=h*(.2+k*.035)+Math.sin(x*.013+k*1.3)*34; x<0?g.moveTo(x,y):g.lineTo(x,y); } g.stroke(); } g.globalCompositeOperation="source-over";
+  for(let L=0;L<2;L++){ g.fillStyle=ice?["#2a6a8c","#164560"][L]:["#5a4a35","#2c3029"][L]; g.beginPath(); g.moveTo(0,h); for(let i=0;i<=10;i++){ const x=w*i/10; g.lineTo(x,h*(.62+L*.07)-(i%2?h*(ice?.3:.17)*(.4+r()*.6)*(1-L*.35):r()*14)); } g.lineTo(w,h); g.closePath(); g.fill(); }
+  const fig=(k,x,y,D,al=1,flip)=>{ const A=anim(k,0,ice&&k!=="golem"); g.save(); g.globalAlpha=al; g.translate(x,y); if(flip) g.scale(-1,1); blit(g,A,A.img,AW+2,0,D); g.restore(); };
+  fig(ice?"hrimwolf":"jotunn",w*.52,h*.5,500,.95); q=g.createLinearGradient(0,h*.5,0,h*.78); q.addColorStop(0,"rgba(255,255,255,0)"); q.addColorStop(1,ice?"rgba(190,230,250,.8)":"rgba(215,205,200,.55)"); g.fillStyle=q; g.fillRect(0,h*.5,w,h*.28);
+  g.fillStyle=ice?"#d6eefa":"#dfe3e8"; g.beginPath(); g.moveTo(0,h*.78); g.quadraticCurveTo(w*.5,h*.71,w,h*.79); g.lineTo(w,h); g.lineTo(0,h); g.closePath(); g.fill();
+  for(const [x,y,s] of [[.06,.77,1.15],[.2,.74,.8],[.86,.75,.95],[.97,.8,1.3]]){ const X=x*w, Y=y*h; if(ice){ g.fillStyle="#6fb8d8"; g.beginPath(); g.moveTo(X-15*s,Y); g.lineTo(X-3*s,Y-92*s); g.lineTo(X+6*s,Y-70*s); g.lineTo(X+16*s,Y); g.closePath(); g.fill(); g.fillStyle="#e6f8ff"; g.beginPath(); g.moveTo(X-3*s,Y-92*s); g.lineTo(X+6*s,Y-70*s); g.lineTo(X+4*s,Y); g.lineTo(X-2*s,Y); g.closePath(); g.fill(); } else for(let k=0;k<4;k++){ g.fillStyle=k%2?"#15302a":"#1d4238"; g.beginPath(); g.moveTo(X-(34-k*7)*s,Y-k*22*s); g.lineTo(X,Y-(46+k*24)*s); g.lineTo(X+(34-k*7)*s,Y-k*22*s); g.closePath(); g.fill(); } }
+  fig(ice?"golem":"troll",w*.8,h*.74,220,1,true); fig("draugr",w*.2,h*.76,185); fig("wolf",w*.5,h*.8,180);
+  q=g.createLinearGradient(0,h*.82,0,h); q.addColorStop(0,"rgba(10,7,12,0)"); q.addColorStop(1,"rgba(10,7,12,.96)"); g.fillStyle=q; g.fillRect(0,h*.8,w,h*.2); }
+
+$("btn-shop").addEventListener("click", ()=>{ forgeOpen("ov-title"); });
+$("btn-shop2").addEventListener("click", ()=>{ linkForge(NET.guest? meta.lastGod : lastGod); forgeOpen("ov-over"); });
 $("btn-shopback").addEventListener("click", ()=>{ if(shopFrom==="ov-over") only("ov-over"); else if(shopFrom==="ov-lobby"){ if(NET.on) lobbyBack(); else only("ov-title"); } else if(shopFrom==="ov-heroes"){ renderGods(); only("ov-heroes"); } else { renderGods(); only("ov-title"); } });
 
 /* ---------------- Ruhmeshalle (shared via db, falls back to local) ---------------- */
@@ -2850,7 +3073,7 @@ function readAny(text){
   let j; try{ j=JSON.parse(t); }catch(e){ throw new Error("Die Datei ist kein Götterwacht-Spielstand (kein gültiges JSON)."); }
   if(j && j.meta) j=j.meta;                       // tolerate older/other shapes
   const up=j.runenschmiede||j.up, runes=j.runen??j.runes;
-  if(!up || typeof up!=="object" || typeof runes!=="number") throw new Error("In der Datei fehlen Runen oder Runenschmiede.");
+  if(!up || typeof up!=="object" || typeof runes!=="number") throw new Error("In der Datei fehlen Runen oder Schmiede-Stufen.");
   const clean={}; for(const k in META){ const v=Math.floor(Number(up[k])||0); clean[k]=clamp(v,0,META[k].max+(META[k].ext||0)); }
   const upH0=j.runenschmiedeHelden||j.upH, upH = upH0 && typeof upH0==="object"? Object.fromEntries(Object.keys(GODS).map(g=>[g,cleanUp(upH0[g]||clean)])) : undefined;
   return { upH, forgeGod:j.schmiedeHeld||j.forgeGod, runes:Math.max(0,Math.floor(runes)), up:clean, best:j.rekord||j.best||{wave:0,kills:0,god:""}, bestLevel:j.besteStufe??j.bestLevel??0,
@@ -2865,7 +3088,7 @@ function readCode(code){
   return d;
 }
 let pendingLoad=null;
-function saveSummary(m){ return `${m.runes} Runen, Runenschmiede ${forgePctOf(m)} %, Rekord ${m.best?.wave||0} Wellen, ${m.runs||0} Runden`; }
+function saveSummary(m){ return `${m.runes} Runen, Schmiede ${forgePctOf(m)} %, Rekord ${m.best?.wave||0} Wellen, ${m.runs||0} Runden`; }
 function forgePctOf(m){ let a=0,b=0; for(const k in META){ a+=(m.up&&m.up[k])||0; b+=META[k].max+(META[k].ext||0); } return Math.round(a/b*100); }
 const KEEP_PREFS = ["sound","music","autoPick","cardStop"];   // Geräte-Einstellungen bleiben beim Wechseln und Löschen
 function keepPrefs(m){ for(const k of KEEP_PREFS) if(meta[k]!==undefined) m[k]=meta[k]; return m; }
@@ -2920,20 +3143,12 @@ const ACH = [
 ];
 function achCheck(){ if(!G || BOT.on) return; meta.ach=meta.ach||{}; for(const a of ACH){ if(!meta.ach[a.id] && a.test()){ meta.ach[a.id]=Date.now(); meta.runes+=a.r; G.newAch=(G.newAch||[]); G.newAch.push(a); saveMeta(); banner("Erfolg: "+a.name, `+${a.r} Runen`); ui("win"); } } }
 function renderAch(){ meta.ach=meta.ach||{}; const n=ACH.filter(a=>meta.ach[a.id]).length; $("ach-count").textContent=`${n}/${ACH.length}`;
-  $("ach-list").innerHTML = ACH.map(a=>{ const on=!!meta.ach[a.id]; return `<div class="card ${on?"evo":""}" style="${on?"":"opacity:.6"}"><div class="ic">${a.rune}</div><div><h4>${a.name}</h4><p>${a.d}</p><div class="cost">${on?"Erreicht":`ᚱ ${a.r}`}</div></div></div>`; }).join(""); }
+  $("ach-list").innerHTML = ACH.map(a=>{ const on=!!meta.ach[a.id]; return `<div class="card ${on?"evo":"todo"}"><div class="ic">${a.rune}</div><div><h4>${a.name}</h4><p>${a.d}</p><div class="cost">${on?"Erreicht":`ᚱ ${a.r}`}</div></div></div>`; }).join(""); }
 $("btn-ach").addEventListener("click", ()=>{ renderAch(); only("ov-ach"); });
 $("btn-achback").addEventListener("click", ()=>{ renderGods(); only("ov-title"); });
 function forgePct(){ let a=0,b=0; for(const k in META){ a+=meta.up[k]; b+=META[k].max+(META[k].ext||0); } return Math.round(a/b*100); }
-function renderHall(){ $("souls-hall").textContent=`${meta.souls||0} Seelen`;
-  $("hero-hall").innerHTML = Object.entries(GODS).map(([id,g])=>{ const l=heroLv(id), H=HERO[id], max=l>=HERO_MAX, cost=heroCost(l), can=!max&&(meta.souls||0)>=cost;
-    return `<div class="card" style="cursor:default;transform:none"><canvas width="108" height="108" data-hero="${id}" style="width:54px;height:54px"></canvas><div><h4 style="color:${g.color}">${g.name} <span class="lvl-n">Heldengrad ${l}/${HERO_MAX}</span></h4><div class="lvl">${HERO_STAGE[heroStage(l)]}</div><p>Pro Heldengrad: +${Math.round(H.hp*100)} % Leben, +${Math.round(H.dmg*100)} % Schaden, +${String(+(H.spd*100).toFixed(1))} % Tempo. ${H.sp}.</p><div class="bar"><i style="width:${l/HERO_MAX*100}%"></i></div><p style="font-size:13px;color:var(--mute)">Sichtbar mächtiger bei Heldengrad 1, 4, 7 und 10</p><button class="btn${can?" gold":""}" type="button" data-hero-up="${id}" ${can?"":"disabled"} style="margin-top:8px">${max?"Höchster Heldengrad":`Aufsteigen · ${cost} Seelen`}</button></div></div>`; }).join("");
-  document.querySelectorAll("[data-hero]").forEach(cv=>{ const g=cv.getContext("2d"); g.clearRect(0,0,108,108); g.drawImage(heroSpr(cv.dataset.hero,heroStage(heroLv(cv.dataset.hero))).img,0,0,108,108); }); }
-$("hero-hall").addEventListener("click", e=>{ const b=e.target.closest("[data-hero-up]"); if(!b||b.disabled) return; const id=b.dataset.heroUp, st0=heroStage(heroLv(id));
-  if(!buyHero(id)) return; const st=heroStage(heroLv(id)); audioInit(); ui(st>st0?"win":"level"); renderHall();
-  $("hero-msg").textContent = st>st0? `${GODS[id].name} wird sichtbar mächtiger: ${HERO_STAGE[st]}` : `${GODS[id].name} steigt auf Heldengrad ${heroLv(id)}`; });
-$("btn-hall").addEventListener("click", ()=>{ renderHall(); only("ov-hall"); });
-$("btn-hallback").addEventListener("click", ()=>{ renderGods(); only("ov-title"); });
 $("btn-board").addEventListener("click", ()=>{ $("nick").value=meta.nick||""; renderBoard("board","boardnote"); only("ov-board"); });
+$("btn-board-ach").addEventListener("click", ()=>{ renderAch(); only("ov-ach"); });
 $("btn-boardback").addEventListener("click", ()=>{ renderGods(); only("ov-title"); });
 $("nick").addEventListener("change", async ()=>{ meta.nick=$("nick").value.trim().slice(0,16); saveMeta();
   const mine=boardDocs.find(d=>d.id===uid); if(db&&uid&&mine&&canWrite!==false){ try{ await db.collection("scores").doc(uid).update({nick:meta.nick||"Namenlos"}); }catch(e){} } });
@@ -3018,7 +3233,7 @@ function lobbyRender(){ const V=lobView(); if(!V || $("ov-lobby").hidden || !NET
     $("lobby-slots").innerHTML=Array.from({length:MAXP_NET},(_,k)=>{ const s=V.slots.find(x=>x.k===k); if(!s) return `<div class="lslot empty"><div class="lwait">ᛟ</div><div><h4>Freier Platz</h4><p>wartet auf einen Spieler …</p></div></div>`;
       const g=GODS[s.god]; return `<div class="lslot${s.ready?" ok":""}" style="--c:${PCOLS[k]}"><canvas width="168" height="168" data-lg="${s.god||""}" data-st="${heroStage(s.hl)}"></canvas><div><h4>${esc(slotName(s))}${k===V.me?" <small>(du)</small>":""}</h4><p>${g?`${g.name}, Heldengrad ${s.hl}`:"wählt einen Gott …"}</p><span class="lst">${k===0?"★ Gastgeber":s.lost?"getrennt":s.ready?"✔ Bereit":"noch nicht bereit"}</span> <span class="lping" data-ping="${k}"></span></div></div>`; }).join("");
     $("lobby-slots").querySelectorAll("canvas").forEach(cv2=>{ if(cv2.dataset.lg) cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,+cv2.dataset.st).img,0,0,168,168); });
-    $("lobby-gods").innerHTML=Object.entries(GODS).map(([id,g])=>{ const by=V.slots.find(s=>s.god===id&&s.k!==V.me); return `<button class="lgod${mine.god===id?" sel":""}" type="button" data-lgod="${id}" style="--c:${g.color}" ${by?"disabled":""}><canvas width="96" height="96" data-lg="${id}"></canvas><b>${g.name}</b><small>${by?esc(slotName(by)):g.title}</small></button>`; }).join("");
+    $("lobby-gods").innerHTML=Object.entries(GODS).map(([id,g])=>{ const by=V.slots.find(s=>s.god===id&&s.k!==V.me); return `<button class="lgod${mine.god===id?" sel":""}" type="button" data-lgod="${id}" style="--c:${gcol(id)}" ${by?"disabled":""}><canvas width="96" height="96" data-lg="${id}"></canvas><b>${g.name}</b><small>${by?esc(slotName(by)):g.title}</small></button>`; }).join("");
     $("lobby-gods").querySelectorAll("canvas").forEach(cv2=>cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,heroStage(heroLv(cv2.dataset.lg))).img,0,0,96,96)); }
   for(const s of V.slots){ const el=$("lobby-slots").querySelector(`[data-ping="${s.k}"]`); if(el) el.textContent=s.k&&s.ping!=null?`${s.ping} ms${s.via==="u"?", Umweg-Server":s.via==="d"?", direkt":""}`:""; }
   const st=$("btn-lobby-start"), rd=$("btn-lobby-ready"); st.hidden=!NET.host; st.disabled=!(n>1&&all); st.textContent=n<2?"Warte auf Mitspieler":all?"Ragnarök starten":"Warte, bis alle bereit sind"; rd.hidden=NET.host; rd.textContent=mine.ready?"Doch nicht bereit":"Bereit"; rd.classList.toggle("gold",!mine.ready); rd.disabled=!mine.god; }
@@ -3028,7 +3243,7 @@ function lobbyPick(id){ if(!GODS[id]) return; meta.lastGod=id; linkForge(id); sa
 $("lobby-gods").addEventListener("click", e=>{ const b=e.target.closest("[data-lgod]"); if(b&&!b.disabled) lobbyPick(b.dataset.lgod); });
 $("lobby-name").addEventListener("input", e=>{ meta.nick=cleanNick(e.target.value); saveMeta(); if(NET.host){ NET.slots[0].name=meta.nick; lobSend(); } else if(NET.conn) NET.conn.send({t:"name",n:meta.nick}); });
 $("btn-lobby-ready").addEventListener("click", ()=>{ const V=NET.lob; if(!V||!NET.conn) return; unlockAudio(); const m=V.slots.find(s=>s.k===V.me); NET.conn.send({t:"ready",v:!(m&&m.ready)}); });
-$("btn-lobby-shop").addEventListener("click", ()=>{ const V=lobView(), m=V.slots.find(s=>s.k===V.me); if(!m||!m.god) return; selGod=m.god; linkForge(m.god); shopFrom="ov-lobby"; renderShop(); only("ov-shop"); });
+$("btn-lobby-shop").addEventListener("click", ()=>{ const V=lobView(), m=V.slots.find(s=>s.k===V.me); if(!m||!m.god) return; selGod=m.god; linkForge(m.god); forgeOpen("ov-lobby"); });
 function lobbyBack(){ const V=lobView(), m=V&&V.slots.find(s=>s.k===V.me); lobbyOpen(); if(m&&m.god) lobbyPick(m.god); }   // aus der Runenschmiede zurück: neue Stufen melden
 function toLobby(){ G=null; state="title"; setMusic("title"); $("hud").hidden=true; $("bossbar").hidden=true; if(NET.host){ NET.slots=NET.slots.filter(s=>!s.lost); reSlot(); for(const s of NET.slots) s.ready=false; nAll({t:"tolob"}); lobSend(); } lobbyOpen(); }
 function reSlot(){ NET.slots.forEach((s,k)=>{ s.k=k; }); }
@@ -3389,7 +3604,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 56;
+const GAME_VERSION = 57;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio
@@ -3474,82 +3689,15 @@ function simRun(god, opt={}){
   return res;
 }
 window.__gw = { cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
-// ---- Tor-Intro (reine Canvas-Zeichnung, kein Einfluss auf Spiellogik; Einladungslinks überspringen es) ----
-(function introTor(){
-  const el=document.getElementById("intro"); if(!el) return;
-  if(URLP.get("koop")){ el.remove(); return; }
-  const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let done=false;
-  const end=()=>{ if(done) return; done=true; el.style.pointerEvents="none"; el.classList.add("out"); setTimeout(()=>el.remove(),340); window.removeEventListener("keydown",end); };
-  el.addEventListener("pointerdown",end); window.addEventListener("keydown",end);
-  if(red){ el.classList.add("reduced"); setTimeout(end,700); return; }
-  const cv=el.querySelector("canvas"), c=cv.getContext("2d"); if(!c){ setTimeout(end,4000); return; }
-  const dpr=Math.min(window.devicePixelRatio||1,1.5); const W=innerWidth, H=innerHeight;
-  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); c.scale(dpr,dpr);
-  const DUR=5000, ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
-  // Nebel-Sprite
-  const fs=document.createElement("canvas"); fs.width=fs.height=128; { const f=fs.getContext("2d"), g=f.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,"rgba(170,195,230,.9)"); g.addColorStop(.5,"rgba(140,170,210,.35)"); g.addColorStop(1,"rgba(140,170,210,0)"); f.fillStyle=g; f.fillRect(0,0,128,128); }
-  const fog=[]; for(let i=0;i<11;i++) fog.push({x:Math.random(),y:.45+Math.random()*.55,r:.35+Math.random()*.4,v:(Math.random()<.5?-1:1)*(.04+Math.random()*.08),a:.05+Math.random()*.07,front:i>5});
-  // Torgeometrie
-  const gh=Math.min(H*.76,W*1.5), gw=Math.min(W*.92,gh*.95), pw=gw*.11, ow=gw-2*pw, top=H*.13, bot=top+gh, cx=W/2, dw=ow/2;
-  const archPath=(x0,w,y0,y1)=>{ c.beginPath(); c.moveTo(x0,y1); c.lineTo(x0,y0+w/2); c.arc(x0+w/2,y0+w/2,w/2,Math.PI,0); c.lineTo(x0+w,y1); c.closePath(); };
-  // Blitze: [Start, Länge, Stärke]
-  const FL=[[250,260,.8],[1550,300,1],[2800,260,.6],[3600,260,.7],[4200,280,.9]];
-  const mkBolt=()=>{ const pts=[]; let x=W*(.15+Math.random()*.7), y=0; const tx=x+(Math.random()-.5)*W*.3, n=11; for(let k=0;k<=n;k++){ pts.push([x,y]); y+=H*.5/n; x+=(tx-x)/(n-k+1)+(Math.random()-.5)*W*.07; } const br=[]; for(let b=0;b<2;b++){ const k=3+Math.floor(Math.random()*5), q=[pts[k]]; let bx=pts[k][0], by=pts[k][1]; for(let m=0;m<4;m++){ bx+=(b?1:-1)*W*.04+(Math.random()-.5)*W*.03; by+=H*.05; q.push([bx,by]); } br.push(q); } return {pts,br}; };
-  const bolts=FL.map(mkBolt);
-  const stone=(x,y,w,h)=>{ const g=c.createLinearGradient(x,0,x+w,0); g.addColorStop(0,"#1a2332"); g.addColorStop(.5,"#2b374a"); g.addColorStop(1,"#141b28"); c.fillStyle=g; c.fillRect(x,y,w,h); c.strokeStyle="rgba(0,0,0,.35)"; c.lineWidth=1; const bh=gh/11; for(let yy=y+bh;yy<y+h;yy+=bh){ c.beginPath(); c.moveTo(x,yy); c.lineTo(x+w,yy); c.stroke(); } };
-  const door=(hx,dir,s,lit,rune)=>{
-    c.save(); c.translate(hx,0); c.scale(s*dir,1);   // Scharnier aussen, Schwenk als Stauchung
-    const y0=top+pw, h=bot-y0, w=dw;
-    const g=c.createLinearGradient(0,0,w,0); g.addColorStop(0,"#222d3f"); g.addColorStop(1,"#0f1622"); c.fillStyle=g; c.fillRect(0,y0,w,h);
-    c.strokeStyle="rgba(0,0,0,.5)"; c.lineWidth=2; for(let k=1;k<4;k++){ c.beginPath(); c.moveTo(w*k/4,y0); c.lineTo(w*k/4,bot); c.stroke(); }
-    for(const f of [.2,.5,.8]){ const by=y0+h*f, bh=h*.055, bg=c.createLinearGradient(0,by,0,by+bh); bg.addColorStop(0,"#566277"); bg.addColorStop(.5,"#2d3646"); bg.addColorStop(1,"#171e2b"); c.fillStyle=bg; c.fillRect(0,by,w,bh); c.fillStyle="#c89a35"; for(let k=1;k<4;k++){ c.beginPath(); c.arc(w*k/4-w*.06,by+bh/2,Math.max(1.5,w*.012),0,7); c.fill(); } }
-    // Rune im Goldring
-    const rx=w*.5, ry=y0+h*.5-h*.02, rr=w*.3; c.save(); c.shadowColor="rgba(242,193,78,"+(.4+.6*lit)+")"; c.shadowBlur=14+14*lit; c.strokeStyle="#f2c14e"; c.lineWidth=2.5; c.beginPath(); c.arc(rx,ry,rr,0,7); c.stroke(); c.lineWidth=1.2; c.beginPath(); c.arc(rx,ry,rr*.82,0,7); c.stroke();
-    c.save(); c.translate(rx,ry); c.scale(dir,1); c.fillStyle="#ffd878"; c.font="700 "+Math.round(rr*1.15)+"px 'Noto Sans Runic','Segoe UI Historic',serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(rune,0,2); c.restore(); c.restore();
-    // Kante zur Mitte, Schattierung beim Schwenken
-    c.fillStyle="rgba(242,193,78,.55)"; c.fillRect(w-3,y0,3,h);
-    c.fillStyle="rgba(4,8,14,"+(.6*(1-s)).toFixed(3)+")"; c.fillRect(0,y0,w,h);
-    c.restore(); };
-  let t0=0, lastBoom=-1;
-  function drawFog(f,t){ const r=f.r*Math.max(W,H)*.9, x=((f.x+f.v*t/1000)%1.4+1.4)%1.4*W-.2*W; c.globalAlpha=f.a*(f.front?1:1.2)*(1+.4*Math.sin(t/500+f.x*9)); c.drawImage(fs,x-r,H*f.y-r*.55,r*2,r*1.1); c.globalAlpha=1; }
-  function frame(now){
-    if(done) return; if(!t0) t0=now; const t=now-t0;
-    if(t>=DUR){ end(); return; }
-    // Himmel
-    let g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,"#0a1220"); g.addColorStop(.6,"#101c33"); g.addColorStop(1,"#070b12"); c.fillStyle=g; c.fillRect(0,0,W,H);
-    // Blitzhelligkeit
-    let fl=0, flIdx=-1; FL.forEach((f,i)=>{ const d=t-f[0]; if(d>=0&&d<f[1]){ const v=f[2]*Math.pow(1-d/f[1],1.6); if(v>fl){ fl=v; flIdx=i; } } });
-    const open=ease((t-1000)/2800);   // Tor öffnet sich von 1.0 s bis 3.8 s
-    // Licht hinter dem Tor
-    const iy=bot-gh*.45; c.save(); archPath(cx-ow/2,ow,top+pw,bot); c.clip();
-    let lg=c.createRadialGradient(cx,iy,0,cx,iy,gh*.75); lg.addColorStop(0,"rgba(255,244,205,"+(.25+.75*open)+")"); lg.addColorStop(.25,"rgba(242,193,78,"+(.15+.7*open)+")"); lg.addColorStop(.7,"rgba(60,90,150,.35)"); lg.addColorStop(1,"rgba(10,18,32,1)"); c.fillStyle=lg; c.fillRect(cx-ow/2,top,ow,gh);
-    if(open>0){ c.globalAlpha=open*.5; c.fillStyle="#fff2c8"; c.fillRect(cx-ow*.04*open,top+pw,ow*.08*open,gh); c.globalAlpha=1; }
-    // Türflügel
-    const sw=1-.9*open, lit=open;
-    door(cx-ow/2,1,sw,lit,"ᚠ"); door(cx+ow/2,-1,sw,lit,"ᛟ");
-    c.restore();
-    // Steinrahmen: Bogen und Pfeiler
-    c.save(); c.beginPath(); c.moveTo(cx-gw/2,bot); c.lineTo(cx-gw/2,top+gw/2); c.arc(cx,top+gw/2,gw/2,Math.PI,0); c.lineTo(cx+gw/2,bot); c.lineTo(cx+ow/2,bot); c.lineTo(cx+ow/2,top+pw+ow/2); c.arc(cx,top+pw+ow/2,ow/2,0,Math.PI,true); c.lineTo(cx-ow/2,bot); c.closePath(); c.clip(); stone(cx-gw/2,top,gw,gh);
-    const eg=c.createLinearGradient(0,top,0,top+gw/2); eg.addColorStop(0,"rgba(127,216,255,.10)"); eg.addColorStop(1,"rgba(0,0,0,0)"); c.fillStyle=eg; c.fillRect(cx-gw/2,top,gw,gw/2); c.restore();
-    c.save(); c.strokeStyle="rgba(242,193,78,.7)"; c.lineWidth=2; c.shadowColor="rgba(242,193,78,.6)"; c.shadowBlur=10; archPath(cx-ow/2,ow,top+pw,bot); c.stroke(); c.restore();
-    // Runenband im Bogen
-    c.save(); c.fillStyle="rgba(242,193,78,"+(.55+.4*open)+")"; c.font="700 "+Math.round(pw*.62)+"px 'Noto Sans Runic','Segoe UI Historic',serif"; c.textAlign="center"; c.textBaseline="middle"; c.shadowColor="rgba(242,193,78,.8)"; c.shadowBlur=8; const rs="ᚷᛟᛏᛏᛖᚱᚹᚨᚲᚺᛏ"; for(let k=0;k<rs.length;k++){ const a=Math.PI+Math.PI*(k+.5)/rs.length, R=gw/2-pw*.5; c.save(); c.translate(cx+Math.cos(a)*R,top+gw/2+Math.sin(a)*R); c.rotate(a+Math.PI/2); c.fillText(rs[k],0,0); c.restore(); } c.restore();
-    // Boden
-    const fg=c.createLinearGradient(0,bot-6,0,H); fg.addColorStop(0,"rgba(255,225,150,"+(.15+.45*open)+")"); fg.addColorStop(.12,"#0b111b"); fg.addColorStop(1,"#05080d"); c.fillStyle=fg; c.fillRect(0,bot,W,H-bot);
-    // Nebel (hinten/vorne) und Blitze
-    for(const f of fog) if(!f.front) drawFog(f,t);
-    if(flIdx>=0 && t-FL[flIdx][0]<120){ const b=bolts[flIdx]; c.save(); c.globalAlpha=Math.min(1,fl*1.4); c.strokeStyle="#eaf4ff"; c.shadowColor="#7fd8ff"; c.shadowBlur=18; c.lineWidth=3; c.lineJoin="round"; c.beginPath(); b.pts.forEach((q,k)=>k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])); c.stroke(); c.lineWidth=1.6; for(const q of b.br){ c.beginPath(); q.forEach((r,k)=>k?c.lineTo(r[0],r[1]):c.moveTo(r[0],r[1])); c.stroke(); } c.restore(); }
-    for(const f of fog) if(f.front) drawFog(f,t);
-    if(fl>0){ c.fillStyle="rgba(200,225,255,"+(fl*.5)+")"; c.fillRect(0,0,W,H); }
-    // Donner: nur wenn der Ton schon freigegeben ist
-    if(flIdx>=0 && flIdx!==lastBoom && t-FL[flIdx][0]<60){ lastBoom=flIdx; try{ if(flIdx<2 && AC && AC.state==="running") sfx(flIdx===0?"boom":"big"); }catch(e){} }
-    // Ausblenden zur Titelseite in den letzten 0.4 s
-    if(t>DUR-400 && !el.classList.contains("out")) el.classList.add("out");
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  setTimeout(end,DUR+500);   // Notausgang, falls requestAnimationFrame pausiert (Tab im Hintergrund)
+// ---- Start (v57): zwei Sekunden Dunkelheit mit Fenrirs Auge, dann Gebrüll und Titel; Einladungslinks überspringen es ----
+(function introFenrir(){
+  const el=$("intro"), tt=$("ov-title"); let done=false, go=false; const t0=performance.now(), DUR=2700;
+  const logo=()=>{ if(go) return; go=true; tt.classList.remove("pre"); tt.classList.add("go"); setTimeout(()=>tt.classList.remove("go"),1400); };
+  const end=()=>{ if(done) return; done=true; mIntro=1; logo(); if(el) el.remove(); window.removeEventListener("keydown",end); };
+  if(!el||URLP.get("koop")||mReduced){ end(); tt.classList.remove("go"); return; }
+  mIntro=0; el.addEventListener("pointerdown",end); window.addEventListener("keydown",end);
+  (function step(){ if(done) return; const k=(performance.now()-t0)/DUR; mIntro=Math.min(1,k); if(k>.46&&!go){ mRoar=1; mFlash=1; ui("boom"); logo(); } if(k>.74){ end(); return; } requestAnimationFrame(step); })();
+  setTimeout(end,DUR+600);   // Notausgang, falls der Tab im Hintergrund liegt
 })();
 })();
 </script>

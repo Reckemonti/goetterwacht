@@ -1,8 +1,15 @@
 # Status
 
-Stand: 24.12.2026, Version 56
+Stand: 24.12.2026, Version 57
 
 ## Zuletzt geändert
+- Version 57 (Claude, Wunsch Nico: Menü komplett neu, Upgrades beieinander):
+  - **Titelbild und Start:** Fenrir verschlingt den Mond, die vier Götter stehen ihm auf der Klippe gegenüber (`renderMenu`, `menuScene`, `fenrirDraw`). Start: Auge im Dunkeln, Gebrüll, Schriftzug; antippen überspringt. Die Kamera fährt je nach Menü mit (`MCAMS`).
+  - **Götterschmiede:** alle Upgrades an einem Ort. 15 Runen im Kreis um den Gott (Runen), Heldengrad in der Mitte (Seelen), Vidar und der Pfad nach Niflheim. Antippen zeigt Wirkung und Preis, gekauft wird mit dem Knopf darunter. Ersetzt Runenschmiede und Heldenhalle.
+  - **Heldenwahl:** eine grosse Figur, wischen oder antippen. **Welten:** zwei Tore mit den echten Gegnern. Erfolge und Ruhmeshalle gehören zusammen.
+  - Eigene Schrift und Farben nur für Menüs (`.ov`, «Grenze Gotisch»); das Spielfeld ist unverändert.
+  - **Tempo:** Szene liegt im Zwischenspeicher, auf schwachen Geräten steht sie still (`mLite`). Simuliertes langsames Handy, Titel: Version 56 33 Bilder/s, Version 57 60 Bilder/s.
+  - Versionen 56 und 57 können nicht zusammen online spielen.
 - Version 56 (Claude, Wunsch Nico: alte Figuren weg, eigene Farben, lästiger Klang weg):
   - **Götterangriffe:** grosse bewegte Figuren (`godArt`, `drawGods`, `drawGodsAfter`). Donar schlägt aus den Wolken, Ulfr und Skadi springen herab, Hel steigt aus einem Tor. Zonen in eigener Farbe mit Runenring (`GODC`): Donar blau, Ulfr gold, Skadi eisweiss, Hel grün. Rot heisst nur noch Gefahr durch Gegner.
   - **Überall dieselben Figuren:** Heldenauswahl, Lobby und Halle zeigen `heroRig`, die alte Zeichnung `drawGod` ist entfernt. Vidar, Walküren, Hammer, Axt, Speer, Raben und Seelenfeuer neu gezeichnet.

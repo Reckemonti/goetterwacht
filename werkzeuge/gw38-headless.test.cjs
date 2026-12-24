@@ -37,7 +37,7 @@ test('Version 38 or later, Koop button is open in the main menu', () => {
   assert.match(html, /const GAME_VERSION = (3[89]|[4-9]\d);/);
   assert.match(html, /id="ver">Version (3[89]|[4-9]\d)<\/div>/);
   assert.match(html, /id="credit">Made by a Legend NMO<\/div>/);
-  assert.match(html, /<button class="btn big" id="btn-koop" type="button" title="[^"]*">Spiel starten · Koop<\/button>/);
+  assert.match(html, /<button class="btn big battle two" id="btn-koop" type="button" title="[^"]*">Gemeinsam <small>Koop bis 3 Spieler<\/small><\/button>/);
   assert.doesNotMatch(html, /id="btn-koop"[^>]*disabled/);
   assert.match(script, /\$\("btn-koop-local"\)\.addEventListener\("click", \(\)=>\{ koop=true; koopNet=false; openWorlds\(\); \}\);/);
   assert.match(html, /id="mates"/);

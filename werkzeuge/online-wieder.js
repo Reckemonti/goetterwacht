@@ -26,5 +26,5 @@ ok('host back at the broker', await until(h,()=>__gw.NET.peer && !__gw.NET.peer.
 ok('guest gets in', await until(g,()=>!document.getElementById('lobby-main').hidden,null,30000));
 await g.click('[data-lgod=skadi]'); await until(h,()=>__gw.NET.slots[1].god==='skadi'); await g.click('#btn-lobby-ready'); ok('host can start', await until(h,()=>!document.getElementById('btn-lobby-start').disabled,null,8000));
 await h.click('#btn-lobby-start'); ok('game runs for both', await until(g,()=>__gw.state==='play' && __gw.G && __gw.G.p2.god==='skadi',null,10000));
-console.log('errors',err); await b.close(); srv.close();
+console.log('errors',err); await b.close(); srv.close(); process.exit(0);
 })();

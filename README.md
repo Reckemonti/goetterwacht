@@ -11,12 +11,12 @@ Nordisches Wellen-Überlebensspiel im Browser. Eine einzige HTML-Datei, keine In
 - Wellen mit Fäulnis-Stufen, Elite-Gegnern, Wolfshorden, Bogenschützen, bis zu 5 Bossen gleichzeitig
 - 6 grosse Bosse (Hrungnir, Hrimfang, Surtrs Glut, Nidhögg, Modgud, Fafnir) und 9 Wächter-Typen
 - Ereignisse: Blutmond, Nebel; Schreine mit kurzen Segen
-- **Welten:** Start im Menü mit «Spiel starten · Solo» oder «Koop», dann Welt und Gott wählen, «Ragnarök starten». Midgard geht nach Welle 20 endlos weiter. **Niflheim** (Eiswelt) öffnet sich mit Welle 20 in Midgard: eigene Karte aus Eis und Schnee, Frostgegner und Eisgolems, Schneestürme statt Nebel, Treffer lassen dich frieren; Start wieder bei Welle 1, aber viel härter. Ein Platz mehr für Waffen und Gaben
-- Runenschmiede: 15 Upgrades mit 180 Stufen (ab Niflheim +10 Stufen pro Kraft-Upgrade, zusammen 300), 15 freischaltbare Fähigkeiten, danach Vidar als Verbündeter; dazu der **Pfad nach Niflheim** (Skilltree mit 10 Fähigkeiten für die Eiswelt)
+- **Welten:** Start im Menü mit «Kämpfen» oder «Gemeinsam», dann Welt und Gott wählen, «Ragnarök starten». Midgard geht nach Welle 20 endlos weiter. **Niflheim** (Eiswelt) öffnet sich mit Welle 20 in Midgard: eigene Karte aus Eis und Schnee, Frostgegner und Eisgolems, Schneestürme statt Nebel, Treffer lassen dich frieren; Start wieder bei Welle 1, aber viel härter. Ein Platz mehr für Waffen und Gaben
+- Götterschmiede: 15 Upgrades mit 180 Stufen (ab Niflheim +10 Stufen pro Kraft-Upgrade, zusammen 300), 15 freischaltbare Fähigkeiten, danach Vidar als Verbündeter; dazu der **Pfad nach Niflheim** (Skilltree mit 10 Fähigkeiten für die Eiswelt)
 - Gaben beim Stufenaufstieg: dazu Frostnova, Eiszapfenregen, Zähigkeit, Runenwissen, Scharfblick
-- **Heldenhalle** in der Ruhmeshalle: jeden Gott einzeln mit Seelen bis Stufe 10 leveln (mehr Leben, Schaden, Tempo und eine eigene Stärke); sichtbar mächtiger bei Stufe 1, 4, 7 und 10 (Goldbeschläge, Schulterpanzer und grössere Waffe, leuchtende Rune und Aura, göttliche Krone mit Funken)
+- **Götterschmiede** in der Ruhmeshalle: jeden Gott einzeln mit Seelen bis Stufe 10 leveln (mehr Leben, Schaden, Tempo und eine eigene Stärke); sichtbar mächtiger bei Stufe 1, 4, 7 und 10 (Goldbeschläge, Schulterpanzer und grössere Waffe, leuchtende Rune und Aura, göttliche Krone mit Funken)
 - **Runde fortsetzen:** Eine Solo-Runde wird laufend gespeichert. Nach der Heldenwahl fragt das Spiel «Fortfahren» oder «Neues Spiel».
-- **Runenschmiede pro Held:** Jeder Gott hat seine eigene Schmiede. Nach der Heldenwahl «Runenschmiede <Held>» oder gleich starten, im Koop für beide Spieler.
+- **Götterschmiede pro Held:** Jeder Gott hat seine eigene Schmiede. Nach der Heldenwahl «Götterschmiede <Held>» oder gleich starten, im Koop für beide Spieler.
 - **Spielstände:** Unter «Spielstand» gibt es drei Plätze (zum Beispiel für verschiedene Spieler), jeder lässt sich löschen (zweimal tippen).
 - **Gaben wählen:** Schalter im Spiel unten rechts über der Karte («Gaben: Kampf / Pause / Auto») mit drei Stellungen: «im Kampf wählen» (das Spiel läuft weiter, Knopf «✦ Gabe wählen», auch solo), «Spiel hält an» oder «automatisch» für alle, die nur kämpfen wollen. Ab Stufe 15 gibt es seltener neue Gaben, dafür je +3 % Schaden
 - **Online-Koop für 2 bis 3 Spieler:** «Koop» → «Online mit Link», Welt wählen, dann öffnet sich die **Lobby** mit dem Link. Dort sieht jeder alle Spieler, gibt seinen Namen ein, wählt einen freien Gott und tippt auf «Bereit»; der Gastgeber startet. Jeder kann frei laufen und wählt seine Gaben selbst. Schicksalswürfe, Pausen und Meldungen sehen alle, über die Todesmünze wird abgestimmt (Mehrheit, 15 Sekunden). Zahl und Stärke der Gegner richten sich nach der Spielerzahl. Wer die Verbindung verliert, kommt mit dem gleichen Link zurück.
@@ -48,6 +48,6 @@ Automatisch im Browser. **⬇ Spielstand speichern** lädt eine JSON-Datei herun
 | `STATUS.md` | Stand und Änderungen |
 | `PLAN.md` | Offene Aufgaben (GW-1 bis GW-8) und Routine-Entscheide |
 | `werkzeuge/gw34-headless.test.cjs` | Test Münzwurf und Credit (`node werkzeuge/gw34-headless.test.cjs`) |
-| `werkzeuge/gw37-headless.test.cjs` | Test Heldenhalle (`node werkzeuge/gw37-headless.test.cjs`) |
+| `werkzeuge/gw37-headless.test.cjs` | Test Götterschmiede (`node werkzeuge/gw37-headless.test.cjs`) |
 | `werkzeuge/gw38-headless.test.cjs` | Test Koop: Spielertausch, Kartenreihenfolge, Wiederbeleben, Leine, Gegner zu zweit, Solo unverändert, Spielstand (`node werkzeuge/gw38-headless.test.cjs`) |
 | `werkzeuge/gw36-headless.test.cjs` | Test Welten, Menü, Schmiede-Stufen, Pfad nach Niflheim, neue Gaben, Spielstand v34 (`node werkzeuge/gw36-headless.test.cjs`) |
