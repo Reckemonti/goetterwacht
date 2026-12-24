@@ -1,8 +1,16 @@
 # Status
 
-Stand: 23.12.2026, Version 54
+Stand: 24.12.2026, Version 55
 
 ## Zuletzt geändert
+- Version 55 (Claude mit drei Agents, Wunsch Nico: späte Wellen flüssiger, Umweg-Server prüfen):
+  - **Befund:** Gezeichnet und verschickt wurde schon nur das Blickfeld, gerechnet aber alle Gegner. Ruckeln bei Mitspielern kam von zu grossen Paketen (bis 10 KB, 20-mal pro Sekunde): Auf langsamer Leitung staute es sich, Gegner standen beim Gast 77 bis 95 % der Zeit still. Ein nachgebauter Umweg-Server allein bremste nicht. Der echte (ExpressTURN) ist nicht gemessen.
+  - **Gegner:** höchstens 260 / 320 / 380 gleichzeitig (1 / 2 / 3 Spieler, `CROWD`), schwache Geräte weniger; dafür zäher, etwas stärker und mit mehr Beute (`thick`, `TOUGH`). Unsichtbare Gegner nur jeder vierte Schritt (`farStep`).
+  - **Online:** gehende Gegner 5 statt 15 Bytes, Senderate 20 bis 5 pro Sekunde je nach Leitung (`s.div`), kurze Warteschlange. Lobby zeigt «direkt» oder «Umweg-Server» neben der Verzögerung.
+  - **Dazu:** Klänge entstehen im Hintergrund (Worker), Schriften halten den Start nicht mehr auf, zwei Gäste können nicht mehr am gleichen Gott hängen bleiben.
+  - Messung Welle 18, gebremst auf 1/6 (ohne Bildmalen, 3 Läufe): 17 → 43 Bilder/s, längstes Bild 250–400 → 67–83 ms. Online mit 1 Mbit/s (1 Lauf): Gegner stehen still 94–95 % → 2–3 %. Datenmenge je Gast 155 → 49 KB/s.
+  - Simulation (Wellen, 54 → 55): Donar 12.0 → 11.8, Skadi 13.2 → 13.0, Hel 11.3 → 12.0, zu dritt 14.3 → 12.6 (Ulfr nach der letzten Anpassung nicht mehr gelaufen).
+  - Versionen 54 und 55 können nicht zusammen online spielen.
 - Version 54 (Claude, Wunsch Nico: Töne und Musik besser):
   - **Klangwerkstatt:** 40 Töne und 13 Instrumente (Leier, Horn, Chor, Streicher, Flöte, Trommeln, Glocken ...) werden beim Laden in kleinen Häppchen berechnet (rund 1 s Rechenzeit am PC, keine Dateien) und danach nur abgespielt. Halle, Begrenzer gegen Übersteuern.
   - **Töne:** eigener Klang je Waffe und Gott, bis 4 Varianten je Ton, links/rechts und Entfernung hörbar, neu u. a. Tod von Gegnern, Schildblock, Bossgebrüll, Wolfsgeheul, Herzschlag bei wenig Leben, Knöpfe, Würfel, Münze.
@@ -110,6 +118,7 @@ Stand: 23.12.2026, Version 54
 - Version 38, Koop ohne Schmiede (2 Bots, je 2 Läufe, gleicher Gott zweimal): Donar Welle 11/9, Ulfr 11/11, Skadi 7/9; Solo im gleichen Lauf Ø 9.5 / 9.5 / 8.5. Zu zweit also etwa gleich schwer, die Bots helfen sich nur beim Wiederbeleben.
 
 ## Offen
+- Version 55 auf echten Handys prüfen: späte Wellen solo; online in der Lobby schauen, ob «direkt» oder «Umweg-Server» steht
 - Version 54 anhören (Kopfhörer und Handylautsprecher): Lautstärke, Töne, die nerven?
 - Version 53 mit echten Geräten zu dritt testen: WLAN, Mobilfunk (Umweg-Server), schwaches Handy. Bisher nur auf einem Rechner geprüft, auch mit echtem WebRTC.
 - Im claude.ai-Artifact geht Online-Koop vermutlich nicht (Netzwerksperre); der Link führt immer auf GitHub Pages

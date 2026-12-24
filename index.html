@@ -18,7 +18,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+Runic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+Runic&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: full-screen canvas game; HTML overlays (title, level-up cards, game over) float above it. Single dark look by design. */
 :root{
@@ -268,7 +268,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
   <div class="ov-in">
     <div class="runes" aria-hidden="true">ᚷᛟᛏᛏᛖᚱᚹᚨᚲᚺᛏ</div>
     <div class="logo">Götterwacht</div>
-    <div class="ver" id="ver">Version 54</div>
+    <div class="ver" id="ver">Version 55</div>
     <div class="hint" id="credit">Made by a Legend NMO</div>
     <div class="sub">Überlebe die Wellen. Erobere die Welten.</div>
     <div class="row"><button class="btn gold big" id="btn-solo" type="button">Spiel starten · Solo</button><button class="btn big" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät">Spiel starten · Koop</button></div>
@@ -1119,7 +1119,7 @@ meta.heroLv = cleanHeroes(meta.heroLv); meta.souls = Math.max(0, Math.floor(meta
    Alle Klänge werden beim Laden einmal berechnet (keine Dateien) und danach nur noch abgespielt. Das klingt voller als
    einzelne Oszillatoren und braucht im Kampf viel weniger Rechenleistung.
    Weg: Töne und Musik -> eigene Regler -> Begrenzer (nichts übersteuert) -> Lautsprecher. Bei grossen Schlägen weicht die Musik kurz zurück. */
-const ASR = 32000, MVOL = .45;
+/*WAV0*/ const ASR = 32000, MVOL = .45;
 let AC=null, master=null, SB=null, SR=null; const lastSfx={}, WAVB={}, WAVD={}; let voices=0, LIM=null;
 const mf = m => 440*Math.pow(2,(m-69)/12), nBuf = d => new Float32Array(Math.ceil(d*ASR)), rr=(a,b)=>a+Math.random()*(b-a);
 // ---- Bausteine: Rauschen durch ein Filter, Ton mit fallender Höhe, klingender Körper, Stimme
@@ -1202,7 +1202,12 @@ const INST = {
 };
 const AJOBS = [...Object.keys(SFXD).flatMap(k=>Array.from({length:SFXD[k].n},(_,i)=>["s",k,i])), ...Object.keys(INST).flatMap(k=>INST[k].r.map((_,i)=>["i",k,i]))];
 function wavMake([t,k,i]){ const id=t+k+i; if(WAVD[id]) return WAVD[id]; if(t==="s"){ const b=nBuf(SFXD[k].d); SFXD[k].f(b); return WAVD[id]={ b:nrm(b,.95), f:0 }; } return WAVD[id]=INST[k].f(mf(INST[k].r[i])); }
-function wavBuf(t,k,i){ const id=t+k+i; if(WAVB[id]) return WAVB[id]; const w=wavMake([t,k,i]), B=AC.createBuffer(1,w.b.length,ASR); B.copyToChannel? B.copyToChannel(w.b,0) : B.getChannelData(0).set(w.b); w.b=null; return WAVB[id]=B; }
+/*WAV1*/
+let WRK=null;   // rechnet die Klänge im Hintergrund, das Spiel merkt nichts davon
+function wavBuf(t,k,i){ const id=t+k+i; if(WAVB[id]) return WAVB[id]; if(WRK && !WAVD[id]) return null; const w=wavMake([t,k,i]), B=AC.createBuffer(1,w.b.length,ASR); B.copyToChannel? B.copyToChannel(w.b,0) : B.getChannelData(0).set(w.b); w.b=null; return WAVB[id]=B; }
+function wavWorker(){ try{ const a="/*WAV"+"0*/", b="/*WAV"+"1*/", s=[...document.scripts].map(x=>x.textContent).find(x=>x.includes(a)&&x.includes(b)); if(!s || !window.Worker) return wavQueue();
+    const url=URL.createObjectURL(new Blob(["const TAU=Math.PI*2;"+s.slice(s.indexOf(a),s.indexOf(b))+";for(const j of AJOBS){ const w=wavMake(j); postMessage([j.join(''),w.b,w.f],[w.b.buffer]); } postMessage(0);"],{type:"text/javascript"})), W=new Worker(url);
+    const end=()=>{ WRK=null; W.terminate(); URL.revokeObjectURL(url); }; WRK=W; W.onmessage=e=>{ if(!e.data){ end(); return; } const [id,b,f]=e.data; if(!WAVD[id]) WAVD[id]={b,f}; }; W.onerror=()=>{ end(); wavQueue(); }; }catch(e){ WRK=null; wavQueue(); } }
 function wavQueue(){ let i=0; const idle=window.requestIdleCallback||(f=>setTimeout(f,16)), go=()=>{ const t0=performance.now(); while(i<AJOBS.length && performance.now()-t0<7) wavMake(AJOBS[i++]); if(i<AJOBS.length) setTimeout(()=>idle(go),4); }; setTimeout(go,300); }   // häppchenweise, damit nichts stockt
 /* ---- Mischpult */
 function audioGraph(){
@@ -1226,7 +1231,7 @@ function ui(name,x,y){ // nur auf diesem Gerät
   let v=1, pan=0; if(x!=null && G && !D.all){ const m=meP(), h=Math.max(300,VW/2/(ZOOM*CZ)), dx=x-m.x, d=Math.hypot(dx,y-m.y); v=d<h?1:1-(d-h)/(h*1.1); if(v<.06) return; pan=clamp(dx/h,-1,1)*.65; }
   if(voices>26 && !D.all && D.v<.3) return; lastSfx[name]=now;
   let rate=rr(.94,1.06); if(name==="pick"){ pickN=now-last<.8?Math.min(pickN+1,DOR.length-1):0; rate=Math.pow(2,(DOR[pickN]-5)/12); } else if(D.n===1) rate=1;
-  if(D.big) duck(D.d); voices++; const s=play(wavBuf("s",name,Math.random()*D.n|0),now,rate,D.v*v,pan,D.w,SB); s.onended=()=>{ voices--; }; }
+  const wb=wavBuf("s",name,Math.random()*D.n|0); if(!wb) return; if(D.big) duck(D.d); voices++; const s=play(wb,now,rate,D.v*v,pan,D.w,SB); s.onended=()=>{ voices--; }; }
 function duck(d){ if(!MUS.dk) return; const g=MUS.dk.gain, t=AC.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.45,t,.03); g.setTargetAtTime(1,t+Math.min(.9,d*.35),.5); }
 /* ---------------- Musik: nordische Stücke in d-Moll, mit mehreren Teilen; im Kampf wächst das Orchester mit der Gefahr ---------------- */
 const MUS = { theme:null, gains:{}, bus:null, dk:null, next:0, step:0, timer:null, heat:0 };
@@ -1257,7 +1262,7 @@ function musTick(){ if(!AC || !MUS.theme || AC.state!=="running") return; const 
   while(MUS.next<now+.35){ if(MUS.step%8===0) MUS.heat+=(musHeat()-MUS.heat)*.5; playStep(MUS.theme,MUS.step,MUS.next); MUS.next+=60/THEMES[MUS.theme].bpm/4; MUS.step++; } }
 function musHeat(){ if(!G) return 0; const m=meP(); let n=0; for(const e of E) if(e.on && Math.abs(e.x-m.x)<420 && Math.abs(e.y-m.y)<320) n++; const b=G.boss&&G.boss.on&&G.boss.maxHp? (1-G.boss.hp/G.boss.maxHp)*.6 : 0; return clamp(n/70+tierOf(G.wave)*.12+b+(m.hp<m.maxHp*.3?.25:0),0,1); }
 // Note spielen: passender Grundton, Dauertöne mit weichem Anfang und Ende
-function note(out,k,t,m,len,vol,o={}){ const I=INST[k]; let i=0; for(let j=1;j<I.r.length;j++) if(Math.abs(I.r[j]-m)<Math.abs(I.r[i]-m)) i=j; const B=wavBuf("i",k,i), w=WAVD["i"+k+i], s=AC.createBufferSource(), g=AC.createGain(), T1=t+rr(0,.008); vol*=MIX[k]; s.buffer=B; s.playbackRate.value=mf(m)/w.f; let n=s;
+function note(out,k,t,m,len,vol,o={}){ const I=INST[k]; let i=0; for(let j=1;j<I.r.length;j++) if(Math.abs(I.r[j]-m)<Math.abs(I.r[i]-m)) i=j; const B=wavBuf("i",k,i); if(!B) return; const w=WAVD["i"+k+i], s=AC.createBufferSource(), g=AC.createGain(), T1=t+rr(0,.008); vol*=MIX[k]; s.buffer=B; s.playbackRate.value=mf(m)/w.f; let n=s;
   if(o.lp){ const f=AC.createBiquadFilter(); f.type="lowpass"; f.Q.value=.7; f.frequency.setValueAtTime(o.lp*.35,T1); f.frequency.linearRampToValueAtTime(o.lp,T1+(o.fa||.09)); f.frequency.linearRampToValueAtTime(o.lp*.6,T1+len); s.connect(f); n=f; }
   n.connect(g); let q=g; if(o.pan && AC.createStereoPanner){ const p=AC.createStereoPanner(); p.pan.value=o.pan; g.connect(p); q=p; } q.connect(out);
   if(I.L){ s.loop=true; const a=Math.min(o.a||.05,len*.6), r=o.r||.18; g.gain.setValueAtTime(0,T1); g.gain.linearRampToValueAtTime(vol,T1+a); g.gain.setValueAtTime(vol,T1+Math.max(a,len)); g.gain.setTargetAtTime(0,T1+Math.max(a,len),r/3); s.start(T1,rr(0,1.8)); s.stop(T1+Math.max(a,len)+r*2); } else { g.gain.value=vol*rr(.9,1.05); s.start(T1); } }
@@ -1308,10 +1313,10 @@ function sting(k){ if(!AC||!meta.sound) return; const t=AC.currentTime+.02, N=(i
   if(k==="fall"){ [[0,69,.7],[.7,65,.7],[1.4,64,.7],[2.1,62,2]].forEach(([a,m,l])=>{ N("horn",a,m,l,.17,{a:.08,r:.6,lp:1100}); N("choir",a,m-12,l,.12,{a:.1,r:.7}); }); dr(SB,"taiko",t,.6,54); dr(SB,"taiko",t+2.1,.6,52); } }
 function netSnd(n){ const k=String(n[0]); if(k[0]==="!") sting(k.slice(1)); else if(k==="?boss") setMusic("boss",1); else if(k==="?battle") setMusic("battle",2.6); else if(Object.prototype.hasOwnProperty.call(SFXD,k)) ui(k,n[1],n[2]); }   // Ton vom Gastgeber
 async function renderAudio(what, name, sec, heat=.5, skip=0){ // nur zum Prüfen und Vorhören: rechnet Musik oder Ton ohne Lautsprecher
-  const kl=LIM, keep=[AC,master,SB,SR,{...MUS}], O=new OfflineAudioContext(2,sec*44100|0,44100); AC=O; try{ audioGraph(); musInit(); if(what==="music"){ MUS.gains[name].gain.value=THEMES[name].vol; MUS.heat=heat; const sd=60/THEMES[name].bpm/4; for(let i=0;i*sd<sec;i++) playStep(name,i+skip*16,i*sd+.02); }
+  while(WRK) await new Promise(r=>setTimeout(r,50)); const kl=LIM, keep=[AC,master,SB,SR,{...MUS}], O=new OfflineAudioContext(2,sec*44100|0,44100); AC=O; try{ audioGraph(); musInit(); if(what==="music"){ MUS.gains[name].gain.value=THEMES[name].vol; MUS.heat=heat; const sd=60/THEMES[name].bpm/4; for(let i=0;i*sd<sec;i++) playStep(name,i+skip*16,i*sd+.02); }
     else if(what==="sting") sting(name); else { const D=SFXD[name]; for(let i=0;i<D.n;i++) play(wavBuf("s",name,i),.05+i*sec/D.n,1,D.v,0,D.w,SB); } const P=O.startRendering(); [AC,master,SB,SR]=keep; Object.assign(MUS,keep[4]); return await P; } finally{ LIM=kl; [AC,master,SB,SR]=keep; Object.assign(MUS,keep[4]); } }
 function sfxCall(k){ if(NET.host && NET.inRound && NET.snd.length<14) NET.snd.push(["!"+k]); sting(k); }
-wavQueue();
+wavWorker();
 
 /* ---------------- pools ---------------- */
 const MAXE=650, MAXP=420, MAXEP=220, MAXG=520, MAXPT=2600, MAXT=90;
@@ -1552,17 +1557,17 @@ function kill(e){
   if(e.boss){ bossDown(e); return; }
   dropGem(e.x,e.y,e.xp); sfx(e.elite||e.big?"crash":"kill",e.x,e.y);
   if(G.god==="skadi" && (e.frozen>0 || (e.slow>0 && Math.random()<.3)) && SHATTER<3) iceShatter(e);
-  if(G.god==="hel") harvest(e);
+  const wt=e.wt||1, nk=Math.floor(wt+Math.random()); if(G.god==="hel") for(let i=0;i<nk;i++) harvest(e);
   if(G.world==="eis" && G.ice.splitter && Math.random()<.15){ const d=2.5*G.dmgMul*hpMul(G.wave), a0=Math.random()*TAU; for(let i=0;i<3;i++){ const a=a0+i/3*TAU; shoot("shard",e.x,e.y,Math.cos(a)*480,Math.sin(a)*480,6,d,2,.5); } }
   if(Math.random()<.35){ particle(e.x,e.y-6,rnd(-8,8),-rnd(50,90),rnd(.7,1.1),3.5,PIDX.frost); }
   if(e.elite){ effects.push({k:"ring",x:e.x,y:e.y,r:e.r*3,l:.35,m:.35,c:"rgba(242,193,78,"}); burst(e.x,e.y,30,PIDX.gold,240,.6,4); kick=Math.max(kick,.2); }
   const lk=1+(G.luck||0)*.04;
-  if(Math.random()<.004*lk) dropItem(e.x,e.y,"meat");
-  const cn = e.elite? (Math.random()<.5?1:0)*(G.sk.andvari?2:1) : Math.random()<(.0015+G.wave*.0001)*lk*(G.event==="blutmond"?2:1) ? 1 : 0; for(let i=0;i<cn;i++) dropItem(e.x+rnd(-14,14),e.y+rnd(-14,14),"coin");
-  if(Math.random()<.0025) dropItem(e.x,e.y,"magnet");
-  if(G.god==="ulfr"){ G.healAcc += .4+.08*(G.hl||0); }
-  G.healAcc += G.fate.steal;
-  if(G.god==="ulfr"){ G.kt.push(T); while(G.kt.length && T-G.kt[0]>1) G.kt.shift(); if(G.kt.length>=6 && G.frenzyT<=0){ G.frenzyT=4; ownBanner("Blutrausch","Mehrfach-Kill"); G.kt.length=0; } else if(G.kt.length>=6) G.frenzyT=Math.max(G.frenzyT,4); }
+  if(Math.random()<.004*lk*wt) dropItem(e.x,e.y,"meat");
+  const cn = e.elite? (Math.random()<.5?1:0)*(G.sk.andvari?2:1) : Math.random()<(.0015+G.wave*.0001)*lk*wt*(G.event==="blutmond"?2:1) ? 1 : 0; for(let i=0;i<cn;i++) dropItem(e.x+rnd(-14,14),e.y+rnd(-14,14),"coin");
+  if(Math.random()<.0025*wt) dropItem(e.x,e.y,"magnet");
+  if(G.god==="ulfr"){ G.healAcc += (.4+.08*(G.hl||0))*wt; }
+  G.healAcc += G.fate.steal*wt;
+  if(G.god==="ulfr"){ for(let i=0;i<nk;i++) G.kt.push(T); while(G.kt.length && T-G.kt[0]>1) G.kt.shift(); if(G.kt.length>=6 && G.frenzyT<=0){ G.frenzyT=4; ownBanner("Blutrausch","Mehrfach-Kill"); G.kt.length=0; } else if(G.kt.length>=6) G.frenzyT=Math.max(G.frenzyT,4); }
 }
 const SOUL_N = 10, riseMax = ()=> 3+Math.floor((G.hl||0)/3);   // Hel: so viele Seelen bis zur Entfesselung; so viele Auferstandene gleichzeitig
 function harvest(e){ // Hel erntet die Seele eines Gefallenen; manche stehen als Skelett für sie auf
@@ -1898,7 +1903,7 @@ function spawnEnemy(kind, x, y, opts){
     const t=ETYPES[kind]||ETYPES.draugr, w=G.wave, hm=hpMul(w);
     e.gn=((e.gn|0)+1)&255; e.sw=0;
     Object.assign(e,{ on:true, kind, x, y, r:t.r, hp:t.hp*hm, maxHp:t.hp*hm, sp:t.sp*(1+Math.min(.35,(w-1)*.015))*rnd(.92,1.08), dmg:t.dmg*dmgMulE(w), xp:t.xp, kbm:t.kb,
-      kx:0, ky:0, fl:0, slow:0, frozen:0, stun:0, mark:0, enr:false, dashSp:0, dashT:0, mcd:rnd(0,.6), tHam:0, tAxe:0, tVal:0, boss:false, elite:false, face:1, atk:rnd(1,3), st:"walk", stT:0, ranged:!!t.ranged, scale:t.r/14, bob:Math.random()*TAU, tier:tierOf(w), vh:0, ice:false });
+      kx:0, ky:0, fl:0, slow:0, frozen:0, stun:0, mark:0, enr:false, dashSp:0, dashT:0, mcd:rnd(0,.6), tHam:0, tAxe:0, tVal:0, boss:false, elite:false, face:1, atk:rnd(1,3), st:"walk", stT:0, ranged:!!t.ranged, scale:t.r/14, bob:Math.random()*TAU, tier:tierOf(w), vh:0, ice:false, wt:1 });
     if(opts) Object.assign(e,opts);
     if(G.world==="eis"){ e.ice=true; e.hp*=ICE_HP; e.maxHp*=ICE_HP; e.dmg*=ICE_DMG; }
     if(G.coop){ const m=e.boss?coopF().boss:coopF().hp; e.hp*=m; e.maxHp*=m; }
@@ -1920,20 +1925,22 @@ function pickKind(w){
   if(w>=2 && r<.42) return "wolf";
   return "draugr";
 }
+const CROWD = { 1:260, 2:320, 3:380 }, TOUGH = .85;   // Grenze je Spielerzahl; f-mal weniger Gegner haben f^TOUGH-mal so viel Leben, etwas mehr Schaden und f-mal so viel Beute
+function thick(e,f){ if(!e || f<=1) return e; const h=Math.pow(f,TOUGH); e.hp*=h; e.maxHp*=h; e.dmg*=Math.pow(f,.4); e.xp*=f; e.wt=f; return e; }
 function spawner(dt){
   spawnAt = freeCoop()? spawnC() : null;
   if(G.phase==="break") return;
   const w=G.wave, alive=E.reduce((n,e)=>n+(e.on?1:0),0);
   const late=Math.max(0,w-4);
-  const cap = Math.min((30 + w*20 + late*14)*coopF().cap, 620) * (G.phase==="boss"?.7:1) * (BOT.on?1:(.55+.45*QUAL));
-  const rate = (6 + w*2.6 + late*1.8) * (G.phase==="boss"?.6:1) * coopF().rate;
+  const want = Math.min((30 + w*20 + late*14)*coopF().cap, 620), lim = Math.min(want, CROWD[activeN()]*(BOT.on?1:.4+.6*QUAL)), thin = want/lim, cap = lim * (G.phase==="boss"?.7:1);
+  const rate = (6 + w*2.6 + late*1.8) * (G.phase==="boss"?.6:1) * coopF().rate / thin;
   G.spawnAcc += rate*dt;
-  while(G.spawnAcc>=1){ G.spawnAcc-=1; if(alive>=cap) { G.spawnAcc=0; break; } const [x,y]=spawnRing(); const e=spawnEnemy(pickKind(w),x,y); if(e && !BOT.on && QUAL<1){ const f=1/(.55+.45*QUAL); e.hp*=f; e.maxHp*=f; e.xp*=f; }
+  while(G.spawnAcc>=1){ G.spawnAcc-=1; if(alive>=cap) { G.spawnAcc=0; break; } const [x,y]=spawnRing(); const e=thick(spawnEnemy(pickKind(w),x,y),thin);
     if(e && G.event==="blutmond"){ e.sp*=1.25; }
     if(e && w>=5 && Math.random()<.004+w*.004){ e.elite=true; e.hp*=4; e.maxHp*=4; e.r*=1.4; e.scale*=1.4; e.xp*=8; e.dmg*=1.5; e.kbm*=.4; } }
   // wolf horde storms in from one side, mid-wave from wave 4
-  if(w>=5 && G.phase==="fight" && !G.hordeDone && G.waveT<waveLen(w)*.5){ G.hordeDone=true; const a=Math.random()*TAU, R=Math.hypot(VW,VH)/2/(ZOOM*CZ)+40, n=20+w*5;
-    for(let i=0;i<n;i++){ const b=a+rnd(-.5,.5), r=R+rnd(0,160); spawnEnemy("wolf", clamp(SPC().x+Math.cos(b)*r,-WORLD,WORLD), clamp(SPC().y+Math.sin(b)*r,-WORLD,WORLD), {sp:ETYPES.wolf.sp*1.25}); }
+  if(w>=5 && G.phase==="fight" && !G.hordeDone && G.waveT<waveLen(w)*.5){ G.hordeDone=true; const a=Math.random()*TAU, R=Math.hypot(VW,VH)/2/(ZOOM*CZ)+40, n=Math.round((20+w*5)/thin);
+    for(let i=0;i<n;i++){ const b=a+rnd(-.5,.5), r=R+rnd(0,160); thick(spawnEnemy("wolf", clamp(SPC().x+Math.cos(b)*r,-WORLD,WORLD), clamp(SPC().y+Math.sin(b)*r,-WORLD,WORLD), {sp:ETYPES.wolf.sp*1.25}),thin); }
     banner(G.world==="eis"?"Ein Rudel Frostwölfe naht":"Eine Wolfshorde naht","Sie kommen von einer Seite"); sfx("howl"); }
   // occasional encirclement
   if(w>=3 && Math.random()<dt*(.02+w*.004) && alive<cap*.9){ const n=14+w*3, R=360; for(let i=0;i<n;i++){ const a=i/n*TAU; spawnEnemy(w>=6&&i%2?"wolf":"draugr", clamp(SPC().x+Math.cos(a)*R,-WORLD,WORLD), clamp(SPC().y+Math.sin(a)*R,-WORLD,WORLD)); } banner(null,"Sie kreisen dich ein"); }
@@ -2028,8 +2035,17 @@ function enemyAttack(e,dt){
 }
 function eshoot(x,y,vx,vy,r,dmg,kind){ if(kind==="arrow"||kind==="frost"){ let n=0; for(const p of EP) if(p.on) n++; if(n>=Math.min(48,16+G.wave*2.2)) return; dmg*=.8; } for(const p of EP){ if(p.on) continue; p.on=true; p.gn=((p.gn|0)+1)&255; p.x=x; p.y=y; p.vx=vx; p.vy=vy; p.r=r; p.dmg=dmg; p.kind=kind; p.l=4; return; } }
 
+let LODN=0;
+function viewFar(){ // ab hier sieht den Gegner sicher niemand: allein das eigene Bild, zu mehreren der grösste Umkreis (der nächste Spieler ist ja das Ziel)
+  let w=VW/2/(ZOOM*CZ), h=VH/2/(ZOOM*CZ); if(!G.coop) return [w+130,h+130,0,Math.hypot(w,h)]; let r=Math.hypot(w,h); if(NET.host) for(const s of NET.rs) if(s.in) r=Math.max(r,Math.hypot(s.in.hw,s.in.hh)); return [0,0,(r+110)*(r+110),r]; }
+function farStep(e,dt){ // unsichtbar: nur näher kommen, ohne Angriff und Gedränge
+  if(e.fl>0) e.fl-=dt; if(e.slow>0) e.slow-=dt; if(e.sw>0) e.sw-=dt; if(e.mark>0) e.mark-=dt; if(e.mcd>0) e.mcd-=dt; let sp=e.sp*(e.slow>0?.62:1); if(e.stun>0){ e.stun-=dt; sp=0; } if(e.frozen>0){ e.frozen-=dt; sp=0; }
+  const dx=G.x-e.x, dy=G.y-e.y, d=Math.hypot(dx,dy)||1; e.mv=sp>0; e.x=clamp(e.x+(dx/d*sp+e.kx)*dt,-WORLD,WORLD); e.y=clamp(e.y+(dy/d*sp+e.ky)*dt,-WORLD,WORLD); const q=Math.pow(.004,dt); e.kx*=q; e.ky*=q; if(Math.abs(dx)>.15*d) e.face=dx>0?1:-1; e.bob+=dt*(6+sp*.04);
+  return d; }
 function enemiesUpdate(dt){
+  const [fx,fy,far2,vr]=viewFar(), back=Math.max(1050,vr+320), turn=LODN++;
   for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on) continue; if(G.coop && e.tg!==G.pid) continue;
+    if(!e.boss && e.st==="walk" && (far2? (e.x-G.x)**2+(e.y-G.y)**2>far2 : Math.abs(e.x-G.x)>fx || Math.abs(e.y-G.y)>fy)){ if((i+Math.floor(turn/(G.coop?G.np:1)))&3) continue; if(farStep(e,dt*4)>back){ const [x,y]=spawnRing(freeCoop()?{x:G.x,y:G.y}:null); e.x=x; e.y=y; } continue; }
     if(e.fl>0) e.fl-=dt; if(e.slow>0) e.slow-=dt; if(e.sw>0) e.sw-=dt;
     if(e.mark>0) e.mark-=dt;
     if(e.stun>0){ e.stun-=dt; e.x+=e.kx*dt; e.y+=e.ky*dt; e.kx*=.85; e.ky*=.85; continue; }
@@ -2055,7 +2071,7 @@ function enemiesUpdate(dt){
     // contact
     const cr=e.r+G.r-4; if(e.boss && d<cr){ hitPlayer(e.dmg*(e.big?.4:.55),"contact:"+e.kind); const px=G.x-e.x, py=G.y-e.y, pd=Math.hypot(px,py)||1, pu=cr-pd+10; const ox=G.x, oy=G.y; G.x=clamp(G.x+px/pd*pu,-WORLD+20,WORLD-20); G.y=clamp(G.y+py/pd*pu,-WORLD+20,WORLD-20); G.psx=(G.psx||0)+G.x-ox; G.psy=(G.psy||0)+G.y-oy; }
     // despawn far stragglers (respawn nearer)
-    if(!e.boss && d>1500){ const [x,y]=spawnRing(freeCoop()?{x:G.x,y:G.y}:null); e.x=x; e.y=y; }
+    if(!e.boss && d>back){ const [x,y]=spawnRing(freeCoop()?{x:G.x,y:G.y}:null); e.x=x; e.y=y; }
   }
   for(const p of EP){ if(!p.on) continue; if(!G.coop || G.pid===0){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.l-=dt; if(p.l<=0){p.on=false; continue;}
     if(p.kind!=="arrow" && Math.random()<.4) particle(p.x,p.y,0,0,.25,3,p.kind==="fire"?PIDX.fire:PIDX.frost); }
@@ -2459,7 +2475,7 @@ function render(dt){
   const sx = shake>0.3? rnd(-shake,shake):0, sy = shake>0.3? rnd(-shake,shake):0;
   kick*=Math.pow(.02,dt); const Z=ZOOM*CZ*(1+kick*.06);
   const hw=VW/2/Z, hh=VH/2/Z, x0=camX-hw-80, x1=camX+hw+80, y0=camY-hh-80, y1=camY+hh+80;
-  c.setTransform(DPR*Z,0,0,DPR*Z, DPR*(VW/2 + sx - camX*Z), DPR*(VH/2 + sy - camY*Z));
+  const KZ=DPR*Z, KX=DPR*(VW/2 + sx - camX*Z), KY=DPR*(VH/2 + sy - camY*Z); c.setTransform(KZ,0,0,KZ,KX,KY);
   if(ANIMQ.length && !BOT.on){ const q=ANIMQ.shift(); q.length>3? heroAnim(q[0],q[1],q[2]) : anim(q[0],q[1],q[2]); }
   // ground
   if(!groundPattern) groundPattern=c.createPattern(TILE,"repeat"); if(G.world==="eis" && !icePattern) icePattern=c.createPattern(ICE_TILE,"repeat");
@@ -2511,17 +2527,17 @@ function render(dt){
   for(const h of ghosts){ if(h.x<x0||h.x>x1||h.y<y0||h.y>y1) continue; const A=anim(h.kind,h.tier,h.ice), q=1-h.t/h.m, D=h.s*47.6*1.72, fl=1-(1-q)*(1-q);
     c.save(); c.translate(h.x,h.y+6*fl); if(h.face<0) c.scale(-1,1); c.rotate(-fl*1.25); c.scale(1,1-.25*q); c.globalAlpha=Math.min(1,(1-q)*1.6); blit(c,A,A.img,h.fr,0,D); if(q<.35){ c.globalAlpha=(1-q/.35)*.9; blit(c,A,A.flash,h.fr,0,D); } c.restore(); } c.globalAlpha=1;
   // enemies
+  let moved=false; const base=()=>{ if(moved){ c.setTransform(KZ,0,0,KZ,KX,KY); moved=false; } };
   for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on||e.x<x0||e.x>x1||e.y<y0||e.y>y1) continue;
     const A=anim(e.kind,e.tier||0,e.ice), fx=eFrame(e), s=e.scale*28*1.7*(1+(e.tier||0)*.05), D=s*1.72;
-    if(e.boss){ c.globalCompositeOperation="lighter"; c.globalAlpha=.6+.2*Math.sin(T*6); c.drawImage(e.kind==="surt"?GLOW.fire:e.big?GLOW.frost:GLOW.gold,e.x-s*.9,e.y-s*.9,s*1.8,s*1.8); c.globalAlpha=1; c.globalCompositeOperation="source-over"; }
+    if(e.boss){ base(); c.globalCompositeOperation="lighter"; c.globalAlpha=.6+.2*Math.sin(T*6); c.drawImage(e.kind==="surt"?GLOW.fire:e.big?GLOW.frost:GLOW.gold,e.x-s*.9,e.y-s*.9,s*1.8,s*1.8); c.globalAlpha=1; c.globalCompositeOperation="source-over"; }
     if(e.kind==="geist"){ c.globalCompositeOperation="lighter"; }
-    c.save(); c.translate(e.x,e.y); if(e.face<0) c.scale(-1,1); if(e.fl>0){ const q=e.fl/.09; c.scale(1+q*.16,1-q*.1); }
+    { const q=e.fl>0?e.fl/.09:0; c.setTransform(KZ*(e.face<0?-1:1)*(1+q*.16),0,0,KZ*(1-q*.1),KX+KZ*e.x,KY+KZ*e.y); moved=true; }
     blit(c,A,A.img,fx,0,D); if(e.fl>0){ c.globalAlpha=e.big?.35:.65; blit(c,A,A.flash,fx,0,D); c.globalAlpha=1; }
     if(e.frozen>0){ c.globalAlpha=.5; blit(c,A,A.flash,fx,0,D); c.globalCompositeOperation="lighter"; c.globalAlpha=.6; c.drawImage(GLOW.frost,-s*.6,-s*.6,s*1.2,s*1.2); c.globalCompositeOperation="source-over"; c.globalAlpha=1; }
-    c.restore();
     if(e.kind==="geist") c.globalCompositeOperation="source-over";
-    if(e.slow>0 && !e.big){ c.fillStyle="rgba(140,220,255,.25)"; c.beginPath(); c.arc(e.x,e.y,e.r+3,0,TAU); c.fill(); }
-    if(e.elite){ c.strokeStyle="rgba(242,193,78,.85)"; c.lineWidth=2; c.beginPath(); c.arc(e.x,e.y+e.r*.6,e.r*1.1,0,TAU); c.stroke(); } }
+    if(e.slow>0 && !e.big){ base(); c.fillStyle="rgba(140,220,255,.25)"; c.beginPath(); c.arc(e.x,e.y,e.r+3,0,TAU); c.fill(); }
+    if(e.elite){ base(); c.strokeStyle="rgba(242,193,78,.85)"; c.lineWidth=2; c.beginPath(); c.arc(e.x,e.y+e.r*.6,e.r*1.1,0,TAU); c.stroke(); } } base();
   // Spieler: zuerst die anderen, zuletzt die eigene Figur
   if(G.coop){ const was=G.pid, own=netCoop()?localPid():0; for(let k=0;k<G.np;k++) if(k!==own){ toP(k); if(!G.gone) drawPlayer(c); } toP(own); if(!G.gone) drawPlayer(c); toP(was); } else drawPlayer(c);
   // valkyries
@@ -3073,7 +3089,7 @@ async function initShared(){
      der verlorene Pakete überspringt, statt alles aufzuhalten. Der Gast zeigt es leicht verzögert und fliessend an.
    - Einmaliges (Effekte, Beute, Meldungen, Karten, Abstimmungen) kommt über den sicheren Kanal.
    Verbindung: PeerJS (WebRTC, Gerät zu Gerät). Mit ?netz=lokal läuft es über BroadcastChannel (Tests). */
-const NET = { on:false, host:false, guest:false, me:0, conn:null, peer:null, code:"", world:null, slots:[], rs:[], names:[], round:0, inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, buf:[], seen:0, lob_t:0 };
+const NET = { on:false, host:false, guest:false, me:0, conn:null, peer:null, code:"", world:null, slots:[], rs:[], names:[], round:0, inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, buf:[], seen:0, lob_t:0 };
 const PEER_JS = "https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js";
 const URLP = new URLSearchParams(location.search), NET_LOCAL = URLP.get("netz")==="lokal";
 const GLOWN = new Map(Object.entries(GLOW).map(([k,v])=>[v,k]));
@@ -3088,8 +3104,10 @@ function loadPeer(){ return window.Peer ? Promise.resolve() : new Promise((ok,no
 // ---- Leitung: send = sicher und der Reihe nach, fast = schnell, darf verloren gehen
 function wrapPeer(c){ let fc=null; const w={ onData:null, onFast:null, onClose:null,
     send:o=>{ try{ if(c.open) c.send(o); }catch(e){} },
-    fast:b=>{ try{ if(fc && fc.readyState==="open" && b.byteLength<15000){ if(fc.bufferedAmount<60000) fc.send(b); } else if(c.open && (!c.dataChannel || c.dataChannel.bufferedAmount<1e5)) c.send({t:"f",b}); }catch(e){} },
-    get quick(){ return !!fc && fc.readyState==="open"; }, close:()=>{ try{ c.close(); }catch(e){} } };
+    full:()=>{ try{ return fc && fc.readyState==="open" ? fc.bufferedAmount>1200 : !!c.dataChannel && c.dataChannel.bufferedAmount>8000; }catch(e){ return false; } },   // es liegt noch Altes in der Schlange
+    fast:b=>{ try{ if(fc && fc.readyState==="open" && b.byteLength<15000){ if(fc.bufferedAmount<5000) fc.send(b); } else if(c.open && (!c.dataChannel || c.dataChannel.bufferedAmount<2e4)) c.send({t:"f",b}); }catch(e){} },
+    get quick(){ return !!fc && fc.readyState==="open"; }, close:()=>{ try{ c.close(); }catch(e){} },
+    via:async()=>{ try{ const S=await c.peerConnection.getStats(); let t=null; S.forEach(x=>{ if(x.type==="transport"&&x.selectedCandidatePairId) t=S.get(x.selectedCandidatePairId); }); if(!t) S.forEach(x=>{ if(x.type==="candidate-pair"&&x.nominated&&x.state==="succeeded") t=x; }); if(!t) return ""; const a=S.get(t.localCandidateId), b=S.get(t.remoteCandidateId); return (a&&a.candidateType==="relay")||(b&&b.candidateType==="relay")?"u":"d"; }catch(e){ return ""; } } };
   try{ const d=c.peerConnection.createDataChannel("gw-fast",{ negotiated:true, id:77, ordered:false, maxRetransmits:0 }); d.binaryType="arraybuffer"; d.onmessage=e=>w.onFast&&w.onFast(e.data); fc=d; }catch(e){}
   c.on("data", d=>w.onData&&w.onData(d)); c.on("close", ()=>w.onClose&&w.onClose()); c.on("error", ()=>w.onClose&&w.onClose()); return w; }
 function hubBC(code, me, to, onNew){ // Testleitung: ein gemeinsamer Kanal, jede Nachricht hat Absender und Empfänger
@@ -3102,7 +3120,7 @@ const nTo=(s,o)=>{ if(s&&s.w) s.w.send(o); }, nAll=o=>{ for(const s of NET.slots
 function showWait(title, msg, resumable){ $("wait-title").textContent=title; $("wait-msg").textContent=msg; $("btn-wait-resume").hidden=!resumable; show("ov-wait"); }
 function netReset(){ if(NET.host) for(const s of NET.slots) if(s.w){ s.w.onClose=null; s.w.send({t:"end"}); s.w.close(); } if(NET.conn){ NET.conn.onClose=null; NET.conn.close(); }
   try{ NET.hub&&NET.hub.close(); }catch(e){} { const p=NET.peer; if(p) setTimeout(()=>{ try{ p.destroy(); }catch(e){} }, NET.host?400:0); }
-  Object.assign(NET,{ on:false, host:false, guest:false, me:0, conn:null, peer:null, hub:null, slots:[], rs:[], names:[], inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], tx:[], txs:[], bu:[], fx:[], buf:[], far:null }); liveClose(); $("btn-again").disabled=false; $("btn-again").textContent="Nochmals"; $("btn-tolobby").hidden=true; $("btn-menu").textContent="Heldenauswahl"; $("feed").innerHTML="";
+  Object.assign(NET,{ on:false, host:false, guest:false, me:0, conn:null, peer:null, hub:null, slots:[], rs:[], names:[], inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], buf:[], far:null }); liveClose(); $("btn-again").disabled=false; $("btn-again").textContent="Nochmals"; $("btn-tolobby").hidden=true; $("btn-menu").textContent="Heldenauswahl"; $("feed").innerHTML="";
   if(URLP.get("koop")) try{ history.replaceState(null,"",location.pathname+(NET_LOCAL?"?netz=lokal":"")); }catch(e){} }
 function lobbyNote(title, msg){ only("ov-lobby"); $("btn-reload").hidden=true; $("lobby-title").textContent=title; $("lobby-msg").textContent=msg; $("lobby-main").hidden=true; $("btn-lobby-start").hidden=true; $("btn-lobby-ready").hidden=true; $("btn-lobby-shop").hidden=true; $("btn-lobby-leave").textContent="Abbrechen"; }
 function netFail(msg){ netReset(); G=null; state="title"; $("hud").hidden=true; $("bossbar").hidden=true; setMusic("title"); lobbyNote("Online-Koop", msg); $("btn-lobby-leave").textContent="Hauptmenü"; }
@@ -3120,7 +3138,7 @@ const cleanGuest = m => { const up={}; for(const k in META) up[k]=clamp(Math.flo
 /* ---- Lobby ---- */
 function godFree(id, k){ return !NET.slots.some(s=>s.k!==k && s.god===id); }
 function lobView(){ if(NET.guest) return NET.lob; return { me:0, world:NET.world, run:NET.inRound, slots:NET.slots.map(slotView) }; }
-const slotView = s => ({ k:s.k, name:s.name, god:s.god, ready:s.k===0||s.ready, ping:s.ping==null?null:Math.round(s.ping), hl:(s.heroLv&&s.god?s.heroLv[s.god]:0)|0, lost:!!s.lost, on:!!s.playing });
+const slotView = s => ({ k:s.k, name:s.name, god:s.god, ready:s.k===0||s.ready, ping:s.ping==null?null:Math.round(s.ping), via:s.via||"", hl:(s.heroLv&&s.god?s.heroLv[s.god]:0)|0, lost:!!s.lost, on:!!s.playing });
 function lobSend(){ if(!NET.host) return; const slots=NET.slots.map(slotView); for(const s of NET.slots) nTo(s,{ t:"lob", v:GAME_VERSION, me:s.k, world:NET.world, run:NET.inRound&&!s.playing, slots }); lobbyRender(); }
 const slotName = s => s.name || "Spieler "+(s.k+1);
 function lobbyRender(){ const V=lobView(); if(!V || $("ov-lobby").hidden || !NET.on) return;
@@ -3136,7 +3154,7 @@ function lobbyRender(){ const V=lobView(); if(!V || $("ov-lobby").hidden || !NET
     $("lobby-slots").querySelectorAll("canvas").forEach(cv2=>{ if(cv2.dataset.lg) cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,+cv2.dataset.st).img,0,0,168,168); });
     $("lobby-gods").innerHTML=Object.entries(GODS).map(([id,g])=>{ const by=V.slots.find(s=>s.god===id&&s.k!==V.me); return `<button class="lgod${mine.god===id?" sel":""}" type="button" data-lgod="${id}" style="--c:${g.color}" ${by?"disabled":""}><canvas width="96" height="96" data-lg="${id}"></canvas><b>${g.name}</b><small>${by?esc(slotName(by)):g.title}</small></button>`; }).join("");
     $("lobby-gods").querySelectorAll("canvas").forEach(cv2=>cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,heroStage(heroLv(cv2.dataset.lg))).img,0,0,96,96)); }
-  for(const s of V.slots){ const el=$("lobby-slots").querySelector(`[data-ping="${s.k}"]`); if(el) el.textContent=s.k&&s.ping!=null?`${s.ping} ms`:""; }
+  for(const s of V.slots){ const el=$("lobby-slots").querySelector(`[data-ping="${s.k}"]`); if(el) el.textContent=s.k&&s.ping!=null?`${s.ping} ms${s.via==="u"?", Umweg-Server":s.via==="d"?", direkt":""}`:""; }
   const st=$("btn-lobby-start"), rd=$("btn-lobby-ready"); st.hidden=!NET.host; st.disabled=!(n>1&&all); st.textContent=n<2?"Warte auf Mitspieler":all?"Ragnarök starten":"Warte, bis alle bereit sind"; rd.hidden=NET.host; rd.textContent=mine.ready?"Doch nicht bereit":"Bereit"; rd.classList.toggle("gold",!mine.ready); rd.disabled=!mine.god; }
 function lobbyOpen(){ NET.lobSig=""; only("ov-lobby"); $("btn-reload").hidden=true; const i=$("lobby-name"); if(document.activeElement!==i) i.value=myNick(); lobbyRender(); }
 function lobbyPick(id){ if(!GODS[id]) return; meta.lastGod=id; linkForge(id); saveMeta(); selGod=id;
@@ -3214,7 +3232,7 @@ function hostMsg(w,m){
     if(NET.inRound && q.playing) slotBack(q); else if(NET.inRound) feed(`${slotName(q)} wartet in der Lobby`, q.k);
     lobSend(); return; }
   if(!s) return;
-  if(m.t==="hb"){ w.send({t:"hbr",T:m.T}); if(typeof m.p==="number"){ s.ping=m.p; if(!NET.inRound) lobbyRender(); } return; }
+  if(m.t==="hb"){ w.send({t:"hbr",T:m.T}); s.via=m.w==="u"?"u":m.w==="d"?"d":""; if(typeof m.p==="number"){ s.ping=m.p; if(!NET.inRound) lobbyRender(); } return; }
   if(m.t==="name"){ s.name=cleanNick(m.n); lobSend(); return; }
   if(m.t==="pick"){ if(!GODS[m.god] || !godFree(m.god,s.k)){ lobSend(); return; } const c=cleanGuest(m); Object.assign(s,c); lobSend(); return; }
   if(m.t==="ready"){ s.ready=!!m.v && !!s.god; lobSend(); return; }
@@ -3239,7 +3257,7 @@ function sendStart(s,re){ s.last=null; s.fresh=true; nTo(s,{ t:"start", re:re?1:
 function netStart(){ if(!NET.host) return; NET.slots=NET.slots.filter(s=>!s.k || s.w); reSlot(); const P=NET.slots.filter(s=>s.k===0||s.god); if(P.length<2){ toLobby(); return; }
   selWorld=NET.world; koop=true; koopNet=true; NET.round=(NET.round+1)&0xffff; NET.inRound=true; NET.live=[null,null,null]; liveClose(); $("feed").innerHTML="";
   { const u=NET.slots[0]; linkForge(u.god); u.up=meta.up; u.heroLv=cleanHeroes(meta.heroLv); }
-  P.forEach((s,i)=>{ s.pid=i; s.playing=true; s.in=null; }); NET.rs=P; NET.names=P.map(slotName); Object.assign(NET,{ q:[], fq:[], snd:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, gm:null });
+  P.forEach((s,i)=>{ s.pid=i; s.playing=true; s.in=null; }); NET.rs=P; NET.names=P.map(slotName); Object.assign(NET,{ q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, gm:null });
   startGame(P[0].god, P.slice(1).map(s=>({ god:s.god, up:s.up, heroLv:s.heroLv }))); G.lvq=[0,0,0]; NET.fx.length=0; for(const s of P) if(s.pid) sendStart(s); lobSend(); }
 function roundEnd(o){ NET.inRound=false; nRound(o); for(const s of NET.slots){ s.playing=false; s.ready=false; } NET.rs=[]; NET.slots=NET.slots.filter(s=>!s.lost); reSlot(); lobSend(); }
 function hostIn(s,b){ if(!(b instanceof ArrayBuffer)) b=ArrayBuffer.isView(b)? b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength) : null; if(!b || b.byteLength<43) return; const d=new DataView(b); if(d.getUint8(0)!==2 || !s.playing || d.getUint16(1,true)!==NET.round) return;
@@ -3247,7 +3265,7 @@ function hostIn(s,b){ if(!(b instanceof ArrayBuffer)) b=ArrayBuffer.isView(b)? b
   const x=d.getFloat32(7,true), y=d.getFloat32(11,true), ax=d.getFloat32(21,true), ay=d.getFloat32(25,true); if(![x,y,ax,ay].every(Number.isFinite)) return;
   s.in={ q, x:clamp(x,-WORLD,WORLD), y:clamp(y,-WORLD,WORLD), mx:clamp(d.getInt8(15)/100,-1,1), my:clamp(d.getInt8(16)/100,-1,1), hw:clamp(d.getUint16(17,true),200,2600), hh:clamp(d.getUint16(19,true),200,2600), ax, ay, t:now };
   const e=d.getFloat64(29,true); if(e>0){ const r=now-e; if(r>=0&&r<3000){ s.rtt=s.rtt==null?r:s.rtt*.85+r*.15; s.ping=s.rtt; } } }
-function plainFx(o){ const r={}; for(const k in o){ const v=o[k]; if(typeof v==="function"||v===undefined) continue; if(v && typeof v==="object"){ if(v.getContext){ const n=GLOWN.get(v); if(n) r[k]="@"+n; continue; } if("on" in v && "kind" in v) continue; } r[k]= typeof v==="number"? Math.round(v*1000)/1000 : k==="pts"? v.map(p=>p.map(Math.round)) : v; } return r; }
+function plainFx(o){ const r={}; for(const k in o){ const v=o[k]; if(typeof v==="function"||v===undefined) continue; if(v && typeof v==="object"){ if(v.getContext){ const n=GLOWN.get(v); if(n) r[k]="@"+n; continue; } if("on" in v && "kind" in v) continue; } r[k]= typeof v==="number"? (Math.abs(v)>=100? Math.round(v) : Math.round(v*1000)/1000) : k==="pts"? v.map(p=>p.map(Math.round)) : v; } return r; }
 function unFx(o){ for(const k in o){ const v=o[k]; if(typeof v==="string" && v[0]==="@" && GLOW[v.slice(1)]) o[k]=GLOW[v.slice(1)]; } return o; }
 // langsamer Stand: nur was sich geändert hat, etwa 5-mal pro Sekunde
 const SLOWP = "god hp maxHp speed area magnet weapons passives revives rerolls fate buffs combos frenzyT hl chillT shield bearT hasteT revT gone down sk ice".split(" ");
@@ -3267,28 +3285,32 @@ function gemDiff(full){ // Beute am Boden: nur neu, weg oder «fliegt zu Spieler
 const WB = new ArrayBuffer(65536), WV = new DataView(WB), WE = new TextEncoder();
 function packFast(s,seq,now){ // Bewegtes im Blickfeld dieses Mitspielers
   let o=0; const u8=v=>{ WV.setUint8(o,v<0?0:v>255?255:v); o++; }, i16=v=>{ WV.setInt16(o,v>32767?32767:v<-32767?-32767:Math.round(v),true); o+=2; }, u16=v=>{ WV.setUint16(o,v<0?0:v>65535?65535:v,true); o+=2; }, f32=v=>{ WV.setFloat32(o,v,true); o+=4; };
-  const P=PLS(), me=P[s.pid], I=s.in, cx=I?I.x:me.x, cy=I?I.y:me.y, hw=(I?I.hw:900)+240, hh=(I?I.hh:700)+240, near=(x,y)=>Math.abs(x-cx)<hw && Math.abs(y-cy)<hh;
+  const P=PLS(), me=P[s.pid], I=s.in, cx=I?I.x:me.x, cy=I?I.y:me.y, hw=Math.min(1220,(I?I.hw:900)+130), hh=Math.min(1220,(I?I.hh:700)+130), near=(x,y)=>Math.abs(x-cx)<hw && Math.abs(y-cy)<hh;
   u8(1); u16(NET.round); WV.setUint32(o,seq,true); o+=4; WV.setFloat64(o,now,true); o+=8; u16(Math.min(3000,s.rtt||0)); u8(P.length);
   for(const p of P){ i16(p.x*8); i16(p.y*8); f32(p.hp); u8((p.moving?1:0)|(p.down?2:0)|(p.gone?4:0)|(p.facing<0?8:0)|(p.inv>0?16:0)|(p.hurtT>0?32:0)|((p.hurtFx||0)>.1?64:0)); u8((p.atkT||0)*200); u8((p.revT||0)*80); f32(p.psx||0); f32(p.psy||0);
     const W=Object.values(p.weapons); u8(W.length); for(const w of W){ i16(((w.ang||0)%TAU)*5000); u8((w.c||0)*250); u16(w.curR||0); }
     const M=p.mins.slice(0,24); u8(M.length); for(const m of M){ i16(m.x*8); i16(m.y*8); u8((m.face<0?1:0)|(m.army?2:0)|(m.mv?4:0)); u8(Math.max(0,m.at)*200); u8(m.army?250:clamp(m.t,0,12)*20); u8(Math.max(0,m.up)*200); } }
-  { const at=o; let n=0; u16(0); for(let i=0;i<MAXE && o<52000;i++){ const e=E[i]; if(!e.on || (!e.boss && !near(e.x,e.y))) continue; const st=e.sw>0&&e.st==="walk"?6:ESI[e.st]||0; u16(i); u8(e.gn|0); u8(EKI[e.kind]); i16(e.x*8); i16(e.y*8); u8((e.boss?1:0)|(e.big?2:0)|(e.elite?4:0)|(e.ice?8:0)|(e.frozen>0?16:0)|(e.slow>0?32:0)|(e.face<0?64:0)|(e.fl>0?128:0)); u8((e.tier|0)*8+st); u8(e.r*2.5); u8(e.scale*60); u8((st===6?e.sw:e.stT||0)*100);
+  const kg=s.kg||(s.kg=new Int16Array(MAXE).fill(-1)), kc=s.kc||(s.kc=new Uint8Array(MAXE)), brief=[];
+  { const at=o; let n=0; u16(0); for(let i=0;i<MAXE && o<52000;i++){ const e=E[i]; if(!e.on || (!e.boss && !near(e.x,e.y))) continue; const st=e.sw>0&&e.st==="walk"?6:ESI[e.st]||0; if(kg[i]!==(e.gn|0)){ kg[i]=e.gn|0; kc[i]=0; } if(st===0 && !e.boss && kc[i]>=4 && (seq+i)%40){ brief.push(i); continue; } if(kc[i]<4) kc[i]++; u16(i); u8(e.gn|0); u8(EKI[e.kind]); i16(e.x*8); i16(e.y*8); u8((e.boss?1:0)|(e.big?2:0)|(e.elite?4:0)|(e.ice?8:0)|(e.frozen>0?16:0)|(e.slow>0?32:0)|(e.face<0?64:0)|(e.fl>0?128:0)); u8((e.tier|0)*8+st); u8(e.r*2.5); u8(e.scale*60); u8((st===6?e.sw:e.stT||0)*100);
       if(st===1){ i16(e.mx*8); i16(e.my*8); u8(e.mr); u8((e.stM||1)*100); } else if(st===2) u8((((e.aimA||0)%TAU+TAU)%TAU)/TAU*255); n++; } WV.setUint16(at,n,true); }
+  u16(brief.length); const bx=Math.round(cx), by=Math.round(cy); i16(bx); i16(by); for(const i of brief){ const e=E[i]; u16(i|((e.gn&3)<<10)|(e.face<0?4096:0)|(e.fl>0?8192:0)|(e.frozen>0?16384:0)|(e.slow>0?32768:0)); const X=clamp(Math.round((e.x-bx)*1.65)+2048,0,4095), Y=clamp(Math.round((e.y-by)*1.65)+2048,0,4095); u8(X&255); u8((X>>8)|((Y&15)<<4)); u8(Y>>4); }
   { const at=o; let n=0; u16(0); for(let i=0;i<PR.length && o<58000;i++){ const p=PR[i]; if(!p.on||!near(p.x,p.y)) continue; u16(i); u8(p.gn|0); const k=PKIND.indexOf(p.kind); u8(k<0?6:k); i16(p.x*8); i16(p.y*8); i16(p.vx); i16(p.vy); u8(p.r*2); u8((((p.rot||0)%TAU+TAU)%TAU)/TAU*255); u8((p.evo?1:0)|(Math.max(0,PELS.indexOf(p.el||null))<<1)); n++; } WV.setUint16(at,n,true); }
   { const at=o; let n=0; u16(0); for(let i=0;i<EP.length;i++){ const p=EP[i]; if(!p.on||!near(p.x,p.y)) continue; u16(i); u8(p.gn|0); u8(Math.max(0,EPK.indexOf(p.kind))); i16(p.x*8); i16(p.y*8); i16(p.vx); i16(p.vy); u8(p.r*4); n++; } WV.setUint16(at,n,true); }
-  { const at=o; let n=0; u8(0); for(const t of NET.tx){ if(n>=60) break; if(!near(t[0],t[1])) continue; i16(t[0]*8); i16(t[1]*8); f32(t[2]); u8(t[3]|0); n++; } WV.setUint8(at,n); }
-  { const at=o; let n=0; u8(0); for(const b of NET.bu){ if(n>=60) break; if(!near(b[0],b[1])) continue; i16(b[0]*8); i16(b[1]*8); u8(b[2]); u8(b[3]); u16(b[4]); u8(b[5]*50); u8(b[6]*20); n++; } WV.setUint8(at,n); }
+  { const at=o; let n=0; u8(0); for(const t of NET.tx){ if(n>=20) break; if(!near(t[0],t[1])) continue; i16(t[0]*8); i16(t[1]*8); f32(t[2]); u8(t[3]|0); n++; } WV.setUint8(at,n); }
+  { const at=o; let n=0; u8(0); for(const b of NET.bu){ if(n>=20) break; if(!near(b[0],b[1])) continue; i16(b[0]*8); i16(b[1]*8); u8(b[2]); u8(b[3]); u16(b[4]); u8(b[5]*50); u8(b[6]*20); n++; } WV.setUint8(at,n); }
   u8(shake*5); u8(flash*200); u8(kick*100);
   const pets=P.map(p=>{ const q={}; if(p.sk&&p.sk.raben&&p.ravens.length) q.r=p.ravens.map(r=>[r.x,r.y,r.a%TAU,r.dive>0?1:0,r.sx||0,r.sy||0,r.tx||0,r.ty||0].map(r2)); if(p.pack&&p.pack.length) q.w=p.pack.map(r=>[r.x,r.y,r.bob%TAU,r.face].map(r1)); if(p.einh&&p.einh.length) q.e=p.einh.map(r=>[r.x,r.y,0,r.face].map(r1)); const V=p.vidar; if(V&&V.st!=="away"){ const v=plainFx(V); q.v=v; } return q; });
   const js=pets.some(q=>Object.keys(q).length)? WE.encode(JSON.stringify(pets)) : new Uint8Array(0); u16(js.length); new Uint8Array(WB,o,js.length).set(js); o+=js.length;
   return WB.slice(0,o); }
 function hostFlush(){ // ein Netz-Takt für alle Mitspieler
   const now=lastT-acc*1000, seq=NET.seq=(NET.seq||0)+1, full=NET.rs.some(s=>s.fresh&&s.w), [gd,ga]=gemDiff(full);
-  const FX=NET.fx.splice(0), Q=NET.q.splice(0), FQ=NET.fq.splice(0), SN=NET.snd.splice(0), TS=NET.txs.splice(0), pf=[]; for(const [c,o] of FX) if(c!=="e"||pf.length<90) pf.push([c,plainFx(o)]);
+  const FX=NET.fx.splice(0), Q=NET.q.splice(0), FQ=NET.fq.splice(0), SN=NET.snd.splice(0), TS=NET.txs.splice(0), pf=[]; for(const [c,o] of FX) if(c!=="e"||pf.length<24) pf.push([c,plainFx(o)]);
   for(const s of NET.rs){ if(!s.w||!s.pid) continue; const me=PLk(s.pid), hw=(s.in?s.in.hw:900)+300, hh=(s.in?s.in.hh:700)+300;
-    const fx=pf.filter(([c,o])=>c!=="e" || o.k==="rays" || o.x==null&&o.x1==null || (Math.abs((o.x??o.x1)-me.x)<hw+(o.r||0) && Math.abs((o.y??o.y1)-me.y)<hh+(o.r||0))), q=Q.filter(z=>z[2]==null||z[2]===s.pid), ev={ t:"ev", T:now, r:NET.round }; let any=false;
-    const put=(k,a)=>{ if(a.length){ ev[k]=a; any=true; } }; put("fx",fx); put("gm",s.fresh?ga:gd); if(s.fresh){ ev.gf=1; any=true; } put("q",q); put("fq",FQ); put("sn",SN); put("ts",TS); if(any) nTo(s,ev); s.fresh=false;
-    if(s.w) s.w.fast(packFast(s,seq,now)); }
+    let ne=0; const fx=pf.filter(([c,o])=>c!=="e" || ++ne<=(s.div>1?6:24)).filter(([c,o])=>c!=="e" || o.k==="rays" || o.x==null&&o.x1==null || (Math.abs((o.x??o.x1)-me.x)<hw+(o.r||0) && Math.abs((o.y??o.y1)-me.y)<hh+(o.r||0))), q=Q.filter(z=>z[2]==null||z[2]===s.pid), ev={ t:"ev", T:now, r:NET.round }; let any=false;
+    const put=(k,a)=>{ if(a.length){ ev[k]=a; any=true; } }; put("fx",fx); put("gm",s.fresh?ga:gd); if(s.fresh){ ev.gf=1; any=true; s.kg=s.kc=null; } put("q",q); put("fq",FQ); put("sn",SN); put("ts",TS); if(any) nTo(s,ev); s.fresh=false;
+    // Senderate folgt der Leitung: staut es sich, nur noch 10, 6.7 oder 5 statt 20 Stände pro Sekunde; läuft es 3 s frei, wieder schneller
+    s.div=s.div||1; const jam=!!s.w.full&&s.w.full(); if(jam){ if(now-(s.jamT||0)>250){ s.div=Math.min(4,s.div+1); s.jamT=now; } } else if(s.div>1 && now-(s.jamT||0)>3000){ s.div--; s.jamT=now-1500; }
+    s.wait=(s.wait||1)-1; if(!jam && s.wait<=0){ s.wait=s.div; s.w.fast(packFast(s,seq,now)); } }
   NET.tx.length=0; NET.bu.length=0; }
 function netTick(dt){
   const now=performance.now();
@@ -3308,8 +3330,8 @@ function guestMsg(m){
   if(m.t==="hbr"){ const p=performance.now()-m.T; NET.ping=NET.ping==null?p:NET.ping*.6+p*.4; return; }
   if((m.t==="lob"||m.t==="lobby") && m.v!==GAME_VERSION){ const old=m.v>GAME_VERSION; netFail(old? `Der Gastgeber hat schon Version ${m.v}, du noch ${GAME_VERSION}. Lade die Seite neu, dann nochmals den Link öffnen.` : `Du hast schon Version ${GAME_VERSION}, der Gastgeber noch ${m.v}. Er muss die Seite neu laden und dir einen neuen Link schicken.`); if(old) $("btn-reload").hidden=false; return; }
   if(m.t==="lob"){ const first=!NET.lob; NET.lob=m; NET.world=m.world; selWorld=m.world; koop=true; koopNet=true;
-    if(first && !G){ lobbyOpen(); const mine=m.slots.find(s=>s.k===m.me); if(!mine||!mine.god){ const free=[meta.lastGod,...Object.keys(GODS)].find(id=>GODS[id] && !m.slots.some(s=>s.god===id)); if(free) lobbyPick(free); } }
-    else lobbyRender(); return; }
+    if(first && !G) lobbyOpen(); if(!G){ const mine=m.slots.find(s=>s.k===m.me); if(!mine||!mine.god){ const free=[meta.lastGod,...Object.keys(GODS)].find(id=>GODS[id] && !m.slots.some(s=>s.god===id)); if(free) lobbyPick(free); } }
+    lobbyRender(); return; }
   if(m.t==="tolob"){ if(!G) lobbyOpen(); else if(state==="over") $("btn-again").textContent="Gastgeber wartet in der Lobby"; return; }
   if(m.t==="full"){ netFail(`Diese Einladung ist schon voll (${MAXP_NET} Spieler).`); return; }
   if(m.t==="end"){ netFail("Der Gastgeber hat das Spiel beendet."); return; }
@@ -3329,7 +3351,7 @@ function guestClosed(bye){
   netFail(bye? "Der Gastgeber hat das Spiel beendet." : "Die Verbindung zum Gastgeber ist abgebrochen.");
   if(!bye && code && (inGame||had)){ $("lobby-msg").textContent="Die Verbindung ist abgebrochen. Ich versuche, wieder zu euch zu kommen …"; setTimeout(()=>{ if(!NET.on && !G && !$("ov-lobby").hidden) netJoin(code); },1500); } }
 function guestStart(m){
-  selWorld=m.world; koop=true; NET.me=m.me; NET.names=m.names.map(cleanNick); NET.round=m.round; NET.buf=[]; NET.cur=null; NET.clk=null; NET.seqG=0; NET.lastSeq=0; NET.pos=false; NET.rt=0; NET.kx=NET.ky=0; NET.far=null; NET.sendT=0; CZ=1; $("feed").innerHTML=""; unlockAudio(); setMusic("battle");
+  selWorld=m.world; koop=true; NET.me=m.me; NET.names=m.names.map(cleanNick); NET.round=m.round; NET.buf=[]; NET.est=[]; NET.cur=null; NET.clk=null; NET.seqG=0; NET.lastSeq=0; NET.pos=false; NET.rt=0; NET.kx=NET.ky=0; NET.far=null; NET.sendT=0; CZ=1; $("feed").innerHTML=""; unlockAudio(); setMusic("battle");
   newRun(m.gods[0].god, m.world, m.gods.slice(1).map(g=>({ god:g.god, up:cleanUp({}), heroLv:{[g.god]:g.hl} }))); for(const e of E) e.on=false; for(let k=0;k<G.np;k++) PLk(k).hl=m.gods[k].hl|0; if(GODS[meta.lastGod]) linkForge(meta.lastGod); if(Array.isArray(m.decor)){ DECOR=m.decor; decorWorld=m.world; }
   G.tips=[]; only(null); liveClose(); $("hud").hidden=false; state="play"; lastT=performance.now(); warmGods(); renderSlots(); hud(); const me=meP(); camX=me.x; camY=me.y;
   if(document.hidden && NET.conn) NET.conn.send({t:"pause"});   // Seite im Hintergrund: Spiel gleich anhalten, sonst steht der Gott still
@@ -3356,15 +3378,16 @@ function applyEv(m){ const now=performance.now(), age=clamp(NET.clk?(now-NET.clk
 function guestFast(b){ // Paket prüfen und einreihen; gezeigt wird es im Takt der eigenen Uhr
   if(!NET.guest) return; if(!(b instanceof ArrayBuffer)) b=ArrayBuffer.isView(b)? b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength) : null; if(!b || b.byteLength<18) return; const now=performance.now(); NET.seen=now; if(!G) return;
   const d=new DataView(b); if(d.getUint8(0)!==1 || d.getUint16(1,true)!==NET.round) return; const q=d.getUint32(3,true), Th=d.getFloat64(7,true); NET.rtt=d.getUint16(15,true);
-  const lag=now-Th, C=NET.clk||(NET.clk={ base:lag, jit:20, delay:90, T:Th, at:now, hist:[] });
-  C.hist.push(lag); if(C.hist.length>100) C.hist.shift(); C.base=Math.min(...C.hist); const over=lag-C.base; C.jit= over>C.jit? C.jit+(over-C.jit)*.35 : C.jit*.985;   // Schwankung der Leitung bestimmt die Verzögerung
-  if(Th>C.T){ C.T=Th; C.at=now; }
+  const lag=now-Th, C=NET.clk||(NET.clk={ base:lag, jit:20, gap:50, delay:90, T:Th, at:now, hist:[] });
+  C.hist.push(lag); if(C.hist.length>60) C.hist.shift(); C.base=Math.min(...C.hist); const over=lag-C.base; C.jit= over>C.jit? C.jit+(over-C.jit)*.35 : C.jit*.985;   // Schwankung der Leitung bestimmt die Verzögerung
+  if(Th>C.T){ const g=Math.min(500,Th-C.T); C.gap= g>C.gap? C.gap+(g-C.gap)*.4 : C.gap+(g-C.gap)*.06; C.T=Th; C.at=now; }
   if(q<=NET.lastSeq-8 || (NET.cur && Th<=NET.cur.T)) return; const F=parseFast(d,Th,q); let i=NET.buf.length; while(i>0 && NET.buf[i-1].q>q) i--; if(i>0 && NET.buf[i-1].q===q) return; NET.buf.splice(i,0,F); if(NET.buf.length>40) NET.buf.shift();
   if(q>NET.lastSeq){ NET.lastSeq=q; freshFast(F,now); } }
 function parseFast(d,Th,q){ let o=17; const u8=()=>d.getUint8(o++), i16=()=>{ const v=d.getInt16(o,true); o+=2; return v; }, u16=()=>{ const v=d.getUint16(o,true); o+=2; return v; }, f32=()=>{ const v=d.getFloat32(o,true); o+=4; return v; };
   const F={ T:Th, q, P:[], E:new Map(), R:new Map(), S:[], tx:[], bu:[] }; const np=u8();
   for(let k=0;k<np;k++){ const p={ x:i16()/8, y:i16()/8, hp:f32(), f:u8(), atk:u8()/200, rev:u8()/80, psx:f32(), psy:f32(), W:[], M:[] }; for(let n=u8();n>0;n--) p.W.push(i16()/5000,u8()/250,u16()); for(let n=u8();n>0;n--) p.M.push({ x:i16()/8, y:i16()/8, f:u8(), at:u8()/200, t:u8()/20, up:u8()/200 }); F.P.push(p); }
-  for(let n=u16();n>0;n--){ const i=u16(), e={ gn:u8(), kind:EKIND[u8()]||"draugr", x:i16()/8, y:i16()/8, f:u8(), ts:u8(), r:u8()/2.5, sc:u8()/60, stT:u8()/100 }; const st=e.ts&7; if(st===1){ e.mx=i16()/8; e.my=i16()/8; e.mr=u8(); e.stM=u8()/100; } else if(st===2) e.aim=u8()/255*TAU; F.E.set(i,e); }
+  for(let n=u16();n>0;n--){ const i=u16(), e={ gn:u8(), kind:EKIND[u8()]||"draugr", x:i16()/8, y:i16()/8, f:u8(), ts:u8(), r:u8()/2.5, sc:u8()/60, stT:u8()/100 }; const st=e.ts&7; if(st===1){ e.mx=i16()/8; e.my=i16()/8; e.mr=u8(); e.stM=u8()/100; } else if(st===2) e.aim=u8()/255*TAU; NET.est[i]=e; F.E.set(i,e); }
+  const nb=u16(), bx=i16(), by=i16(); for(let n=nb;n>0;n--){ const h=u16(), i=h&1023, p=u8(), r=u8(), t=u8(), x=bx+((p|((r&15)<<8))-2048)/1.65, y=by+(((r>>4)|(t<<4))-2048)/1.65, z=NET.est[i]; if(!z || (z.gn&3)!==((h>>10)&3)) continue; F.E.set(i,{ gn:z.gn, kind:z.kind, r:z.r, sc:z.sc, stT:0, x, y, ts:z.ts&248, f:(z.f&15)|(h&16384?16:0)|(h&32768?32:0)|(h&4096?64:0)|(h&8192?128:0) }); }   // Kurzform: Rest ist bekannt
   for(let n=u16();n>0;n--){ const i=u16(); F.R.set(i,{ gn:u8(), kind:PKIND[u8()], x:i16()/8, y:i16()/8, vx:i16(), vy:i16(), r:u8()/2, rot:u8()/255*TAU, f:u8() }); }
   for(let n=u16();n>0;n--) F.S.push({ i:u16(), gn:u8(), kind:EPK[u8()], x:i16()/8, y:i16()/8, vx:i16(), vy:i16(), r:u8()/4 });
   for(let n=u8();n>0;n--) F.tx.push([i16()/8,i16()/8,f32(),u8()]); for(let n=u8();n>0;n--) F.bu.push([i16()/8,i16()/8,u8(),u8(),u16(),u8()/50,u8()/20]);
@@ -3389,7 +3412,7 @@ function adopt(A,B){ // neuer Zielstand B: Gegner anlegen, ändern, entfernen
   for(const t of B.tx) text(t[0],t[1],t[2],t[3]); for(const u of B.bu) burst(...u); shake=Math.max(shake,B.sh[0]); flash=Math.max(flash,B.sh[1]); kick=Math.max(kick,B.sh[2]); }
 function guestView(dt){ const C=NET.clk; if(!C) return; const now=lastT;   // Bildzeit statt Uhrzeit: gleich lange Schritte von Bild zu Bild
 
-  const want=clamp(C.jit*1.15+58,65,260); C.delay+=clamp(want-C.delay,-dt*25,dt*90); let rt=now-C.base-C.delay; if(NET.rt && rt<NET.rt) rt=NET.rt; NET.rt=rt;
+  const want=clamp(C.jit*1.15+8+C.gap,65,420); C.delay+=clamp(want-C.delay,-dt*25,dt*90); let rt=now-C.base-C.delay; if(NET.rt && rt<NET.rt) rt=NET.rt; NET.rt=rt;
   if(!NET.cur){ if(!NET.buf.length) return; NET.cur=NET.buf.shift(); NET.prev=null; adopt(null,NET.cur); }
   while(NET.cur.T<rt && NET.buf.length){ NET.prev=NET.cur; NET.cur=NET.buf.shift(); adopt(NET.prev,NET.cur); }
   const A=NET.prev, B=NET.cur; if(!A) return; const k=clamp((rt-A.T)/Math.max(1,B.T-A.T),0,1.6), q=Math.min(1,k);   // ohne neues Paket kurz weiterlaufen lassen
@@ -3470,7 +3493,8 @@ function liveUi(title, html, rerolls, open){ const ov=$("ov-level"); ov.classLis
 function liveClose(){ const ov=$("ov-level"); $("livebtn").hidden=true; NET.gopen=false; if(!ov.classList.contains("live")) return; $("cards").innerHTML=""; ov.classList.remove("live"); ov.hidden=true; $("level-hint").textContent="Wähle eine Gabe der Götter"; }
 function livePick(k,i){ const L=NET.live[k]; if(!L) return; const o=L.o[i|0]||L.o[0]; NET.live[k]=null; liveTake(k,o); if(k===0) liveClose(); else nTo(NET.rs[k],{t:"cardsoff"}); }
 function liveReroll(k){ const L=NET.live[k]; if(!L) return; let ok=false; asP(k,()=>{ if(G.rerolls>0){ G.rerolls--; L.o=buildOffers(); ok=true; } }); if(ok) liveShow(k); }
-setInterval(()=>{ if(NET.guest && NET.conn) NET.conn.send({ t:"hb", T:performance.now(), p:NET.ping==null?undefined:Math.round(NET.ping) }); }, 1000);   // Herzschlag: hält die Verbindung wach und misst die Laufzeit
+setInterval(()=>{ if(NET.guest && NET.conn && NET.conn.via && !document.hidden) NET.conn.via().then(v=>{ NET.via=v; }); }, 4000);   // direkt oder über den Umweg-Server
+setInterval(()=>{ if(NET.guest && NET.conn) NET.conn.send({ t:"hb", T:performance.now(), w:NET.via||undefined, p:NET.ping==null?undefined:Math.round(NET.ping) }); }, 1000);   // Herzschlag: hält die Verbindung wach und misst die Laufzeit
 $("livebtn").addEventListener("click", liveOpen);
 $("btn-later").addEventListener("click", liveLater);
 $("btn-lobby-copy").addEventListener("click", ()=>{ const v=$("lobby-link").value; const done=()=>{ $("btn-lobby-copy").textContent="Kopiert ✓"; setTimeout(()=>$("btn-lobby-copy").textContent="Link kopieren",1800); };
@@ -3499,7 +3523,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 54;
+const GAME_VERSION = 55;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio
@@ -3583,7 +3607,7 @@ function simRun(god, opt={}){
   BOT.on=false; meta=JSON.parse(savedMeta); saveMeta(); G=null; state="title"; only("ov-title"); $("hud").hidden=true; $("bossbar").hidden=true;
   return res;
 }
-window.__gw = { cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Tor-Intro (reine Canvas-Zeichnung, kein Einfluss auf Spiellogik; Einladungslinks überspringen es) ----
 (function introTor(){
   const el=document.getElementById("intro"); if(!el) return;
