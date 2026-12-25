@@ -1006,11 +1006,11 @@ const skillsOf = u => SKILLS.filter(k=>(u[k.req]||0)>=k.lvl), unlockedSkills = (
 // lv = Stufe, macht = nötige Macht, hp/dmg = Grundstärke der Gegner, g/dg = zusätzliches Wachstum pro Welle, zw = ab dieser Welle greift die Welt selbst an, wr = Runen
 const WORLDS = {
   mittgard:{ lv:0, macht:0, name:"Midgard", rune:"ᛗ", col:"#f2c14e", hp:1.5, dmg:1.3, g:1.09, dg:1.03, boss:1, pw:1, zw:6, wr:1.5, trap:"speer", zorn:["blitz"], evt:"gewitter", d:"Die Welt der Menschen. Draugr, Wölfe und Trolle, Speerfallen im Gras. Ab Welle 6 schlagen Blitze dort ein, wo du stehen bleibst." },
-  eis:{ lv:1, macht:15, name:"Niflheim", rune:"ᛁ", col:"#7fd8ff", hp:4.8, dmg:2.2, g:1.06, dg:1.03, boss:1, pw:5, zw:4, wr:2.5, trap:"eis", zorn:["eis"], evt:"schneesturm", d:"Die Eiswelt. Frostgegner, Eisgolems und Schneestürme. Treffer lassen dich frieren, dünnes Eis bricht unter dir ein.", lock:"Welle 20 in Midgard" },
-  jotun:{ lv:2, macht:35, name:"Jötunheim", rune:"ᚦ", col:"#b9d17a", hp:23, dmg:3.6, g:1.05, dg:1.03, boss:1, pw:12, zw:4, wr:4, trap:"dorn", zorn:["fels"], evt:"steinschlag", d:"Das Bergland der Riesen. Trolle und Golems werfen Felsen, Lawinen rollen quer über die Karte. Viele Höhen, viele Abgründe." },
+  eis:{ lv:1, macht:15, name:"Niflheim", rune:"ᛁ", col:"#7fd8ff", hp:4.2, dmg:1.95, g:1.06, dg:1.03, boss:1, pw:5, zw:4, wr:2.5, trap:"eis", zorn:["eis"], evt:"schneesturm", d:"Die Eiswelt. Frostgegner, Eisgolems und Schneestürme. Treffer lassen dich frieren, dünnes Eis bricht unter dir ein.", lock:"Welle 20 in Midgard" },
+  jotun:{ lv:2, macht:35, name:"Jötunheim", rune:"ᚦ", col:"#b9d17a", hp:20, dmg:3.1, g:1.08, dg:1.03, boss:1, pw:12, zw:4, wr:4, trap:"dorn", zorn:["fels"], evt:"steinschlag", d:"Das Bergland der Riesen. Trolle und Golems werfen Felsen, Lawinen rollen quer über die Karte. Viele Höhen, viele Abgründe." },
   muspel:{ lv:3, macht:55, name:"Muspelheim", rune:"ᚲ", col:"#ff9a3c", hp:37, dmg:4.8, g:1.05, dg:1.03, boss:1, pw:30, zw:3, wr:6, trap:"schlot", zorn:["meteor"], evt:"glutregen", d:"Die Feuerwelt. Lava bricht aus dem Boden, Meteore fallen, und manche Gegner explodieren, wenn sie sterben." },
   helheim:{ lv:4, macht:80, name:"Helheim", rune:"ᛞ", col:"#63e6b0", hp:112, dmg:7.4, g:1.05, dg:1.03, boss:1, pw:70, zw:3, wr:9, trap:"hand", zorn:["hand"], evt:"totennacht", d:"Das Reich der Toten. Besiegte stehen als Geister wieder auf, Hände greifen aus den Gräbern und halten dich fest." },
-  ragnarok:{ lv:5, macht:110, name:"Ragnarök", rune:"ᛉ", col:"#d59bff", hp:1500, dmg:20, g:1.07, dg:1.03, boss:1, pw:220, zw:2, wr:14, trap:"rune", zorn:["blitz","eis","fels","meteor","hand"], evt:"", d:"Das Ende der Zeit. Alle Welten brechen gleichzeitig über dich herein. Nur für die Mächtigsten." },
+  ragnarok:{ lv:5, macht:110, name:"Ragnarök", rune:"ᛉ", col:"#d59bff", hp:1000, dmg:14.5, g:1.07, dg:1.03, boss:1, pw:220, zw:2, wr:14, trap:"rune", zorn:["blitz","eis","fels","meteor","hand"], evt:"", d:"Das Ende der Zeit. Alle Welten brechen gleichzeitig über dich herein. Nur für die Mächtigsten." },
 };
 const WLIST = Object.keys(WORLDS), wid = id => Object.prototype.hasOwnProperty.call(WORLDS,id)? id : "mittgard", WG = () => WORLDS[G.world]||WORLDS.mittgard;
 // Macht: eine Zahl für alles, was dauerhaft stärker macht (Schmiede des Gottes, Heldengrad, gelernte Pfade)
@@ -1882,7 +1882,8 @@ function rollStone(P){ const a=Math.random()*TAU, len=1300, dx=Math.cos(a), dy=M
 function deathRite(e){ const w=G.world, rag=w==="ragnarok"; if(e.xp<=0||e.boss) return;
   if((w==="muspel"||rag) && teles.length<ZCAP && Math.random()<(rag?.035:.05)) worldStrike(e.x,e.y,60,.85,pctW(.07,G.wave*.6),"glut","explosion");
   if((w==="helheim"||rag) && e.kind!=="geist" && Math.random()<(rag?.05:.09)){ const x=e.x, y=e.y; after(.9,()=>{ burst(x,y,14,PIDX.green,160,.5,3); spawnEnemy("geist",x,y,{xp:0}); }); } }
-function throwRock(e){ if(teles.length<ZCAP) worldStrike(G.x+rnd(-40,40),G.y+rnd(-40,40),62,1.1,pctW(.07,G.wave*.6),"fels","fels"); }
+function throwRock(e){ if(G.time<(G.rockT||0)) return; G.rockT=G.time+Math.max(.35,2.4-G.wave*.22);   // am Anfang fliegt nur ab und zu ein Fels, später hagelt es
+  if(teles.length<ZCAP) worldStrike(G.x+rnd(-40,40),G.y+rnd(-40,40),62,1.1,pctW(.018,Math.min(G.wave,6)*.75+G.wave*.5),"fels","fels"); }
 
 function pathUpdate(dt){ // aktive Fähigkeiten der Pfade Jötunheim bis Ragnarök
   const I=G.ice; if(!I) return; const P=G.pT||(G.pT={}), PW=w=>G.dmgMul*hpMul(G.wave)*WORLDS[w].pw, HJ=PW("jotun"), HM=PW("muspel"), HH=PW("helheim"), HR=PW("ragnarok"), s0=SRC; SRC="eispfad"; const due=(k,t)=>{ P[k]=(P[k]==null?t*.4:P[k])-dt; if(P[k]>0) return false; P[k]=t; return true; }, hitR=(x,y,r,d,kb,f)=>{ const n=query(x,y,r), h=[]; for(let q=0;q<n;q++) h.push(E[QR[q]]); for(const e of h) if(e.on){ if(f) f(e); hurt(e,d*(e.boss?.2:1),e.x-x,e.y-y,kb,3); } };
@@ -3008,15 +3009,15 @@ function menuBuild(){ // teure Teile einmal zeichnen, danach nur noch verschiebe
 }
 function menuFig(id,px,a){ const st=heroStage(heroLv(id)), S=Math.round(Math.min(a===.45||a===.22?560:380,px*1.9*Math.min(DPR,1.5))), k=id+st+"_"+S+"_"+a; if(mFig[k]) return mFig[k]; return mFig[k]=mk(S,S,g=>{ const z=S/104; g.translate(S/2,S*.66); g.scale(z,z); heroRig(g,id,st,{ p:null, a:a??null, big:true }); }); }   // Füsse bei 88 % der Höhe
 const MCAMS={ "ov-title":[0,0,1,0], "ov-koop":[-.04,.06,1.35,.5], "ov-worlds":[0,.02,2.3,.5], "ov-heroes":[0,.3,1.7,.45], "ov-shop":[.06,-.1,1.25,.72], "ov-lobby":[0,.22,1.5,.6] };
-let mBuf=null, mAcc=0, mN=0, mSlow=0, mLite=false, mDirty=30, mCurLast="";
+let mQ=1, mBuf=null, mAcc=0, mN=0, mSlow=0, mLite=false, mDirty=30, mCurLast="";
 function renderMenu(dt){ // teure Szene in einen Zwischenspeicher, darüber nur Funken und Schnee
   MT+=dt; const c0=ctx, key=VW+"x"+VH+"x"+DPR; if(!mSky||mSky.k!==key||!mSky.vis&&MCUR==="ov-title") menuBuild(); const B=mSky.B, C=MCAMS[MCUR]||[0,.05,1.15,.7], e=1-Math.pow(.0015,dt);
   mCam.x+=(C[0]*VW-mCam.x)*e; mCam.y+=(C[1]*VH-mCam.y)*e; mCam.z+=(C[2]-mCam.z)*e; mCam.dim+=(C[3]-mCam.dim)*e; mPx+=((MOBILE?Math.sin(MT*.35)*.6:mTx)-mPx)*Math.min(1,dt*3); mPy+=((MOBILE?Math.cos(MT*.27)*.4:mTy)-mPy)*Math.min(1,dt*3);
   mSlow+=((dt>.024?1:0)-mSlow)*Math.min(1,dt*.9); if(mSlow>.6&&MT>2) mLite=true;   // schwaches Gerät: Szene steht still, sobald die Kamera ruht
   if(MCUR!==mCurLast){ mCurLast=MCUR; mDirty=2; } mDirty-=dt; mAcc=Math.min(.1,mAcc+dt); const move=mDirty>0||mRoar>0||mBite>0||mIntro<1; mN++;
-  if(!mBuf||mBuf.width!==cv.width||mBuf.height!==cv.height){ mBuf=mk(cv.width,cv.height,()=>{}); mDirty=.5; }
+  mQ=Math.min(1,(mLite?1:1.6)/DPR); const bw=Math.round(cv.width*mQ), bh=Math.round(cv.height*mQ); if(!mBuf||mBuf.width!==bw||mBuf.height!==bh){ mBuf=mk(bw,bh,()=>{}); mDirty=Math.max(mDirty,.3); }   // Szene auf Handys etwas gröber, Funken und Schrift bleiben scharf
   if(move? (!mLite||mN%2===0) : (MCUR==="ov-title"&&!mReduced&&(!mLite||mN%3===0))) { menuScene(mBuf.getContext("2d"),mAcc,B); mAcc=0; }
-  c0.setTransform(1,0,0,1,0,0); c0.drawImage(mBuf,0,0); c0.setTransform(DPR,0,0,DPR,0,0); menuFront(c0,dt,B);
+  c0.setTransform(1,0,0,1,0,0); c0.drawImage(mBuf,0,0,cv.width,cv.height); c0.setTransform(DPR,0,0,DPR,0,0); menuFront(c0,dt,B);
 }
 /* ---------------- Kampf im Hauptmenü (v60) ----------------
    Fenrir und die Götter kämpfen in einer Endlosschleife: Hammerwurf mit Blitz, Sprung mit Klauenhieb, Speerhagel, Seelenstrom, Biss, Brüllen und Feueratem.
@@ -3079,7 +3080,7 @@ function showFront(c,dt,B){ // Angriffe über Wolf und Göttern
   c.globalCompositeOperation="lighter"; if(mForkT>0&&mFork){ const k=mForkT/.34; strokeFork(c,mFork.p,20*k,`rgba(110,180,255,${.4*k})`); strokeFork(c,mFork.p,5*k+1,`rgba(255,255,255,${k})`); for(const b of mFork.b){ strokeFork(c,b,8*k,`rgba(110,180,255,${.35*k})`); strokeFork(c,b,2*k+.5,`rgba(240,250,255,${k})`); } }
   for(const p of mPt){ const k=p.l/p.m, r=p.s*(.4+.6*k); c.globalAlpha=Math.min(1,k*1.4); c.drawImage(p.g,p.x-r,p.y-r,r*2,r*2); } c.globalAlpha=1; c.restore(); }
 function menuScene(c,dt,B){
-  c.setTransform(DPR,0,0,DPR,0,0);
+  c.setTransform(DPR*mQ,0,0,DPR*mQ,0,0);
   mBite=Math.max(0,mBite-dt*(mBite>.5?.9:1.6)); mRoar=Math.max(0,mRoar-dt*.8); mFlash=Math.max(0,mFlash-dt*2.4);
   const mx=B.wx+WM[0]*B.s, my=B.wy+WM[1]*B.s, sh=mRoar>.05&&!mReduced? mRoar*7:0;
   c.fillStyle="#08060a"; c.fillRect(0,0,VW,VH);

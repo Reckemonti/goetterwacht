@@ -94,7 +94,7 @@ test('Revive: stand 3 seconds next to the fallen player; far away does not count
   assert.equal(c.REV_T, 3);
   const pd = fnSource('playerDown'); assert.match(pd, /if\(PLS\(\)\.every\(p=>p\.down\)\)\{ gameOver\(\); return; \}/);
   assert.match(fnSource('hitPlayer'), /else if\(G\.coop\) playerDown\(\); else gameOver\(\);/);
-  assert.match(fnSource('hitPlayer'), /G\.inv>0 \|\| state!=="play" \|\| G\.down/);
+  assert.match(fnSource('hitPlayer'), /G\.inv>0\) \|\| state!=="play" \|\| G\.down/);
 });
 
 test('Tether keeps both on screen; a fallen player stays where they fell', () => {
@@ -139,15 +139,15 @@ test('Menu: world, then player 1 and player 2 pick a god (not the same one)', ()
 });
 
 test('Saves: Koop record is separate, old saves load without it', () => {
-  const ck = context(line(/const cleanKoop = [^\n]+/) + '\nglobalThis.cleanKoop = cleanKoop;').cleanKoop;
+  const ck = context(block('const WORLDS = {') + line(/const WLIST = [^\n]+/) + line(/const cleanKoop = [^\n]+/) + '\nglobalThis.cleanKoop = cleanKoop;').cleanKoop;
   assert.deepEqual(JSON.parse(JSON.stringify(ck(undefined))), {});
   assert.deepEqual(JSON.parse(JSON.stringify(ck({ mittgard: { wave: '12', kills: 4000.7, gods: ['donar', 'skadi', 'hel', 'x'] }, foo: { wave: 3 } }))), { mittgard: { wave: 12, kills: 4000, gods: ['donar', 'skadi', 'hel'] } });
   assert.match(fnSource('saveJSON'), /seelen:meta\.souls\|\|0, helden:cleanHeroes\(meta\.heroLv\), koopRekord:cleanKoop\(meta\.bestKoop\)/);
   assert.match(fnSource('cleanLoaded'), /bestKoop:cleanKoop\(j\.koopRekord\|\|j\.bestKoop\)/);
   const go = fnSource('gameOver');
   assert.match(go, /if\(G\.coop\)\{ if\(waves>KB\.wave/); assert.match(go, /else if\(waves>B\.wave/);
-  assert.match(go, /if\(!ice && !G\.coop\) submitScore/);
-  assert.match(go, /meta\.runes \+= earned; const souls=soulsForRun\(G\.kills,waves\); meta\.souls=\(meta\.souls\|\|0\)\+souls;/);
+  assert.match(go, /if\(G\.world==="mittgard" && !G\.coop\) submitScore/);
+  assert.match(go, /meta\.runes \+= earned; const souls=Math\.round\(soulsForRun\(G\.kills,waves\)\*WG\(\)\.wr\); meta\.souls=\(meta\.souls\|\|0\)\+souls;/);
 });
 
 console.log(`${passed}/11 headless tests passed`);

@@ -26,9 +26,10 @@ function context(source, extras = {}) { const c = { ...extras }; vm.createContex
 let passed = 0;
 function test(name, fn) { fn(); passed++; console.log(`PASS ${name}`); }
 
-const iceData = [line(/const WORLDS = \{/) && block('const WORLDS = {'), line(/const worldOpen = [^\n]+/), block('const ICE_SKILLS = [', '[', ']'),
+const heroStub = { GODS: { donar: {}, ulfr: {} }, heroLv: () => 0, G: null };
+const iceData = [line(/const WORLDS = \{/) && block('const WORLDS = {'), block('const META = {'), line(/const WLIST = [^\n]+/), line(/const machtOf = [^\n]+/), line(/const pathN = [^\n]+/), line(/const macht = [^\n]+/), line(/const machtMax = [^\n]+/), line(/const worldOpen = [^\n]+/), block('const ICE_SKILLS = [', '[', ']'), line(/ICE_SKILLS\.forEach\(k=>\{ k\.w="eis"; \}\);/), block('{ const P=(w,br,pre,c)'),
   line(/const iceOwned = [^\n]+/), line(/const cleanIce = [^\n]+/),
-  'Object.assign(globalThis, { WORLDS, worldOpen, ICE_SKILLS, iceOwned, cleanIce });'].join('\n');
+  'Object.assign(globalThis, { META, WORLDS, worldOpen, machtMax, ICE_SKILLS, iceOwned, cleanIce });'].join('\n');
 
 test("Version 36 or later with credit", () => {
   const v = +html.match(/const GAME_VERSION = (\d+);/)[1];
@@ -37,29 +38,31 @@ test("Version 36 or later with credit", () => {
   assert.match(html, /id="credit">Made by a Legend NMO<\/div>/);
 });
 
-test('Niflheim is a world of its own, locked until wave 20 in Midgard', () => {
-  const c = context(iceData, { meta: { best: { wave: 19 }, ach: {} } });
-  assert.deepEqual(Object.keys(c.WORLDS), ['mittgard', 'eis']);
+test('Six worlds, each opened by strength (Macht); Niflheim also by wave 20 in Midgard', () => {
+  const c = context(iceData, { ...heroStub, meta: { best: { wave: 19 }, ach: {}, up: {} } });
+  const ids = Object.keys(c.WORLDS); assert.deepEqual(ids, ['mittgard', 'eis', 'jotun', 'muspel', 'helheim', 'ragnarok']);
+  for (let i = 1; i < ids.length; i++) for (const k of ['macht', 'hp', 'dmg', 'pw', 'wr']) { const a = c.WORLDS[ids[i - 1]][k] ?? 0; assert.ok(c.WORLDS[ids[i]][k] > a, `${ids[i]} ${k} rises`); }
+  for (const id of ids.slice(1)) { const M = c.WORLDS[id].macht; c.meta.up = { hp: M * 6 - 1 }; assert.equal(c.worldOpen(id), false, id + ' below'); c.meta.up = { hp: M * 6 }; assert.equal(c.worldOpen(id), true, id + ' reached'); } c.meta.up = {};
   assert.equal(c.worldOpen('mittgard'), true);
   assert.equal(c.worldOpen('eis'), false);
   c.meta.best.wave = 20; assert.equal(c.worldOpen('eis'), true);
   c.meta.best.wave = 3; c.meta.ach.w20 = 123; assert.equal(c.worldOpen('eis'), true, 'achievement unlocks too');
   assert.doesNotMatch(fnSource('waveUpdate'), /enterIce/, 'Midgard no longer turns into ice after wave 20');
-  assert.match(fnSource('newRun'), /world==="eis"\?"eis":"mittgard"/);
+  assert.match(fnSource('newRun'), /G\.world=wid\(world\)/);
   assert.match(fnSource('startGame'), /newRun\(god, selWorld[,)]/);
 });
 
-test('Menu flow: Solo/Koop, world choice, hero choice, Ragnarök starten', () => {
-  for (const id of ['btn-solo', 'btn-koop', 'ov-worlds', 'ov-heroes', 'btn-start', 'btn-shop3', 'btn-heroes-worlds', 'btn-heroes-menu'])
+test('Menu flow: Solo/Koop, world choice, hero choice, Kampf starten', () => {
+  for (const id of ['btn-solo', 'btn-koop', 'ov-worlds', 'ov-heroes', 'btn-start', 'btn-shop3', 'btn-heroes-worlds', 'btn-heroes-menu', 'btn-worlds2', 'btn-title2'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /id="btn-koop" type="button"/); // v38: Koop ist offen
-  assert.match(html, />Ragnarök starten</);
+  assert.match(html, />Kampf starten</);
   assert.match(script, /\$\("btn-menu"\)\.addEventListener\("click", (toHeroes\)|\(\)=>\{ if\(NET\.guest\|\|NET\.host\) netLeave\(\); else toHeroes\(\); \}\))/, 'after a run back to hero choice');
 });
 
-test('Snowstorms replace fog in Niflheim, Midgard events unchanged', () => {
-  const c = context(fnSource('waveEvent'));
-  const old = w => w % 7 === 0 ? 'blutmond' : (w >= 6 && w % 5 !== 0 && w % 4 === 2) ? 'nebel' : null;
+test('Snowstorms replace fog in Niflheim, Midgard gets thunderstorms', () => {
+  const c = context(block('const WORLDS = {') + fnSource('waveEvent'));
+  const old = w => w % 7 === 0 ? 'blutmond' : w % 5 === 0 ? null : (w >= 6 && w % 4 === 2) ? 'nebel' : (w >= 8 && w % 4 === 0) ? 'gewitter' : null;
   for (let w = 1; w <= 40; w++) assert.equal(c.waveEvent(w, false), old(w), `wave ${w}`);
   const ice = []; for (let w = 1; w <= 20; w++) { const e = c.waveEvent(w, true); assert.notEqual(e, 'nebel'); if (e === 'schneesturm') ice.push(w); }
   assert.ok(ice.length >= 5, `storms: ${ice}`);
@@ -68,34 +71,35 @@ test('Snowstorms replace fog in Niflheim, Midgard events unchanged', () => {
 });
 
 test('Forge: 10 more stages per stat upgrade once Niflheim is open', () => {
-  const metaDecl = block('const META = {');
-  const c = context(`${metaDecl}\n${iceData}\n${line(/const metaMax = [^\n]+/)}\nglobalThis.META=META; globalThis.metaMax=metaMax;`, { meta: { best: { wave: 5 }, ach: {} } });
+  const c = context(`${iceData}\n${line(/const metaMax = [^\n]+/)}\nglobalThis.META=META; globalThis.metaMax=metaMax;`, { ...heroStub, meta: { best: { wave: 5 }, ach: {}, up: {} } });
   const ext = Object.keys(c.META).filter(k => c.META[k].ext);
   assert.equal(ext.length, 12);
   for (const k of ['reroll', 'start', 'revive']) assert.ok(!c.META[k].ext, k);
   assert.equal(c.metaMax('armor'), 10); assert.equal(c.metaMax('hp'), 20);
   c.meta.best.wave = 20;
   assert.equal(c.metaMax('armor'), 20); assert.equal(c.metaMax('hp'), 30); assert.equal(c.metaMax('revive'), 2);
+  c.meta.up = { hp: 660 }; assert.equal(c.metaMax('armor'), 40, 'each higher world: 5 more'); assert.equal(c.metaMax('hp'), 50);
   assert.match(fnSource('cleanUp'), /0,META\[k\]\.max\+\(META\[k\]\.ext\|\|0\)\)/); assert.match(fnSource('cleanLoaded'), /clean=cleanUp\(up\)/);
 });
 
-test('Ice skill tree: 10 unique skills, valid prerequisites, rising costs', () => {
-  const c = context(iceData, { meta: {} });
-  const S = c.ICE_SKILLS, ids = S.map(k => k.id);
-  assert.equal(S.length, 10);
-  assert.equal(new Set(ids).size, 10);
+test('Six paths: 10 skills in Niflheim, 7 in every higher world, valid prerequisites, rising costs', () => {
+  const c = context(iceData, { ...heroStub, meta: {} });
+  const all = c.ICE_SKILLS; assert.equal(new Set(all.map(k => k.id)).size, all.length);
+  for (const w of Object.keys(c.WORLDS).slice(1)) { const S = all.filter(k => k.w === w), ids = S.map(k => k.id);
+  assert.equal(S.length, w === 'eis' ? 10 : 7, w);
   for (const k of S) {
     assert.ok(k.name && k.d && k.rune && k.cost > 0, k.id);
     for (const n of k.need) { assert.ok(ids.includes(n), `${k.id} needs ${n}`); assert.ok(S.find(x => x.id === n).tier < k.tier); }
     if (k.tier > 1) assert.ok(k.need.length > 0, `${k.id} has a parent`);
   }
-  assert.ok(S.filter(k => k.tier === 1).every(k => k.cost < S.find(x => x.tier === 4).cost));
+  assert.ok(S.filter(k => k.tier === 1).every(k => k.cost < Math.max(...S.map(x => x.cost)))); }
 });
 
 test('Buying follows the tree and costs runes', () => {
-  const meta = { runes: 2000, ice: {} };
-  const c = context(`${iceData}\n${fnSource('buyIce')}`, { meta, saveMeta: () => {} });
+  const meta = { runes: 2000, ice: {}, best: { wave: 20 }, up: {} };
+  const c = context(`${iceData}\n${fnSource('buyIce')}`, { ...heroStub, meta, saveMeta: () => {} });
   assert.equal(c.buyIce('glut'), false, 'needs Bärenfell first');
+  const far = c.ICE_SKILLS.find(k => k.w === 'jotun' && k.tier === 1); assert.equal(c.buyIce(far.id), false, 'path of a closed world');
   assert.equal(c.buyIce('pelz'), true);
   assert.equal(meta.runes, 1700);
   assert.equal(c.buyIce('pelz'), false, 'not twice');
@@ -105,8 +109,7 @@ test('Buying follows the tree and costs runes', () => {
 });
 
 test('v34 save loads, v36 save keeps the ice path, unknown ids are dropped', () => {
-  const metaDecl = block('const META = {');
-  const c = context(`${metaDecl}\n${iceData}\n${fnSource('cleanUp')}\n${fnSource('cleanLoaded')}\n${fnSource('parseSave')}\n${fnSource('readAny')}`, {
+  const c = context(`${iceData}\n${line(/const cleanBestW = [^\n]+/)}\n${fnSource('cleanUp')}\n${fnSource('cleanLoaded')}\n${fnSource('parseSave')}\n${fnSource('readAny')}`, {
     GODS: { donar: {}, ulfr: {}, skadi: {}, hel: {} }, ACH: [], cleanNick: s => String(s || ''),
     meta: {}, cleanHeroes: () => ({}), cleanKoop: () => ({}), clamp: (x, a, b) => Math.max(a, Math.min(b, x)), migrateMeta: m => m,
   });
@@ -116,6 +119,8 @@ test('v34 save loads, v36 save keeps the ice path, unknown ids are dropped', () 
   assert.deepEqual(JSON.parse(JSON.stringify(a.ice)), {});
   const b = c.readAny(JSON.stringify({ ...v34, version: 36, eispfad: { pelz: true, schuh: true, hack: true, glut: 'yes' } }));
   assert.deepEqual(JSON.parse(JSON.stringify(b.ice)), { pelz: true, schuh: true });
+  const d = c.readAny(JSON.stringify({ ...v34, version: 60, rekordWelten: { jotun: { wave: 9, kills: 80, god: 'hel' }, foo: { wave: 99 } } }));
+  assert.equal(d.bestW.jotun.wave, 9); assert.deepEqual(Object.keys(d.bestW), ['jotun'], 'unknown worlds are dropped');
 });
 
 test('Save file writes the ice path', () => {
@@ -123,7 +128,7 @@ test('Save file writes the ice path', () => {
   assert.match(fnSource('applyLoaded'), /meta\.ice=cleanIce\(meta\.ice\)/);
 });
 
-test('New level-up choices: 2 weapons and 3 gifts, one more slot in the ice world', () => {
+test('New level-up choices: 2 weapons and 3 gifts, one more slot outside Midgard', () => {
   for (const id of ['frostnova', 'eiszapfen']) assert.match(script, new RegExp(`\\n  ${id}:\\{ name:"[^"]+", rune:"[^"]+", max:10, ice:true,`));
   for (const id of ['zaeh', 'weisheit', 'scharf']) assert.match(script, new RegExp(`\\n  ${id}:\\{ name:"[^"]+", rune:"[^"]+", max:10, d:"`));
   const c = context(line(/const slotMax = [^\n]+/) + '\nglobalThis.slotMax = slotMax;', { G: { world: 'mittgard' } });
@@ -133,13 +138,13 @@ test('New level-up choices: 2 weapons and 3 gifts, one more slot in the ice worl
   assert.match(fnSource('weaponsUpdate'), /id==="frostnova"/); assert.match(fnSource('weaponsUpdate'), /id==="eiszapfen"/);
 });
 
-test('Niflheim run: new map, frost enemies, wolves and saves', () => {
-  assert.match(fnSource('enterIce'), /G\.world="eis"; if\(decorWorld!=="eis"\) genDecor\("eis"\)/);
-  assert.match(fnSource('spawnEnemy'), /if\(G\.world==="eis"\)\{ e\.ice=true; e\.hp\*=ICE_HP; e\.maxHp\*=ICE_HP; e\.dmg\*=ICE_DMG; \}/);
-  assert.match(fnSource('pickKind'), /return "golem"/);
+test('World runs: own map, world strength for enemies, records per world', () => {
+  assert.match(fnSource('newRun'), /genDecor\(G\.world,SEEDN\)/);
+  assert.match(fnSource('spawnEnemy'), /m=W\.hp\*Math\.pow\(W\.g,w-1\)/); assert.match(fnSource('spawnEnemy'), /e\.dmg\*=W\.dmg\*Math\.pow\(W\.dg,w-1\)/);
+  assert.match(fnSource('pickKind'), /KINDS\[G\.world\]/); assert.match(script, /const KINDS\s*=\s*\{[\s\S]{0,200}golem:/);
   assert.match(script, /golem:\{ hp:110,/);
   assert.match(fnSource('saveJSON'), /rekordNiflheim:/);
-  assert.match(fnSource('gameOver'), /if\(!ice( && !G\.coop)?\) submitScore/);
+  assert.match(fnSource('gameOver'), /if\(G\.world==="mittgard" && !G\.coop\) submitScore/);
 });
 
 console.log(`${passed}/11 headless tests passed`);

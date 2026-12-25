@@ -16,7 +16,7 @@ ok('json save', JSON.parse(require('fs').readFileSync('qa.json','utf8')).runensc
 await p.evaluate(()=>localStorage.clear()); await p.reload(); await p.waitForTimeout(300); await p.tap('#btn-save'); await p.setInputFiles('#load-file','qa.json'); await p.waitForTimeout(200); await p.tap('#btn-load'); await p.waitForTimeout(200); await p.tap('#btn-saveback');
 ok('json load', (await p.evaluate(()=>__gw.meta.runes>=0)) && (await p.evaluate(()=>__gw.meta.up.hp===1))); ok('json load ice', await p.evaluate(()=>!!__gw.meta.ice.pelz));
 await p.evaluate(()=>{ __gw.meta.souls=200; }); await p.tap('#btn-shop'); ok('hero hall', (await p.$$('#shop-gods [data-shopgod]')).length===4); await p.tap('[data-shopgod=skadi]'); await p.tap('[data-hero-up=skadi]'); ok('hero level up', await p.evaluate(()=>__gw.heroLv('skadi')===1 && __gw.meta.souls===160)); ok('hero msg', (await p.textContent('#hero-msg')).includes('Skadi')); await p.screenshot({path:'qa_hall.png'}); await p.tap('#btn-shopback');
-await p.tap('#btn-ach'); ok('achievements', (await p.$$('#ach-list .card')).length===16); await p.tap('#btn-board'); ok('board', !(await p.isHidden('#ov-board'))); await p.tap('#btn-board-ach'); await p.tap('#btn-achback');
+await p.tap('#btn-ach'); ok('achievements', (await p.$$('#ach-list .card')).length===22); await p.tap('#btn-board'); ok('board', !(await p.isHidden('#ov-board'))); await p.tap('#btn-board-ach'); await p.tap('#btn-achback');
 await p.tap('#btn-solo'); ok('world choice', !(await p.isHidden('#ov-worlds'))); ok('Niflheim locked', await p.isDisabled('[data-world=eis]')); ok('Koop open', await p.evaluate(()=>!document.getElementById('btn-koop').disabled));
 await p.tap('[data-world=mittgard]'); ok('hero choice', !(await p.isHidden('#ov-heroes')));
 await p.tap('[data-god=skadi]'); ok('hero selected', await p.evaluate(()=>!document.getElementById('btn-start').disabled)); await p.tap('#btn-start'); await p.waitForTimeout(1500); ok('game running', await p.evaluate(()=>__gw.state==='play' && __gw.G.world==='mittgard'));
@@ -37,7 +37,7 @@ await p.tap('#btn-menu'); await p.tap('#btn-shop3'); ok('forge extended', (await
 // Koop (v38): world, two gods, shared waves, own HP bars, card turns, revive, game over when both are down
 await p.tap('#btn-koop'); ok('koop mode choice', !(await p.isHidden('#ov-koop'))); await p.tap('#btn-koop-local'); ok('koop world choice', !(await p.isHidden('#ov-worlds'))); await p.tap('[data-world=mittgard]');
 ok('koop step player 1', (await p.textContent('#heroes-sub')).includes('Spieler 1') && (await p.textContent('#heroes-title')).includes('Koop'));
-await p.tap('[data-god=ulfr]'); await p.tap('#btn-start'); ok('koop step player 2', (await p.textContent('#heroes-sub')).includes('Spieler 2') && (await p.textContent('#btn-start')).includes('Ragnarök'));
+await p.tap('[data-god=ulfr]'); await p.tap('#btn-start'); ok('koop step player 2', (await p.textContent('#heroes-sub')).includes('Spieler 2') && (await p.textContent('#btn-start')).includes('Kampf starten'));
 await p.tap('[data-god=skadi]'); await p.tap('#btn-start'); await p.waitForTimeout(1200);
 ok('koop running', await p.evaluate(()=>__gw.state==='play' && __gw.G.coop && __gw.PL1().god==='ulfr' && __gw.PL2().god==='skadi'));
 ok('two HP bars', !(await p.isHidden('#mates')) && (await p.textContent('#mates')).includes('Skadi') && (await p.textContent('#hptext')).includes('Ulfr'));
@@ -61,6 +61,6 @@ await p.evaluate(()=>{ __gw.down(1); }); await p.waitForTimeout(400); ok('both d
 ok('solo record untouched', await p.evaluate(b=>JSON.stringify(__gw.meta.best)===b, best0)); ok('koop record saved', await p.evaluate(()=>!!(__gw.meta.bestKoop&&__gw.meta.bestKoop.mittgard)));
 await p.tap('#btn-again'); await p.waitForTimeout(500); ok('koop again', await p.evaluate(()=>__gw.state==='play' && __gw.G.coop && __gw.PL2().god==='skadi'));
 await p.tap('#pausebtn'); await p.tap('#btn-quit'); await p.waitForTimeout(400); await p.tap('#btn-menu'); ok('back to koop hero choice', (await p.textContent('#heroes-sub')).includes('Spieler 1'));
-await p.tap('#btn-heroes-menu'); await p.tap('#btn-solo'); await p.tap('[data-world=mittgard]'); ok('solo again after koop', (await p.textContent('#heroes-sub'))==='Wähle deinen Gott' && (await p.textContent('#btn-start'))==='Ragnarök starten');
+await p.tap('#btn-heroes-menu'); await p.tap('#btn-solo'); await p.tap('[data-world=mittgard]'); ok('solo again after koop', (await p.textContent('#heroes-sub'))==='Wähle deinen Gott' && (await p.textContent('#btn-start'))==='Kampf starten');
 console.log('errors',err); await b.close();
 })();

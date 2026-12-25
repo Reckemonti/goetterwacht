@@ -1,8 +1,17 @@
 # Status
 
-Stand: 25.12.2026, Version 59
+Stand: 25.12.2026, Version 60 (Branch, noch nicht live; live ist 59)
 
 ## Zuletzt geändert
+- Version 60 (Claude, Wunsch Nico: schwerer, mehr Welten, 3D-Karten wie League of Legends, lebendige Welt, episches Hauptmenü):
+  - **Sechs Welten** statt zwei: Midgard, Niflheim, Jötunheim, Muspelheim, Helheim, Ragnarök (`WORLDS`). Sie öffnen sich über **Macht** (Schmiede, Heldengrad, Pfade) bei 0, 15, 35, 55, 80 und 110; Niflheim weiterhin auch mit Welle 20 in Midgard.
+  - **Karten** mit Mauern, Engstellen und Öffnungen, jede Runde neu aus einer Zahl erzeugt (`genWalls`, `SEEDM`); Gegner finden den Weg (`flowTick`). Schräge 3D-Ansicht mit Höhen, Klippen, Abgründen und kleiner Karte (`render3d`).
+  - **Welt ist aktiv:** Fallen, Abgründe, Blitze, Felsen, Lava, Eis und Totenhände. Dieser Schaden rechnet in Anteilen vom Leben, Rüstung hilft nicht (`hitPlayer(…,pct)`). Darum reicht Stehenbleiben nicht mehr.
+  - **Vier neue Pfade** mit je 7 Fähigkeiten, Heldengrad bis 20 ab Jötunheim, mehr Schmiede-Ränge je Welt, höhere Belohnung in höheren Welten.
+  - **Nach dem Spiel** direkt «Welt wählen» oder «Hauptmenü» (nur solo; online bleibt «Verlassen»).
+  - **Hauptmenü:** Götter kämpfen gegen Fenrir, dazu Midgardschlange, Drache, Heere, Blitze und Sternschnuppen (`showStep`, `showBack`, `showFront`).
+  - **Gemessen mit dem Autopiloten** (`werkzeuge/balance.js`, spielt schlechter als ein Mensch, kleine Stichproben): Einstieg in jede Welt im Schnitt etwa 3 bis 5 Wellen; Max-Ausbau, der stehen bleibt: Midgard 7, Niflheim 5, Jötunheim 3 bis 4 Wellen.
+  - Tests gw36 bis gw38, `qa.js` und `ton-test.js` bewusst auf die neuen Regeln angepasst. Versionen 59 und 60 können nicht zusammen online spielen.
 - Version 59 (Claude, Wunsch Nico: Spielstand samt letzter Runde aufs Handy mitnehmen):
   - **Mitnehmen** (`ov-take`), erreichbar in der Pause (solo) und unter «Spielstand»: QR-Code, Link teilen oder kopieren, Datei. Immer mit laufender Runde (Welle, Stufe, Waffen, Gaben, Leben).
   - **Ankunft** (`ov-get`): Link `#stand=…` öffnen, Platz 1 bis 3 wählen (belegte brauchen zwei Mal Tippen), «Weiterspielen». Der Stand steckt gepackt hinter dem `#` und geht an keinen Server.
