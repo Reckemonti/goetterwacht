@@ -89,7 +89,8 @@ test('A version 33 JSON save loads with defaults for all forge fields', () => {
   for (let i = metaOpen; i < script.length; i++) { if (script[i] === '{') depth++; else if (script[i] === '}' && --depth === 0) { metaEnd = i + 1; break; } }
   assert.ok(metaEnd > 0);
   const metaDecl = script.slice(metaStart, metaEnd).replace(/^const META/, 'const META');
-  const c = context(`${metaDecl}\n${fnSource('readAny')}`, {
+  const c = context(`${metaDecl}\n${fnSource('cleanUp')}\n${fnSource('cleanLoaded')}\n${fnSource('parseSave')}\n${fnSource('readAny')}`, {
+    GODS: { donar: {}, ulfr: {}, skadi: {}, hel: {} }, ACH: [], cleanNick: s => String(s || ''),
     clamp: (x, a, b) => Math.max(a, Math.min(b, x)), migrateMeta: m => m, cleanIce: () => ({}), cleanHeroes: () => ({}), cleanKoop: () => ({}),
   });
   const loaded = c.readAny(JSON.stringify({ version: 33, runen: 120, runenschmiede: { hp: 2 }, rekord: { wave: 8, kills: 15, god: 'donar' } }));

@@ -63,7 +63,7 @@ test('Saves: old saves load with level 0, bad values are clamped', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(c.cleanHeroes(undefined))), { donar: 0, ulfr: 0, skadi: 0 });
   assert.deepEqual(JSON.parse(JSON.stringify(c.cleanHeroes({ donar: 3, ulfr: 99, skadi: -2, loki: 5 }))), { donar: 3, ulfr: 10, skadi: 0 });
   assert.match(fnSource('saveJSON'), /seelen:meta\.souls\|\|0, helden:cleanHeroes\(meta\.heroLv\)/);
-  assert.match(fnSource('readAny'), /heroLv:cleanHeroes\(j\.helden\|\|j\.heroLv\)/);
+  assert.match(fnSource('cleanLoaded'), /heroLv:cleanHeroes\(j\.helden\|\|j\.heroLv\)/);
 });
 
 test('Souls per run and hero bonuses reach the run', () => {

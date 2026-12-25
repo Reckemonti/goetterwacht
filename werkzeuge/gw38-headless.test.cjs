@@ -143,7 +143,7 @@ test('Saves: Koop record is separate, old saves load without it', () => {
   assert.deepEqual(JSON.parse(JSON.stringify(ck(undefined))), {});
   assert.deepEqual(JSON.parse(JSON.stringify(ck({ mittgard: { wave: '12', kills: 4000.7, gods: ['donar', 'skadi', 'hel', 'x'] }, foo: { wave: 3 } }))), { mittgard: { wave: 12, kills: 4000, gods: ['donar', 'skadi', 'hel'] } });
   assert.match(fnSource('saveJSON'), /seelen:meta\.souls\|\|0, helden:cleanHeroes\(meta\.heroLv\), koopRekord:cleanKoop\(meta\.bestKoop\)/);
-  assert.match(fnSource('readAny'), /bestKoop:cleanKoop\(j\.koopRekord\|\|j\.bestKoop\)/);
+  assert.match(fnSource('cleanLoaded'), /bestKoop:cleanKoop\(j\.koopRekord\|\|j\.bestKoop\)/);
   const go = fnSource('gameOver');
   assert.match(go, /if\(G\.coop\)\{ if\(waves>KB\.wave/); assert.match(go, /else if\(waves>B\.wave/);
   assert.match(go, /if\(!ice && !G\.coop\) submitScore/);

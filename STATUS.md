@@ -1,8 +1,14 @@
 # Status
 
-Stand: 24.12.2026, Version 58
+Stand: 25.12.2026, Version 59
 
 ## Zuletzt geändert
+- Version 59 (Claude, Wunsch Nico: Spielstand samt letzter Runde aufs Handy mitnehmen):
+  - **Mitnehmen** (`ov-take`), erreichbar in der Pause (solo) und unter «Spielstand»: QR-Code, Link teilen oder kopieren, Datei. Immer mit laufender Runde (Welle, Stufe, Waffen, Gaben, Leben).
+  - **Ankunft** (`ov-get`): Link `#stand=…` öffnen, Platz 1 bis 3 wählen (belegte brauchen zwei Mal Tippen), «Weiterspielen». Der Stand steckt gepackt hinter dem `#` und geht an keinen Server.
+  - Datei und GW1-Code enthalten die Runde auch; alte Dateien und Codes gehen weiter. Der Link lässt sich auch ins Textfeld einfügen.
+  - Beim Laden wird jetzt alles geprüft und bereinigt (`cleanLoaded`, `runClean`), weil Links von irgendwem kommen können. Ton, Musik und Gaben-Einstellung bleiben die des Geräts.
+  - Es ist eine Kopie, kein automatischer Abgleich. QR-Bibliothek: qrcode-generator 2.0.4 (MIT), eingebaut.
 - Version 58 (Claude, Wunsch Nico: Charaktere komplett neu, aus ihren Fähigkeiten gedacht). Alles in `heroRig`, gilt für Spiel, Götterangriffe, Menü und Lobby:
   - **Donar:** Gewitterriese in Eisenpanzer, Wolken am Rücken, Bart aus Blitzen, Widderhelm.
   - **Ulfr:** aufrechter Wolf mit glühender Mähne, Krallen und zwei Äxten.

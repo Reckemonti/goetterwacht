@@ -76,7 +76,7 @@ test('Forge: 10 more stages per stat upgrade once Niflheim is open', () => {
   assert.equal(c.metaMax('armor'), 10); assert.equal(c.metaMax('hp'), 20);
   c.meta.best.wave = 20;
   assert.equal(c.metaMax('armor'), 20); assert.equal(c.metaMax('hp'), 30); assert.equal(c.metaMax('revive'), 2);
-  assert.match(fnSource('readAny'), /clamp\(v,0,META\[k\]\.max\+\(META\[k\]\.ext\|\|0\)\)/);
+  assert.match(fnSource('cleanUp'), /0,META\[k\]\.max\+\(META\[k\]\.ext\|\|0\)\)/); assert.match(fnSource('cleanLoaded'), /clean=cleanUp\(up\)/);
 });
 
 test('Ice skill tree: 10 unique skills, valid prerequisites, rising costs', () => {
@@ -106,7 +106,8 @@ test('Buying follows the tree and costs runes', () => {
 
 test('v34 save loads, v36 save keeps the ice path, unknown ids are dropped', () => {
   const metaDecl = block('const META = {');
-  const c = context(`${metaDecl}\n${iceData}\n${fnSource('readAny')}`, {
+  const c = context(`${metaDecl}\n${iceData}\n${fnSource('cleanUp')}\n${fnSource('cleanLoaded')}\n${fnSource('parseSave')}\n${fnSource('readAny')}`, {
+    GODS: { donar: {}, ulfr: {}, skadi: {}, hel: {} }, ACH: [], cleanNick: s => String(s || ''),
     meta: {}, cleanHeroes: () => ({}), cleanKoop: () => ({}), clamp: (x, a, b) => Math.max(a, Math.min(b, x)), migrateMeta: m => m,
   });
   const v34 = { spiel: 'Götterwacht', format: 2, version: 34, runen: 500, runenschmiede: { hp: 3, revive: 1 }, rekord: { wave: 17, kills: 900, god: 'skadi' }, erfolge: { w5: 1 } };

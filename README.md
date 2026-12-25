@@ -28,7 +28,7 @@ PC: `W` `A` `S` `D` oder Pfeiltasten, `Esc` Pause. Handy: Daumen aufs Feld und z
 Online-Koop: jeder steuert normal auf seinem Gerät. Koop am gleichen Gerät: Spieler 1 `W` `A` `S` `D`, Spieler 2 Pfeiltasten. Auf Handy oder Tablet steuert die linke Bildhälfte Spieler 1, die rechte Spieler 2.
 
 ## Spielstand
-Automatisch im Browser. **⬇ Spielstand speichern** lädt eine JSON-Datei herunter, **⬆ Spielstand laden** stellt alles wieder her.
+Automatisch im Browser. **Mitnehmen** (in der Pause oder unter «Spielstand») bringt alles samt laufender Runde auf ein anderes Gerät: QR-Code scannen, Link öffnen oder Datei laden.
 
 ## Dateien
 | Datei | Zweck |
@@ -49,5 +49,6 @@ Automatisch im Browser. **⬇ Spielstand speichern** lädt eine JSON-Datei herun
 | `PLAN.md` | Offene Aufgaben (GW-1 bis GW-8) und Routine-Entscheide |
 | `werkzeuge/gw34-headless.test.cjs` | Test Münzwurf und Credit (`node werkzeuge/gw34-headless.test.cjs`) |
 | `werkzeuge/gw37-headless.test.cjs` | Test Götterschmiede (`node werkzeuge/gw37-headless.test.cjs`) |
+| `werkzeuge/mitnehmen.js` | Test Spielstand mitnehmen: Link, QR-Code, Datei, Platzwahl, fremde und kaputte Links (`node werkzeuge/mitnehmen.js index.html`) |
 | `werkzeuge/gw38-headless.test.cjs` | Test Koop: Spielertausch, Kartenreihenfolge, Wiederbeleben, Leine, Gegner zu zweit, Solo unverändert, Spielstand (`node werkzeuge/gw38-headless.test.cjs`) |
 | `werkzeuge/gw36-headless.test.cjs` | Test Welten, Menü, Schmiede-Stufen, Pfad nach Niflheim, neue Gaben, Spielstand v34 (`node werkzeuge/gw36-headless.test.cjs`) |
