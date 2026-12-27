@@ -55,11 +55,11 @@ const { chromium } = require('playwright');
   const goTxt = await p.textContent('#btn-run-go');
   ok('Knopftext "Fortfahren (Welle 5, Stufe N)"', /Fortfahren \(Welle 5, Stufe \d+\)/.test(goTxt));
   await click('#btn-run-go');
-  ok('nach Fortfahren: Pause offen', await p.evaluate(() => __gw.state === 'pause') && !(await hidden('ov-pause')));
+  ok('nach Fortfahren: Runde läuft ohne Pause, kurz geschützt', await p.evaluate(() => __gw.state === 'play' && __gw.G.inv > 1) && await hidden('ov-pause'));
   const snapB = await snap();
   ok('Werte stimmen (Welle, Stufe, Waffen, Passive, Leben, Schicksal, Werte)', snapA === snapB);
   if (snapA !== snapB) { console.log(snapA); console.log(snapB); }
-  await click('#btn-resume'); await W(2500);
+  await W(2500);
   const run = await p.evaluate(() => ({ s: __gw.state, wave: __gw.G.wave, t: __gw.G.time, alive: __gw.alive(), fx: __gw.G.phase }));
   ok('Spiel laeuft weiter (Zeit, Gegner)', run.s === 'play' && run.t > 321 && run.alive > 0 && run.wave === 5);
   // bis zur naechsten Welle spielen lassen

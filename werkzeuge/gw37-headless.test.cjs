@@ -76,13 +76,19 @@ test('Souls per run and hero bonuses reach the run', () => {
   assert.match(ap, /\(1\+\(G\.hl\|\|0\)\*HERO\[G\.god\]\.dmg\)/); assert.match(ap, /\(1\+\(G\.hl\|\|0\)\*HERO\[G\.god\]\.spd\)/);
 });
 
+test('Every hero level 0 to 20 has its own look', () => {
+  const c = context(block('const LOOK={') + line(/const LPART=[^\n]+/) + 'globalThis.LOOK=LOOK; globalThis.LPART=LPART;');
+  assert.equal(c.LPART.length, 21);
+  for (const id of ['donar', 'ulfr', 'skadi', 'hel']) { const L = c.LOOK[id]; assert.equal(L.length, 21, id); assert.equal(new Set(L.map(x => x[0])).size, 21, id + ' names'); assert.equal(new Set(L.map(x => x.slice(1).join())).size, 21, id + ' colours'); }
+});
+
 test('Heldenhalle lives in the Ruhmeshalle, heroes drawn by stage', () => {
   assert.match(html, /id="hero-hall"/); assert.match(html, /id="souls-hall"/);
   assert.match(script, /renderHall\(\)/);
   const spr = fnSource('heroRig');
-  for (const n of ['st>=2', 'st>=3', 'st>=4']) assert.ok(spr.includes(n), n);
+  for (const n of ['st>=4', 'st>=7', 'st>=10']) assert.ok(spr.includes(n), n);
   assert.match(fnSource('heroSpr'), /heroRig\(g,id,st/);   // Menübilder zeigen dieselbe Figur wie das Spiel (v56)
-  assert.match(script, /heroAnim\(G\.god,heroStage\(G\.hl\|\|0\)/);
+  assert.match(script, /heroAnim\(G\.god,G\.hl\|\|0,/);
 });
 
-console.log(`${passed}/6 headless tests passed`);
+console.log(`${passed}/7 headless tests passed`);
