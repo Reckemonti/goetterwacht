@@ -1,8 +1,15 @@
 # Status
 
-Stand: 27.12.2026, Version 60 (live)
+Stand: 27.12.2026, Version 61 (fertig auf dem Arbeitszweig, live ist Version 60)
 
 ## Zuletzt geändert
+- Version 61 (Claude, Wunsch Nico: Look je Stufe, laufen wie in League of Legends, echter Waffenschwung):
+  - **21 Looks je Gott:** jeder Heldengrad 0 bis 20 hat eigenen Namen, Farben und Ausrüstung (`LOOK`, `LPART`). Die Figur bleibt gleich gross.
+  - **Laufen am PC mit Rechtsklick** (gedrückt halten: folgt dem Zeiger) und **Wegpunkt auf der kleinen Karte** (Links- oder Rechtsklick). Der Held findet den Weg um Mauern und Abgründe (`MV`, `mvSet`, `mvDir`). Tasten brechen ab. Solo und online; nicht zu zweit an einem Gerät für Spieler 2.
+  - **Schwung im Raum:** Arm und Waffe laufen in einem Bogen um den Körper, mit Dicke, Verkürzung, Klingenspur und Drehung des Oberkörpers (`SW3`, `pose3`, `arm3`, `hold3`). 9 statt 6 Armstellungen.
+  - **Hel** hält die Sense nach unten. **Vidar** neu gezeichnet: Astkrone, Blättermantel, Eisenmaske, Runenklinge.
+  - **Start ohne Pause:** «Fortfahren» läuft sofort weiter, 3 Sekunden unverwundbar; ein kurzer Fokuswechsel hält nicht mehr an.
+  - Neue Prüfung `werkzeuge/laufen.js`. Versionen 60 und 61 nicht zusammen online spielen.
 - Version 60 (Claude, Wunsch Nico: schwerer, mehr Welten, 3D-Karten wie League of Legends, lebendige Welt, episches Hauptmenü):
   - **Sechs Welten** statt zwei: Midgard, Niflheim, Jötunheim, Muspelheim, Helheim, Ragnarök (`WORLDS`). Sie öffnen sich über **Macht** (Schmiede, Heldengrad, Pfade) bei 0, 15, 35, 55, 80 und 110; Niflheim weiterhin auch mit Welle 20 in Midgard.
   - **Karten** mit Mauern, Engstellen und Öffnungen, jede Runde neu aus einer Zahl erzeugt (`genWalls`, `SEEDM`); Gegner finden den Weg (`flowTick`). Schräge 3D-Ansicht mit Höhen, Klippen, Abgründen und kleiner Karte (`render3d`).

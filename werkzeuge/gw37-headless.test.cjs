@@ -91,4 +91,9 @@ test('Heldenhalle lives in the Ruhmeshalle, heroes drawn by stage', () => {
   assert.match(script, /heroAnim\(G\.god,G\.hl\|\|0,/);
 });
 
-console.log(`${passed}/7 headless tests passed`);
+test('Weapons swing around the body in space, not only up and down (v61)', () => {
+  const c = context(block('const SW3={') + line(/const RAD=[^\n]+/) + fnSource('pose3') + 'globalThis.SW3=SW3; globalThis.pose3=pose3;', { clamp: (v, a, b) => Math.max(a, Math.min(b, v)), easeO: t => 1 - (1 - t) ** 3 });
+  for (const k of Object.keys(c.SW3)) { const P = [.61, .67, .73, .8, .88, .97].map(a => c.pose3(k, a)); assert.ok(P[0].d[0] < 0, k + ' winds up behind'); assert.ok(Math.max(...P.map(p => p.d[0])) > .6, k + ' reaches the front'); const z = P.map(p => p.d[2]); assert.ok(Math.max(...z) - Math.min(...z) > 1, k + ' moves through depth'); const y = P.map(p => p.d[1]); assert.ok(Math.max(...z) - Math.min(...z) > Math.max(...y) - Math.min(...y), k + ' more round than up and down'); }
+});
+
+console.log(`${passed}/8 headless tests passed`);
