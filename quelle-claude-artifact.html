@@ -21,7 +21,7 @@ body{background:var(--night);color:var(--ink);font:16px/1.4 var(--font-ui);overf
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block;background:var(--night)}
 canvas#game3d{position:fixed;inset:0;width:100%;height:100%;display:block}canvas#game.an3d{background:none}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:var(--maus-an,pointer)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .coin-token{width:58px;height:58px;margin:12px auto;border:2px solid #c89a35;border-radius:50%;display:grid;place-items:center;color:#f2c14e;background:radial-gradient(circle at 35% 30%,#fff1b0,#b8860b 70%);font:700 27px serif;text-shadow:0 1px 2px #533d06;box-shadow:0 0 22px rgba(242,193,78,.28)}
 .coin-token.spin{animation:coin-flip 1.2s ease-in-out infinite}
@@ -143,7 +143,7 @@ h2.t{font-family:var(--font-display);font-weight:800;letter-spacing:.06em;margin
 .die.done{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 30px rgba(242,193,78,.35)}
 .cards.fate{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
 @media (max-width:560px){.cards.fate{grid-template-columns:1fr}}
-.cards.fate .card{cursor:default}
+.cards.fate .card{cursor:var(--maus,default)}
 .card.curse{border-color:#c2463a;box-shadow:0 0 0 1px #c2463a,0 0 30px rgba(194,70,58,.25)}
 .card.curse .ic{color:#ff7a6a}.card.curse .lvl{color:#ff7a6a}
 .die.cursed{border-color:#c2463a;color:#ff7a6a;box-shadow:0 0 0 1px #c2463a,0 0 30px rgba(194,70,58,.35)}
@@ -168,7 +168,7 @@ h2.t{font-family:var(--font-display);font-weight:800;letter-spacing:.06em;margin
 .board .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board .g{color:var(--mute);font-size:14px}
 .board .w{font-variant-numeric:tabular-nums;font-weight:700}
-.btn.big{font-size:20px;padding:12px 26px}.btn[disabled]{opacity:.45;cursor:default}
+.btn.big{font-size:20px;padding:12px 26px}.btn[disabled]{opacity:.45;cursor:var(--maus,default)}
 .cost{font-family:var(--font-display);color:var(--gold);font-size:14px;margin-top:6px}
 .lvl-n{font-family:var(--font-ui);font-size:13px;color:var(--gold);letter-spacing:.06em;margin-left:4px}
 .bar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c08a1e,var(--gold))}
@@ -182,7 +182,7 @@ input.nick{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius
 .build{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 @media (prefers-reduced-motion: reduce){.card{animation:none}#banner{transition:none}}
 /* Start: Fenrirs Auge im Dunkeln, Tippen überspringt */
-#intro{position:fixed;inset:0;z-index:200;background:var(--night);touch-action:none;cursor:pointer;transition:opacity .3s ease-out}
+#intro{position:fixed;inset:0;z-index:200;background:var(--night);touch-action:none;cursor:var(--maus-an,pointer);transition:opacity .3s ease-out}
 #intro.out{opacity:0;pointer-events:none}
 /* Spiel-Knöpfe und Banner ausblenden, solange ein Menü offen ist (kein doppelter Aufruf zum Handeln) */
 body:has(.ov:not([hidden]):not(.live)) :is(#livebtn,#btn-auto3,#pausebtn,#banner){visibility:hidden;pointer-events:none}
@@ -228,11 +228,11 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 .t-name b{display:block;font:800 clamp(30px,5vh,46px)/.95 var(--font-menu);color:#fff;text-shadow:0 2px 6px #000}
 .t-name span{display:block;font:600 16px/1.25 var(--font-ui);color:var(--c);text-shadow:0 1px 4px #000}
 .t-wahl{display:flex;gap:10px}
-.t-wahl button{width:60px;height:60px;padding:0;border:0;border-radius:50%;overflow:hidden;background:#0d0b11;box-shadow:0 0 0 2px #57505e;filter:saturate(.45) brightness(.72);transition:transform .16s,filter .16s,box-shadow .16s;cursor:pointer}
+.t-wahl button{width:60px;height:60px;padding:0;border:0;border-radius:50%;overflow:hidden;background:#0d0b11;box-shadow:0 0 0 2px #57505e;filter:saturate(.45) brightness(.72);transition:transform .16s,filter .16s,box-shadow .16s;cursor:var(--maus-an,pointer)}
 .t-wahl canvas{display:block;width:100%;height:100%}
 .t-wahl button:hover{filter:none;transform:translateY(-3px)}.t-wahl .sel{filter:none;box-shadow:0 0 0 3px var(--c),0 0 24px rgba(var(--cr),.7);transform:scale(1.12)}.t-wahl .sel:hover{transform:scale(1.12)}
 .t-act{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;width:min(460px,100%);margin-top:6px}
-.ov .tm{appearance:none;border:0;background:linear-gradient(90deg,var(--c),var(--c)) 0 50%/0 58% no-repeat;color:var(--bone);text-align:left;padding:7px 12px 9px;min-height:52px;cursor:pointer;display:grid;align-content:center;gap:1px;transition:background-size .16s,padding .16s,color .16s;text-shadow:0 2px 5px #000}
+.ov .tm{appearance:none;border:0;background:linear-gradient(90deg,var(--c),var(--c)) 0 50%/0 58% no-repeat;color:var(--bone);text-align:left;padding:7px 12px 9px;min-height:52px;cursor:var(--maus-an,pointer);display:grid;align-content:center;gap:1px;transition:background-size .16s,padding .16s,color .16s;text-shadow:0 2px 5px #000}
 .tm b{font:700 clamp(23px,6.4vw,27px)/1.02 var(--font-menu)}.tm small{font:500 14px/1.2 var(--font-ui);color:#c9c0b8;white-space:nowrap}
 .tm:hover,.tm:focus-visible{background-size:4px 58%;padding-left:22px;color:#fff}.tm.hot small{color:var(--c)}
 .ov .tm.haupt{grid-column:1/-1;padding:11px 22px 14px;margin-bottom:4px;background:linear-gradient(100deg,rgb(var(--cr)) 0,rgba(var(--cr),.88) 62%,rgba(var(--cr),.62) 100%);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);color:#0b0a10;text-shadow:none;grid-template-columns:auto 1fr;align-items:baseline;column-gap:14px}
@@ -261,7 +261,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 .gate{background:none;border:0;padding:0;text-align:center;display:grid;gap:8px;align-content:start;justify-items:center;position:relative;transition:transform .2s}
 .gate canvas{width:100%;aspect-ratio:11/15;max-height:56vh;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.75))}
 .gate:hover:not([disabled]){transform:translateY(-6px)}.gate:hover:not([disabled]) canvas{filter:drop-shadow(0 0 16px var(--c)) brightness(1.12)}
-.gate[disabled]{cursor:default}.gate[disabled] canvas{filter:grayscale(.45) brightness(.55)}
+.gate[disabled]{cursor:var(--maus,default)}.gate[disabled] canvas{filter:grayscale(.45) brightness(.55)}
 .gate b.n{font:800 clamp(30px,8vw,50px)/.9 var(--font-menu);color:var(--c);margin-top:-.62em;position:relative;z-index:1;text-shadow:0 2px 0 #120c10,0 0 22px #000,0 0 8px #000}
 .gate p{margin:0;font-size:15px;line-height:1.3;color:#e5dcd3;max-width:34ch;text-shadow:0 1px 4px #000}.gate .rec{font-size:15px;font-weight:700;color:var(--c);text-shadow:0 1px 4px #000}
 /* Heldenwahl: eine grosse Figur, Totems darunter */
@@ -276,7 +276,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 #gods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(460px,100%)}
 #gods .god{background:rgba(34,29,38,.92);border:0;padding:3px 2px 6px;display:grid;justify-items:center;clip-path:polygon(50% 0,100% 13%,100% 100%,0 100%,0 13%);box-shadow:inset 0 -3px 0 #4a424c;transition:background .15s}
 #gods .god canvas{width:min(62px,15vw);height:min(62px,15vw)}#gods .god b{font:700 18px/1 var(--font-menu)}
-#gods .god.sel{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 42%,#1c1720),#1c1720);box-shadow:inset 0 -4px 0 var(--c)}#gods .god.sel b{color:var(--c)}#gods .god[disabled]{opacity:.35;cursor:default}
+#gods .god.sel{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 42%,#1c1720),#1c1720);box-shadow:inset 0 -4px 0 var(--c)}#gods .god.sel b{color:var(--c)}#gods .god[disabled]{opacity:.35;cursor:var(--maus,default)}
 #startbar{position:static;background:none;padding:4px 0 0;gap:7px}#startbar .row{width:min(560px,100%);flex-wrap:nowrap}#btn-start{flex:1 1 auto;padding-inline:12px;white-space:nowrap;font-size:clamp(20px,6vw,27px)}#btn-shop3{padding-inline:16px;white-space:nowrap}#btn-run-box{font-size:15px;min-height:40px;padding-block:6px}
 #ov-heroes .sub{letter-spacing:0;text-transform:none;font-size:15px;color:#e2d8cf;text-shadow:0 1px 4px #000}
 @media (orientation:landscape){#ov-heroes>.ov-in{min-height:340px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto minmax(0,.55fr);column-gap:26px;align-items:center;justify-items:center}#ov-heroes .mhead,#ov-heroes .sub{grid-column:1/-1}#ov-heroes .hstage{grid-column:1;grid-row:3/9;height:100%}#ov-heroes :is(.hinfo,#gods,#best-heroes,#startbar){grid-column:2}#ov-heroes .hinfo{align-self:end}}
@@ -316,7 +316,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 @media (max-width:620px){.take{grid-template-columns:minmax(0,1fr);gap:14px;max-width:340px}.takeb p{text-align:center}}
 .mtabs{display:flex;gap:6px}
 #ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:9px;width:100%}#ach-list .card{padding:10px 13px;align-items:center;grid-template-columns:44px minmax(0,1fr);animation:none}#ach-list .ic{width:44px;height:44px;font-size:24px}#ach-list .cost{font:700 15px var(--font-ui);margin-top:2px;color:var(--gold)}#ach-list .card p{margin-top:1px}
-.ov .card:not(button){cursor:default}#ach-list .todo .ic{color:#9b9099}
+.ov .card:not(button){cursor:var(--maus,default)}#ach-list .todo .ic{color:#9b9099}
 .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(1080px,100%);margin:auto 0}.duo>div{display:grid;gap:10px;align-content:start}.duo p{margin:-10px 0 0;font-size:16px;line-height:1.35;padding:20px 18px 14px;background:rgba(14,11,17,.88);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
 .ov .duo .btn{width:100%;font-size:clamp(22px,2.3vw,31px);padding:26px 12px;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
 @media (max-width:620px){.duo{grid-template-columns:1fr;gap:20px}}
@@ -327,6 +327,8 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 .ov .shop-gods,.ov .stickybar{border:0}
 @media (prefers-reduced-motion:reduce){.menu>.ov-in,.go *,.ov .haupt{animation:none!important}}
 #intro{background:none}#intro .skip{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font:600 15px var(--font-ui);color:#a99f99}
+/* eigener Mauszeiger (v71): Bilder kommen aus mausBauen(), ohne sie gilt der normale Zeiger */
+@media (pointer:fine){ html,body,body *{cursor:var(--maus,auto)} button,a,label,select,summary,[role=button],[data-world],button *,a *,label *{cursor:var(--maus-an,pointer)} button:disabled,button:disabled *{cursor:var(--maus,default)} input:not([type=file]):not([type=checkbox]):not([type=range]),textarea{cursor:text} }
 </style>
 
 <canvas id="game3d" aria-hidden="true" hidden></canvas>
@@ -471,7 +473,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
   <div class="panel" style="display:flex;flex-direction:column;gap:10px">
     <label class="hint" style="text-align:left" for="load-code">Spielstand laden: Link oder Code einfügen, oder Datei wählen</label>
     <textarea id="load-code" class="code" rows="3" placeholder="Link, GW1-Code oder Inhalt der Datei"></textarea>
-    <div class="row" style="justify-content:flex-start"><button class="btn" id="btn-load" type="button">Code laden</button><label class="btn" for="load-file" style="cursor:pointer">Datei laden</label><input type="file" id="load-file" accept=".json,.txt,.gwsave,application/json,text/plain" hidden></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="btn-load" type="button">Code laden</button><label class="btn" for="load-file" style="cursor:var(--maus-an,pointer)">Datei laden</label><input type="file" id="load-file" accept=".json,.txt,.gwsave,application/json,text/plain" hidden></div>
     <div class="hint" style="text-align:left" id="load-msg" role="status"></div>
   </div>
 </div></div>
@@ -2126,6 +2128,7 @@ function wayTo(e,dx,dy,d){ // Richtung zum Spieler: gerade, wenn der Weg frei is
   let c=bi; for(let z=0;z<2;z++){ let m=c, mv=D[c]; const ci=c%DN; for(let q=0;q<8;q++){ const n=c+FDX[q]+FDY[q]*DN; if(n<0||n>=D.length||(FDX[q]<0&&ci===0)||(FDX[q]>0&&ci===DN-1)) continue; if(D[n]<mv){ mv=D[n]; m=n; } } c=m; }
   const tx=(c%DN)*DC-WORLD-e.x, ty=((c/DN)|0)*DC-WORLD-e.y, m=Math.hypot(tx,ty)||1; WAY[0]=tx/m; WAY[1]=ty/m; }
 // ---- Laufen mit Rechtsklick oder Wegpunkt auf der Karte (v61): einmal ein Flussfeld zum Ziel, dann der Weg um die Mauern ----
+const MAUS={ on:false, x:0, y:0 }; addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; MAUS.on=e.target===cv; MAUS.x=e.clientX; MAUS.y=e.clientY; },{passive:true}); document.addEventListener("mouseleave",()=>{ MAUS.on=false; });
 const MV={ on:false, x:0, y:0, F:null, g:null, t:0, bd:0, st:0, hold:false, map:false };
 function mvSet(x,y,map){ if(!G||state!=="play") return; const p=meP(); if(!p||p.down) return; [x,y]=freePos(x,y,20); MV.F=field(x,y,MV.F); Object.assign(MV,{ on:true, x, y, g:G, ver:mapVer, t:T, bd:1e9, st:T, map:!!map }); }
 function mvClear(x0,y0,x1,y1){ const d=Math.hypot(x1-x0,y1-y0), n=Math.ceil(d/16); for(let i=1;i<=n;i++){ const x=x0+(x1-x0)*i/n, y=y0+(y1-y0)*i/n; if(wallD(x,y)<18||terrAt(x,y,"pit")) return false; } return true; }
@@ -3204,6 +3207,7 @@ function render(dt){
   if(!render.red || render.rw!==VW || render.rh!==VH){ render.rw=VW; render.rh=VH; render.red=mk(Math.max(1,VW>>2),Math.max(1,VH>>2),(g,w,h)=>{ const gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.7); gr.addColorStop(0,"rgba(200,0,0,0)"); gr.addColorStop(1,"rgba(200,0,0,.45)"); g.fillStyle=gr; g.fillRect(0,0,w,h); }); }
   if(OWN.hurtFx>0){ c.globalAlpha=Math.min(1,OWN.hurtFx); c.drawImage(render.red,0,0,VW,VH); c.globalAlpha=1; OWN.hurtFx=Math.max(0,OWN.hurtFx-dt*2.2); }
   const low = OWN.hp/OWN.maxHp; if(low<.35){ c.globalAlpha=clamp((.35-low)*2.6*(.7+.3*Math.sin(T*6)),0,1); c.drawImage(render.red,0,0,VW,VH); c.globalAlpha=1; }
+  if(MAUS.on&&state==="play"){ c.beginPath(); c.arc(MAUS.x,MAUS.y,19,0,TAU); c.strokeStyle="rgba(6,7,12,.6)"; c.lineWidth=4.5; c.stroke(); c.strokeStyle="rgba(255,206,92,.95)"; c.lineWidth=2; c.stroke(); }   // Ring um den Mauszeiger, damit man ihn im Gewühl findet
   if(G.ultiDim>0&&!D3a){ c.fillStyle=`rgba(2,4,12,${Math.min(.5,G.ultiDim*.6)})`; c.fillRect(0,0,VW,VH); }
   drawWeather(c,dt);
   if(G.event==="blutmond"){ c.fillStyle="rgba(140,0,0,.13)"; c.fillRect(0,0,VW,VH); const mx2=VW-110, my2=110; c.globalCompositeOperation="lighter"; c.globalAlpha=.6; c.drawImage(GLOW.red,mx2-90,my2-90,180,180); c.globalAlpha=1; c.globalCompositeOperation="source-over";
@@ -3443,6 +3447,11 @@ function menuFront(c,dt,B){ // Regen, Glut, Schnee oder Sporen nah vor der Kamer
   if(mIntro<1){ // Start: vier Runen flammen in den Farben der Götter auf, dann bricht das Bild herein
     const a=1-clamp((mIntro-.46)/.26,0,1); if(a>0){ c.fillStyle=`rgba(4,4,8,${a})`; c.fillRect(0,0,VW,VH); const s=Math.min(VW*.17,VH*.2), I=["donar","ulfr","skadi","hel"]; c.textAlign="center"; c.textBaseline="middle"; I.forEach((g,i)=>{ const k=clamp((mIntro-.05-i*.085)/.07,0,1); if(k<=0) return; const zu=clamp((mIntro-.38)/.08,0,1), x=VW/2+(i-1.5)*s*1.25*(1-zu), y=VH/2, z=s*(1+(1-k)*.8); c.globalAlpha=k*a; c.globalCompositeOperation="lighter"; const r=s*(.9+zu*1.2); c.drawImage(GLOW[GODC[g].glow],x-r,y-r,r*2,r*2); c.globalCompositeOperation="source-over"; c.font=`${z}px 'Noto Sans Runic','Segoe UI Historic',serif`; c.fillStyle=gcol(g); c.fillText(HRUNE[g],x,y); c.fillStyle="rgba(255,255,255,.75)"; c.globalAlpha=k*a*(1-clamp((mIntro-.1-i*.085)/.12,0,1)); c.fillText(HRUNE[g],x,y); }); c.globalAlpha=1; } } }
 /* Name und Auswahl der Götter im Hauptmenü */
+/* Mauszeiger: helle Klinge mit dickem dunklem Rand und Goldkante, auf Schnee, Lava und Gras gleich gut zu sehen. Über Knöpfen golden mit Glanz. 32 Punkte gross: grössere Zeiger schaltet der Browser am Bildrand ab */
+function mausBild(q,an){ return mk(32*q,32*q,g=>{ g.scale(q,q); g.lineJoin="round"; const F=()=>{ g.beginPath(); g.moveTo(3,3); g.lineTo(27.5,14.5); g.lineTo(17.6,17.6); g.lineTo(14.5,27.5); g.closePath(); };
+  F(); g.lineWidth=5.5; g.strokeStyle="#07080d"; g.stroke(); F(); g.lineWidth=2.6; g.strokeStyle=an?"#fff3c4":"#ffb52e"; g.stroke(); F(); g.fillStyle=an?"#ffc23d":"#ffffff"; g.fill(); g.beginPath(); g.moveTo(3,3); g.lineTo(17.6,17.6); g.lineTo(14.5,27.5); g.closePath(); g.fillStyle=an?"#e8860c":"#b9c8dc"; g.fill();
+  if(an) for(const [x,y,r] of [[26,25,4.2]]){ g.beginPath(); for(let k=0;k<8;k++){ const a=k*Math.PI/4, z=k%2?r*.35:r; g.lineTo(x+Math.cos(a)*z,y+Math.sin(a)*z); } g.closePath(); g.lineWidth=2.4; g.strokeStyle="#07080d"; g.stroke(); g.fillStyle="#fff"; g.fill(); } }).toDataURL(); }
+(function mausBauen(){ if(!matchMedia("(pointer:fine)").matches) return; for(const [n,an,alt] of [["--maus",0,"auto"],["--maus-an",1,"pointer"]]){ const a=mausBild(1,an), b=mausBild(2,an), v=[`image-set(url("${a}") 1x, url("${b}") 2x) 3 3, ${alt}`,`-webkit-image-set(url("${a}") 1x, url("${b}") 2x) 3 3, ${alt}`,`url("${a}") 3 3, ${alt}`].find(v=>CSS.supports("cursor",v)); if(v) document.documentElement.style.setProperty(n,v); } })();
 function titelTxt(){ const id=titelGott(), l=heroLv(id), T=$("ov-title"); T.style.setProperty("--c",gcol(id)); T.style.setProperty("--cr",GODC[id].rgb); $("t-gname").textContent=GODS[id].name; $("t-glook").textContent=l?`${lookName(id,l)}, Heldengrad ${l}`:GODS[id].title;
   document.querySelectorAll("[data-tgod]").forEach(b=>{ const i=b.dataset.tgod, on=i===id; b.classList.toggle("sel",on); b.setAttribute("aria-pressed",on); const x=b.querySelector("canvas"), k=i+heroLv(i); if(x.dataset.k!==k){ x.dataset.k=k; const g=x.getContext("2d"), [hx,hy]=LANK[i]; g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,152,152); const q=g.createRadialGradient(76,60,8,76,76,86); q.addColorStop(0,gcol(i,.55)); q.addColorStop(1,"rgba(10,9,14,1)"); g.fillStyle=q; g.fillRect(0,0,152,152); g.translate(76,80); g.scale(4,4); g.translate(-hx-(i==="ulfr"?-1:1.4),-hy-1); g.lineJoin="round"; heroRig(g,i,heroLv(i),{ p:null, a:null, big:true }); } }); }
 document.querySelector(".t-wahl").addEventListener("click", e=>{ const b=e.target.closest("[data-tgod]"); if(!b) return; if(b.dataset.tgod===titelGott()){ if(mAtt>1) mAtt=0; return; } blockGod=null; godPick(b.dataset.tgod); titelTxt(); });
@@ -4549,7 +4558,7 @@ function simRun(god, opt={}){
 function powerSetup(m){ // Ausbau, der ungefähr zur Machtstufe m passt (nur zum Messen)
   const f=Math.min(1,m/80), g=clamp((m-80)/61,0,1), forge={}; for(const k in META){ const x=META[k].ext||0, b=META[k].max+Math.min(10,x); forge[k]=Math.floor(b*f+Math.max(0,x-10)*g); }
   const n=Math.round(10*f+28*g), ice={}; ICE_SKILLS.slice(0,n).forEach(k=>{ ice[k.id]=true; }); return { forge, hero:Math.round(10*f+10*g), ice }; }
-window.__gw = { donarDa, istBot, wolfHorde, einkreisen, hitPlayer, PLS, update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { mausBild, MAUS, donarDa, istBot, wolfHorde, einkreisen, hitPlayer, PLS, update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Start (v69): vier Runen flammen im Dunkeln auf, dann bricht das Reich des Gottes herein; Einladungslinks überspringen es ----
 (function introFenrir(){
   const el=$("intro"), tt=$("ov-title"); let done=false, go=false; const t0=performance.now(), DUR=2700;
