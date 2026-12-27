@@ -661,7 +661,7 @@ function boxes(img,S,cols,rows){ // engster Rahmen je Bild, damit durchsichtige 
 function blit(c,A,img,f,r,D){ const S=A.S, b=A.box[r*A.cols+f]; if(img.rows){ img=img.rows[r]; r=0; } c.drawImage(img,(f+b[0])*S,(r+b[1])*S,b[2]*S,b[3]*S,(b[0]-.5)*D,(b[1]-.54)*D,b[2]*D,b[3]*D); }
 const TKIND={draugr:1,wolf:1,troll:1,geist:1,archer:1}, ANIM={}, ANIMQ=[];
 function strip(S,fn){ const img=mk(S*AN,S,(g)=>{ for(let f=0;f<AN;f++){ g.save(); g.beginPath(); g.rect(f*S,0,S,S); g.clip(); g.translate(f*S,0); fn(g, f<AW?{p:f/AW*TAU,a:null}:{p:null,a:(f-AW+.5)/AA}, f); g.restore(); } }); return { img, flash:flashOf(img), S, cols:AN, box:boxes(img,S,AN,1) }; }
-const TINT={ eis:"rgba(120,190,255,.3)", jotun:"rgba(150,140,80,.26)", muspel:"rgba(255,90,20,.34)", helheim:"rgba(40,230,150,.27)", ragnarok:"rgba(170,70,255,.3)" };
+const TINT={ eis:"rgba(120,190,255,.2)", jotun:"rgba(150,140,80,.16)", muspel:"rgba(255,90,20,.2)", helheim:"rgba(40,230,150,.13)", ragnarok:"rgba(170,70,255,.17)" };
 function anim(kind,tier,ice){ if(!TKIND[kind]) tier=0; if(ice) tier=0; const wo=ice?(typeof ice==="string"?ice:G&&TINT[G.world]?G.world:"eis"):"", k=kind+tier+wo; if(ANIM[k]) return ANIM[k];
   const big=kind==="jotunn"||kind==="surt"||kind==="fafnir"||kind==="nidhogg"||kind==="modgud"||kind==="hrimwolf", S=big?272:AF, A=strip(S,(g,P)=>{ g.translate(S/2,S*.54); const z=S/AZ; g.scale(z,z); rigDraw(g,kind,P,tier||0); });
   if(ice && kind!=="golem"){ const g=A.img.getContext("2d"); g.globalCompositeOperation="source-atop"; g.fillStyle=TINT[wo]; g.fillRect(0,0,S*AN,S); if(wo==="eis") for(let f=0;f<AN;f++){ const gr=g.createLinearGradient(0,S*.12,0,S*.7); gr.addColorStop(0,"rgba(255,255,255,.55)"); gr.addColorStop(1,"rgba(255,255,255,0)"); g.fillStyle=gr; g.fillRect(f*S,0,S,S); } }
@@ -907,7 +907,7 @@ function drawGodsAfter(c){ for(const f of effects){ if(f.k!=="god"||f.d>0) conti
 function helGate(c,x,y,o,al){ if(o<=0) return; c.save(); c.translate(x,y); c.scale(1,.36); c.globalAlpha=al; const r=112*o, q=c.createRadialGradient(0,0,r*.1,0,0,r); q.addColorStop(0,"rgba(0,8,5,.96)"); q.addColorStop(.7,"rgba(4,40,28,.92)"); q.addColorStop(1,"rgba(90,255,170,0)"); c.fillStyle=q; c.beginPath(); c.arc(0,0,r,0,TAU); c.fill(); c.globalCompositeOperation="lighter"; c.lineCap="round"; for(let i=0;i<7;i++){ c.strokeStyle=`rgba(120,255,190,${.35+.08*i})`; c.lineWidth=5; c.beginPath(); const s=i*.9+T*(1.4+i*.13); c.arc(0,0,r*(.62+.05*i),s,s+1.2); c.stroke(); } c.restore(); c.globalAlpha=1; }
 function godRise(c,x,y,D,e,f,al){ if(e<=0) return; c.save(); c.beginPath(); c.rect(x-D,y-D*1.4,D*2,D*1.4+8); c.clip(); c.globalCompositeOperation="lighter"; c.globalAlpha=.55*e; c.drawImage(GLOW.green,x-160,y-230,320,320); c.globalCompositeOperation="source-over"; c.globalAlpha=al; godDraw(c,"hel",f,x,y-D*GODFEET+(1-e)*D*.72,D,false); c.restore(); c.globalAlpha=1; }
 const GSPR_HERO = {};
-function heroSpr(id, st){ st=st|0; const k=id+st; if(GSPR_HERO[k]) return GSPR_HERO[k]; const d=d3Fig(id,st,384); if(d) return GSPR_HERO[k]={ img:mk(192,192,g=>{ g.imageSmoothingQuality="high"; g.drawImage(d,0,0,192,192); }) }; const c=mk(192,192,(g)=>{ g.translate(80,118); g.scale(2.02,2.02); heroRig(g,id,st,{ p:null, a:null }); }); return GSPR_HERO[k]={ img:c }; }
+function heroSpr(id, st){ st=st|0; const k=id+st; if(GSPR_HERO[k]) return GSPR_HERO[k]; const c=mk(192,192,(g)=>{ g.translate(80,118); g.scale(2.02,2.02); heroRig(g,id,st,{ p:null, a:null }); }); return GSPR_HERO[k]={ img:c }; }
 const TIERTXT = ["","Die Toten verrotten","Die Fäulnis frisst sich tiefer","Ihnen wachsen Hörner","Die Dunkelheit erwacht"];
 const tierOf = w => Math.min(4, Math.floor((w-1)/3));
 
@@ -2814,14 +2814,26 @@ const D3={ d:null, an:false, tot:"", stufe:3, lt:0, gt:0, sum:0, n:0 };
 const D3Q=new URLSearchParams(location.search).get("3d");
 const d3Pref=()=>{ try{ return localStorage.getItem("gw_3d")||"auto"; }catch(e){ return "auto"; } };
 function d3Geist(){ return { MOBILE, zwang:D3Q==="1"||d3Pref()==="hoch", WORLD, SDF, DN, DC, HILLH, PAL, ATKL, E, nz:nzS, T:()=>T, G:()=>G, ver:()=>mapVer, welt:()=>decorWorld, terr:()=>TERR, decor:()=>DECOR, falle:()=>WG().trap, ziel:()=>MV.on&&MV.g===G?MV:null, krater:()=>craters, becken:()=>pools, teles:()=>teles, gefallen:()=>ghosts, schreine:()=>G.shrines||[], gottRgb:id=>(GODC[id]||GODC.donar).rgb,
-  spieler:()=>{ D3P.length=0; for(let k=0;k<(G.coop?G.np:1);k++){ const p=G.coop?PLk(k):G; if(!p.gone) D3P.push(p); } return D3P; }, alleSpieler(){ return this.spieler(); }, look:(id,l)=>LOOK[id]&&l>0?LOOK[id][Math.min(20,l)]:null, tint:()=>D3TINT[G.world]||null,
+  spieler:()=>{ D3P.length=0; for(let k=0;k<(G.coop?G.np:1);k++){ const p=G.coop?PLk(k):G; if(!p.gone) D3P.push(p); } return D3P; }, alleSpieler(){ return this.spieler(); }, look:(id,l)=>LOOK[id]&&l>0?LOOK[id][Math.min(20,l)]:null, figuren:d3Figuren,
   ladung:p=>{ let k=0; for(const id of BASEW) if(p.weapons[id]) k=Math.max(k,p.weapons[id].c||0); return k; },
   ringe:(p,f)=>{ for(const id of BASEW){ const w=p.weapons[id]; if(!w) continue; f(L(WEAP[id].rad,w.lvl)*p.area,w.c||0,w.lvl>=6?VT[Math.min(5,w.lvl-4)].trail:id==="scythe"?"110,255,190":id==="cleave"?"255,190,70":id==="smash"?"150,215,255":"190,240,255"); } } }; }
-const D3P=[], D3TINT={ eis:[.5,.78,1,.3], jotun:[.68,.62,.38,.22], muspel:[1,.4,.12,.3], helheim:[.2,.9,.6,.26], ragnarok:[.66,.3,1,.28] };
+const D3P=[];
 function d3Start(){ if(D3.d||D3.tot) return D3.d; const w=d3Pref(); if(D3Q==="0"||(w==="aus"&&D3Q!=="1")){ D3.tot="aus"; return null; } if(!window.GW3D){ D3.tot="Datei fehlt"; return null; }
-  try{ D3.d=window.GW3D.start($("game3d"),d3Geist()); if(w==="mittel"){ D3.d.setStufe(2); } D3.stufe=D3.d.stufe; $("game3d").addEventListener("webglcontextlost",e=>{ e.preventDefault(); D3.p=null; d3Aus("Grafikkarte weg"); }); }catch(e){ D3.tot=String(e&&e.message||e); D3.d=null; } return D3.d; }
-/* Götter für Menüs aus demselben 3D-Modell; null = altes 2D-Bild nehmen */
-function d3Fig(id,st,S,o){ const d=D3.p||d3Start(); if(!d) return null; D3.p=d; try{ return d.portrait(id,st,{ px:Math.min(1400,Math.max(64,Math.round(S*(MOBILE?1:2)))), y:38, weit:235, dreh:.4, ...o }); }catch(e){ console.error("3D-Bild:",e); D3.p=null; d3Aus(String(e&&e.message||e)); return null; } }
+  try{ D3.d=window.GW3D.start($("game3d"),d3Geist()); if(w==="mittel"){ D3.d.setStufe(2); } D3.p=D3.d; D3.stufe=D3.d.stufe; $("game3d").addEventListener("webglcontextlost",e=>{ e.preventDefault(); D3.p=null; d3Aus("Grafikkarte weg"); }); }catch(e){ D3.tot=String(e&&e.message||e); D3.d=null; } return D3.d; }
+/* Gezeichnete Figuren für die 3D-Welt: meldet jede sichtbare Figur mit Bild, Ort und Zustand an quelle-3d/bilder.js */
+const D3O={};
+function d3Figuren(x0,y0,x1,y1,setz){ const o=D3O, neu=(A,f,r,x,y,D,flip)=>{ o.A=A; o.f=f; o.r=r; o.x=x; o.y=y; o.D=D; o.flip=flip; o.sx=o.sy=o.al=1; o.weiss=o.rot=o.hub=0; o.tint=null; return o; };
+  for(const h of ghosts){ if(h.x<x0||h.x>x1||h.y<y0||h.y>y1) continue; const q=1-h.t/h.m, fl=1-(1-q)*(1-q); neu(anim(h.kind,h.tier,h.ice),h.fr,0,h.x,h.y,h.s*47.6*1.72,h.face<0); o.rot=-fl*1.25; o.sy=1-.25*q; o.al=q<.3?1:Math.min(.98,(1-q)*1.6); o.weiss=q<.35?(1-q/.35)*.8:0; setz(o); }
+  for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on||e.x<x0-50||e.x>x1+50||e.y<y0-50||e.y>y1+110) continue; const s=e.scale*28*1.7*(1+(e.tier||0)*.05), q=e.fl>0?e.fl/.09:0; neu(anim(e.kind,e.tier||0,e.ice),eFrame(e),0,e.x,e.y,s*1.72,e.face<0); o.sx=1+q*.16; o.sy=1-q*.1; o.weiss=e.fl>0?(e.big?.35:.65):e.frozen>0?.2:0; if(e.frozen>0) o.tint=D3EIS; else if(e.slow>0&&!e.big) o.tint=D3KALT; if(e.kind==="geist"){ o.al=.86; o.hub=5+3*Math.sin(T*2.4+(e.bob||0)); } setz(o); }
+  const was=G.coop?G.pid:0; for(let k=0;k<(G.coop?G.np:1);k++){ if(G.coop){ if(PLk(k).gone) continue; toP(k); } const A=heroAnim(G.god,G.hl||0,G.world==="eis");
+    if(G.down){ neu(A,AW,0,G.x,G.y,HERO_D,G.facing<0); o.rot=-1.5; o.al=.75; setz(o); }
+    else { const [f,r]=heroFrame(); neu(A,f,r,G.x,G.y,HERO_D,G.facing<0); o.hub=G.moving?0:Math.sin(T*3)*.8; if(G.atkT>.18){ const q=(G.atkT-.18)/.12; o.sx=1+.1*q; o.sy=1-.06*q; } if(G.inv>0&&Math.floor(T*20)%2) o.al=.5; if(G.hurtT>0) o.weiss=Math.min(.75,G.hurtT*4); setz(o); }
+    if(G.mins.length){ const M=anim("skelett",0,false), w=G.weapons.armee, big=w&&w.evo; for(const m of G.mins){ const D=m.army?(big?92:82):72, f=m.at>0?AW+Math.min(AA-1,Math.floor((1-m.at/.3)*3)+3):m.mv?Math.floor((T*13+m.x*.05)%AW+AW)%AW:0; neu(M,f,0,m.x,m.y,D,m.face<0); o.hub=m.up>0?-m.up*2*D*.42:0; o.al=m.army?1:Math.min(1,m.t/1.2); setz(o); } }
+    if(G.einh&&!G.down) for(const h of G.einh){ neu(heroAnim("ulfr",0),Math.floor(T*12)%AW,1+Math.floor(T*14)%8,h.x,h.y,92*HK,h.face<0); o.weiss=.75; o.al=.75; setz(o); }
+    if(!G.down) for(const p of G.pack||[]){ neu(anim("wolf",0,"eis"),Math.floor(((p.bob%TAU)+TAU)%TAU/TAU*AW)%AW,0,p.x,p.y,72,p.face<0); setz(o); }
+    const V=G.vidar; if(!G.down&&V&&V.st!=="away"){ const VA=heroAnim("vidar",0); if(V.st==="fight"){ neu(VA,Math.floor(T*11)%AW,1+(3+clamp(Math.floor((1-V.hit/.32)*8),0,7))%8,V.x,V.y,138*HK,V.face<0); o.hub=Math.abs(Math.sin(T*9))*3; o.weiss=V.fl>0?.6:0; setz(o); } else { const pull=clamp((V.lt-1.1)/1,0,1); if(pull<1){ neu(VA,AW,0,V.x,V.y,138*HK*(1-pull*.5),false); o.hub=-pull*46; o.al=1-pull*.6; setz(o); } } } }
+  if(G.coop) toP(was); }
+const D3EIS=[.62,.9,1.15,.6], D3KALT=[.6,.88,1.1,.28];
 const D3TXT={ auto:"Grafik: Auto", hoch:"Grafik: Hoch", mittel:"Grafik: Mittel", aus:"Grafik: 2D" };
 function d3Knopf(){ for(const b of ["btn-3d","btn-3d2"]) $(b).textContent=D3TXT[d3Pref()]; }
 function d3Wechsel(){ const L=["auto","hoch","mittel","aus"], n=L[(L.indexOf(d3Pref())+1)%4]; try{ localStorage.setItem("gw_3d",n); }catch(e){} if(n==="aus") d3Aus("aus"); else { const d=D3.d||D3.p; D3.tot=""; if(d){ D3.d=d; D3.stufe=n==="mittel"?2:MOBILE&&n!=="hoch"?2:3; d.setStufe(D3.stufe); } } D3.gt=D3.sum=D3.n=0; d3Knopf(); mFig={}; hbKey=""; for(const k in GSPR_HERO) delete GSPR_HERO[k]; }
@@ -2853,7 +2865,7 @@ function render(dt){
   kick*=Math.pow(.02,dt); const Z=ZOOM*CZ*(1+kick*.06);
   const hw=VW/2/Z, hh=VH/2/Z/TY, x0=camX-hw-80, x1=camX+hw+80, y0=camY-hh-80, y1=camY+hh+80;
   const KZ=DPR*Z, KX=DPR*(VW/2 + sx - camX*Z), KY=DPR*(VH/2 + sy - camY*Z*TY); c.setTransform(KZ,0,0,KZ*TY,KX,KY);
-  if(ANIMQ.length && !BOT.on && !D3.an){ const q=ANIMQ.shift(); q.length>3? heroAnim(q[0],q[1],q[2]) : anim(q[0],q[1],q[2]); }
+  if(ANIMQ.length && !BOT.on){ const q=ANIMQ.shift(); q.length>3? heroAnim(q[0],q[1],q[2]) : anim(q[0],q[1],q[2]); }
   const D3a=d3Bild(dt,Z,sx,sy); if(D3a){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(KZ,0,0,KZ*TY,KX,KY); } else {
   drawGround(c,Math.max(x0+70,-WORLD-460),Math.max(y0+70,-WORLD-460),Math.min(x1-70,WORLD+460),Math.min(y1-70,WORLD+460)); drawTraps(c,x0,y0,x1,y1); mvDraw(c);
   // craters
@@ -3145,7 +3157,7 @@ function menuBuild(){ // teure Teile einmal zeichnen, danach nur noch verschiebe
  }) };
   mFig={};
 }
-function menuFig(id,px,a){ const st=heroLv(id), S=Math.round(Math.min(a===.45||a===.22?560:380,px*1.9*Math.min(DPR,1.5))), k=id+"_"+st+"_"+S+"_"+a; if(mFig[k]) return mFig[k]; if(!D3.tot){ if(D3.mt===MT) return mFig[id]||(mFig[0]||(mFig[0]=mk(2,2,()=>{}))); D3.mt=MT; const d=d3Fig(id,st,S,a===.45||a===.22?{ dreh:.35 }:{ dreh:.35, tr:a }); if(d) return mFig[id]=mFig[k]=mk(S,S,g=>{ g.imageSmoothingQuality="high"; g.drawImage(d,0,0,S,S); }); } return mFig[k]=mk(S,S,g=>{ const z=S/104; g.translate(S/2,S*.66); g.scale(z,z); heroRig(g,id,st,{ p:null, a:a??null, big:true }); }); }   // Füsse bei 88 % der Höhe
+function menuFig(id,px,a){ const st=heroLv(id), S=Math.round(Math.min(a===.45||a===.22?560:380,px*1.9*Math.min(DPR,1.5))), k=id+"_"+st+"_"+S+"_"+a; if(mFig[k]) return mFig[k]; return mFig[k]=mk(S,S,g=>{ const z=S/104; g.translate(S/2,S*.66); g.scale(z,z); heroRig(g,id,st,{ p:null, a:a??null, big:true }); }); }   // Füsse bei 88 % der Höhe
 const MCAMS={ "ov-title":[0,0,1,0], "ov-koop":[-.04,.06,1.35,.5], "ov-worlds":[0,.02,2.3,.5], "ov-heroes":[0,.3,1.7,.45], "ov-shop":[.06,-.1,1.25,.72], "ov-lobby":[0,.22,1.5,.6] };
 let mQ=1, mBuf=null, mAcc=0, mN=0, mSlow=0, mLite=false, mDirty=30, mCurLast="";
 function renderMenu(dt){ // teure Szene in einen Zwischenspeicher, darüber nur Funken und Schnee
@@ -3268,6 +3280,7 @@ const hudEls = { hp:$("hpfill"), hpt:$("hptext"), lv:$("lvtext"), xp:$("xpfill")
 const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
 const setTx=(el,v)=>{ if(el.textContent!==v) el.textContent=v; };
 document.addEventListener("click", e=>{ const b=e.target.closest&&e.target.closest("button"); if(b && !b.disabled) ui(b.classList.contains("card")||b.dataset.lgod||b.dataset.god?"card":b.id==="btn-lobby-ready"||b.id==="btn-lobby-start"?"ready":"click"); }, true);   // Knöpfe klingen
+const KOPFBILD={ donar:[2,-15,4.2], ulfr:[8,-15,3.9], skadi:[2,-15,4.2], hel:[2,-15,4.2] };   // Mitte des Gesichts und Vergrösserung
 function hud(){
   if(state==="play"){ const m=meP(); if(!m.down && m.hp>0 && m.hp<m.maxHp*.28 && T-(hud.hb||0)>.95 || T<(hud.hb||0)){ hud.hb=T; ui("heart"); } }   // Herzschlag bei wenig Leben
   const H1=G.coop?meP():G, hpT=P=>P.gone?"getrennt":P.down? (P.revT>0?`belebt ${Math.round(P.revT/REV_T*100)} %`:"am Boden") : `${Math.ceil(Math.max(0,P.hp))}${G.coop?"/":" / "}${Math.round(P.maxHp)}`;
@@ -3275,7 +3288,7 @@ function hud(){
   { const others=G.coop?PLS().filter(p=>p!==H1):[], box=$("mates"); box.hidden=!others.length; while(box.children.length<others.length){ const d=document.createElement("div"); d.className="mate"; d.innerHTML='<div class="hp-top"><span></span><span class="lv"></span></div><div class="mbar"><i></i></div>'; box.appendChild(d); } while(box.children.length>others.length) box.lastChild.remove();
     others.forEach((P,i)=>{ const d=box.children[i], t=d.firstChild.children; d.style.setProperty("--c",PCOLS[P.pid]); d.classList.toggle("off",!!P.gone||!!P.down); setTx(t[0],`${PTAG(P.pid)}${NET.on?"":" "+GODS[P.god].name}`); setTx(t[1],hpT(P)); d.lastChild.firstChild.style.transform=`scaleX(${P.gone?0:clamp(P.hp/P.maxHp,0,1)})`; }); }
   hudEls.hp.classList.toggle("wenig",H1.hp<H1.maxHp*.35); setTx($("stufe"),String(G.level));
-  { const k=H1.god+(H1.hl|0)+(D3.tot?"2":"3"); if(hud.kb!==k&&!(hud.kt>T&&hud.kt<T+2)){ hud.kt=T+1; const g=$("kopfbild").getContext("2d"), d=D3.tot?null:d3Fig(H1.god,H1.hl|0,176,{ y:H1.god==="ulfr"?61:65, weit:H1.god==="ulfr"?92:76, dreh:H1.god==="ulfr"?.05:.3, tr:.02 }); g.clearRect(0,0,176,176); g.imageSmoothingQuality="high"; if(d) g.drawImage(d,0,0,176,176); else g.drawImage(heroSpr(H1.god,H1.hl|0).img,30,0,132,132,0,0,176,176); if(d||D3.tot) hud.kb=k; } }
+  { const k=H1.god+(H1.hl|0); if(hud.kb!==k){ hud.kb=k; const g=$("kopfbild").getContext("2d"), Q=KOPFBILD[H1.god]||KOPFBILD.donar; g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,176,176); g.translate(88,88); g.scale(Q[2],Q[2]); g.translate(-Q[0],-Q[1]); heroRig(g,H1.god,H1.hl|0,{ p:null, a:null }); g.setTransform(1,0,0,1,0,0); } }
   for(const el of $("weapons").querySelectorAll("[data-w]")){ const w=H1.weapons[el.dataset.w]; if(w&&BASEW.includes(el.dataset.w)) el.style.setProperty("--k",clamp(w.c||0,0,1).toFixed(2)); }
   hudEls.lv.textContent=G.coop?hpT(H1):GODS[H1.god].name;   // Koop: Leben aller Spieler, die Stufe zeigt der Erfahrungsbalken
   hudEls.xp.style.transform=`scaleX(${clamp(G.xp/G.xpNeed,0,1)})`;
@@ -3472,7 +3485,6 @@ $("btn-hero-prev").addEventListener("click", ()=>godStep(-1)); $("btn-hero-next"
 function fitCv(cv){ const q=Math.min(devicePixelRatio||1,mLite?1.25:2), w=cv.clientWidth, h=cv.clientHeight, W=Math.round(w*q), H=Math.round(h*q); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const g=cv.getContext("2d"); g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
 function heroBig(g,id,x,y,z,t){ // Figur mit Atem und Schlag: x,y = Füsse, z = Massstab
   const k=t/.75, a=k<1? .22+k*.74 : null, st=heroLv(id), b=Math.sin(MT*1.9)*.012; g.save(); g.translate(x,y);
-  { g.imageSmoothingQuality="high"; const S=Math.ceil(z*104*g.getTransform().a), d=D3.tot?null:d3Fig(id,st,S,k<1?{ t:MT, tr:k }:{ t:MT }); if(d){ g.drawImage(d,-52*z,-91*z,104*z,104*z); g.restore(); return; } }
   if(a!=null){ g.scale(z*(1-b*.4),z*(1+b)); g.translate(0,-22.5); g.lineJoin="round"; heroRig(g,id,st,{ p:null, a, big:true }); }
   else { const q=g.getTransform().a, S=Math.ceil(z*104*q), k=id+"_"+st+"_"+S; if(hbKey!==k){ hbKey=k; hbImg=mk(S,S,h=>{ const s=S/104; h.scale(s,s); h.translate(52,68); h.lineJoin="round"; heroRig(h,id,st,{ p:null, a:null, big:true }); }); } g.scale(1-b*.4,1+b); g.drawImage(hbImg,-52*z,-90.5*z,104*z,104*z); }   // ruhig stehend: fertiges Bild
   g.restore(); }

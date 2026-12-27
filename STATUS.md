@@ -3,9 +3,9 @@
 Stand: 27.12.2026, Version 62 (fertig auf dem Arbeitszweig, live ist Version 60)
 
 ## Zuletzt geändert
-- Version 62 (Claude, Wunsch Nico: Niveau wie League of Legends, fertige 3D-Figuren mit Seele):
-  - **Echte 3D-Ansicht** mit three.js: Quelltext in `quelle-3d/`, gebaut mit `werkzeuge/build3d.sh` zu `gw3d.js` (muss neben `index.html` liegen). Alle Modelle und Oberflächen entstehen im Code.
-  - **Figuren:** 4 Götter mit 21 Stufen, Vidar und 17 Gegnerarten; Schritte ohne Rutschen (`gang.mjs`), eigene Haltung, Atem und Blick je Gott, Gesichter auch unter dem Helm sichtbar.
+- Version 62 (Claude, Wunsch Nico: Darstellung wie League of Legends, gezeichnete Figuren behalten ihren Charme):
+  - **Echte 3D-Welt** mit three.js: Quelltext in `quelle-3d/`, gebaut mit `werkzeuge/build3d.sh` zu `gw3d.js` (muss neben `index.html` liegen).
+  - **Gezeichnete Götter und Gegner in der 3D-Welt** (`bilder.js`, `d3Figuren`): stehen aufrecht, werfen Schatten, verschwinden hinter Bäumen und Mauern, Farben wie gezeichnet. Der Versuch mit 3D-Figuren wirkte kalt und ist entfernt (letzter Stand davon: Commit 8332818).
   - **Karte:** weiche Erde mit Pflasterinseln, Ruinenmauern mit Fackeln, Blumen, Farne, Kiesel, Schatten, Leuchten.
   - **Anzeige:** Lebensbalken über allen Figuren, unten eine Leiste mit Porträt, Fähigkeiten und Leben, gerahmte Karte.
   - **Grafik-Knopf** (Titel und Pause): Auto, Hoch, Mittel, 2D. Ohne Grafikkarte oder bei zu wenig Tempo wechselt «Auto» selbst auf 2D. Zum Testen: `?3d=1` erzwingt, `?3d=0` schaltet aus.
