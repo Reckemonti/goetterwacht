@@ -14,7 +14,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<script src="gw3d.js?v=1256108736"></script>
+<script src="gw3d.js?v=3160930848"></script>
 <title>Götterwacht</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -348,7 +348,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 <!-- title -->
 <div class="ov menu pre" id="ov-title">
   <div class="ov-in">
-    <div class="t-top"><button class="tgl" id="btn-save" type="button">Spielstand</button><div class="row"><button class="tgl" id="btn-sound" type="button">Ton: an</button><button class="tgl" id="btn-music" type="button">Musik: an</button></div></div>
+    <div class="t-top"><button class="tgl" id="btn-save" type="button">Spielstand</button><div class="row"><button class="tgl" id="btn-sound" type="button">Ton: an</button><button class="tgl" id="btn-music" type="button">Musik: an</button><button class="tgl" id="btn-3d" type="button">Grafik: Auto</button></div></div>
     <div id="music-hint">Tippe irgendwo für Musik</div>
     <h1 class="t-logo" aria-label="Götterwacht"><span aria-hidden="true">Götter</span><span aria-hidden="true">wacht</span></h1>
     <div class="t-gap"></div>
@@ -400,7 +400,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
   <div class="row"><button class="btn gold" id="btn-coin-yes" type="button">Münzwurf annehmen</button><button class="btn" id="btn-coin-no" type="button">Ablehnen</button></div>
 </div></div>
 <div class="ov" id="ov-pause" hidden><div class="ov-in"><h2 class="t">Pause</h2><div class="hint" id="pause-by"></div><div class="build" id="pause-build"></div>
-  <div class="row"><button class="btn gold" id="btn-resume" type="button">Weiter</button><button class="btn" id="btn-sound2" type="button">Ton: an</button><button class="btn" id="btn-music2" type="button">Musik: an</button><button class="btn" id="btn-take2" type="button">Mitnehmen</button><button class="btn" id="btn-quit" type="button">Aufgeben</button></div></div></div>
+  <div class="row"><button class="btn gold" id="btn-resume" type="button">Weiter</button><button class="btn" id="btn-sound2" type="button">Ton: an</button><button class="btn" id="btn-music2" type="button">Musik: an</button><button class="btn" id="btn-3d2" type="button">Grafik: Auto</button><button class="btn" id="btn-take2" type="button">Mitnehmen</button><button class="btn" id="btn-quit" type="button">Aufgeben</button></div></div></div>
 
 <div class="ov menu" id="ov-koop" hidden><div class="ov-in">
   <div class="mhead"><button class="back" id="btn-koop-back" type="button">Hauptmenü</button><h2 class="t">Gemeinsam</h2><span></span></div>
@@ -915,7 +915,7 @@ function drawGodsAfter(c){ for(const f of effects){ if(f.k!=="god"||f.d>0) conti
 function helGate(c,x,y,o,al){ if(o<=0) return; c.save(); c.translate(x,y); c.scale(1,.36); c.globalAlpha=al; const r=112*o, q=c.createRadialGradient(0,0,r*.1,0,0,r); q.addColorStop(0,"rgba(0,8,5,.96)"); q.addColorStop(.7,"rgba(4,40,28,.92)"); q.addColorStop(1,"rgba(90,255,170,0)"); c.fillStyle=q; c.beginPath(); c.arc(0,0,r,0,TAU); c.fill(); c.globalCompositeOperation="lighter"; c.lineCap="round"; for(let i=0;i<7;i++){ c.strokeStyle=`rgba(120,255,190,${.35+.08*i})`; c.lineWidth=5; c.beginPath(); const s=i*.9+T*(1.4+i*.13); c.arc(0,0,r*(.62+.05*i),s,s+1.2); c.stroke(); } c.restore(); c.globalAlpha=1; }
 function godRise(c,x,y,D,e,f,al){ if(e<=0) return; c.save(); c.beginPath(); c.rect(x-D,y-D*1.4,D*2,D*1.4+8); c.clip(); c.globalCompositeOperation="lighter"; c.globalAlpha=.55*e; c.drawImage(GLOW.green,x-160,y-230,320,320); c.globalCompositeOperation="source-over"; c.globalAlpha=al; godDraw(c,"hel",f,x,y-D*GODFEET+(1-e)*D*.72,D,false); c.restore(); c.globalAlpha=1; }
 const GSPR_HERO = {};
-function heroSpr(id, st){ st=st|0; const k=id+st; if(GSPR_HERO[k]) return GSPR_HERO[k]; const c=mk(192,192,(g)=>{ g.translate(80,118); g.scale(2.02,2.02); heroRig(g,id,st,{ p:null, a:null }); }); return GSPR_HERO[k]={ img:c }; }
+function heroSpr(id, st){ st=st|0; const k=id+st; if(GSPR_HERO[k]) return GSPR_HERO[k]; const d=d3Fig(id,st,384); if(d) return GSPR_HERO[k]={ img:mk(192,192,g=>{ g.imageSmoothingQuality="high"; g.drawImage(d,0,0,192,192); }) }; const c=mk(192,192,(g)=>{ g.translate(80,118); g.scale(2.02,2.02); heroRig(g,id,st,{ p:null, a:null }); }); return GSPR_HERO[k]={ img:c }; }
 const TIERTXT = ["","Die Toten verrotten","Die Fäulnis frisst sich tiefer","Ihnen wachsen Hörner","Die Dunkelheit erwacht"];
 const tierOf = w => Math.min(4, Math.floor((w-1)/3));
 
@@ -2827,7 +2827,12 @@ function d3Geist(){ return { MOBILE, zwang:D3Q==="1"||d3Pref()==="hoch", WORLD, 
   ringe:(p,f)=>{ for(const id of BASEW){ const w=p.weapons[id]; if(!w) continue; f(L(WEAP[id].rad,w.lvl)*p.area,w.c||0,w.lvl>=6?VT[Math.min(5,w.lvl-4)].trail:id==="scythe"?"110,255,190":id==="cleave"?"255,190,70":id==="smash"?"150,215,255":"190,240,255"); } } }; }
 const D3P=[], D3TINT={ eis:[.5,.78,1,.3], jotun:[.68,.62,.38,.22], muspel:[1,.4,.12,.3], helheim:[.2,.9,.6,.26], ragnarok:[.66,.3,1,.28] };
 function d3Start(){ if(D3.d||D3.tot) return D3.d; const w=d3Pref(); if(D3Q==="0"||(w==="aus"&&D3Q!=="1")){ D3.tot="aus"; return null; } if(!window.GW3D){ D3.tot="Datei fehlt"; return null; }
-  try{ D3.d=window.GW3D.start($("game3d"),d3Geist()); if(w==="mittel"){ D3.d.setStufe(2); } D3.stufe=D3.d.stufe; $("game3d").addEventListener("webglcontextlost",e=>{ e.preventDefault(); d3Aus("Grafikkarte weg"); }); }catch(e){ D3.tot=String(e&&e.message||e); D3.d=null; } return D3.d; }
+  try{ D3.d=window.GW3D.start($("game3d"),d3Geist()); if(w==="mittel"){ D3.d.setStufe(2); } D3.stufe=D3.d.stufe; $("game3d").addEventListener("webglcontextlost",e=>{ e.preventDefault(); D3.p=null; d3Aus("Grafikkarte weg"); }); }catch(e){ D3.tot=String(e&&e.message||e); D3.d=null; } return D3.d; }
+/* Götter für Menüs aus demselben 3D-Modell; null = altes 2D-Bild nehmen */
+function d3Fig(id,st,S,o){ const d=D3.p||d3Start(); if(!d) return null; D3.p=d; try{ return d.portrait(id,st,{ px:Math.min(1400,Math.max(64,Math.round(S*(MOBILE?1:2)))), y:38, weit:235, dreh:.4, ...o }); }catch(e){ console.error("3D-Bild:",e); D3.p=null; d3Aus(String(e&&e.message||e)); return null; } }
+const D3TXT={ auto:"Grafik: Auto", hoch:"Grafik: Hoch", mittel:"Grafik: Mittel", aus:"Grafik: 2D" };
+function d3Knopf(){ for(const b of ["btn-3d","btn-3d2"]) $(b).textContent=D3TXT[d3Pref()]; }
+function d3Wechsel(){ const L=["auto","hoch","mittel","aus"], n=L[(L.indexOf(d3Pref())+1)%4]; try{ localStorage.setItem("gw_3d",n); }catch(e){} if(n==="aus") d3Aus("aus"); else { const d=D3.d||D3.p; D3.tot=""; if(d){ D3.d=d; D3.stufe=n==="mittel"?2:MOBILE&&n!=="hoch"?2:3; d.setStufe(D3.stufe); } } D3.gt=D3.sum=D3.n=0; d3Knopf(); mFig={}; hbKey=""; for(const k in GSPR_HERO) delete GSPR_HERO[k]; }
 function d3Aus(grund){ D3.tot=grund||"aus"; D3.an=false; D3.d=null; $("game3d").hidden=true; cv.classList.remove("an3d"); }
 function d3Zeigen(an){ if(D3.an===an) return; D3.an=an; $("game3d").hidden=!an; cv.classList.toggle("an3d",an); }
 function d3Oben(c,x0,y0,x1,y1){ // was in 3D über den Figuren in der 2D-Fläche bleibt
@@ -3140,7 +3145,7 @@ function menuBuild(){ // teure Teile einmal zeichnen, danach nur noch verschiebe
  }) };
   mFig={};
 }
-function menuFig(id,px,a){ const st=heroLv(id), S=Math.round(Math.min(a===.45||a===.22?560:380,px*1.9*Math.min(DPR,1.5))), k=id+"_"+st+"_"+S+"_"+a; if(mFig[k]) return mFig[k]; return mFig[k]=mk(S,S,g=>{ const z=S/104; g.translate(S/2,S*.66); g.scale(z,z); heroRig(g,id,st,{ p:null, a:a??null, big:true }); }); }   // Füsse bei 88 % der Höhe
+function menuFig(id,px,a){ const st=heroLv(id), S=Math.round(Math.min(a===.45||a===.22?560:380,px*1.9*Math.min(DPR,1.5))), k=id+"_"+st+"_"+S+"_"+a; if(mFig[k]) return mFig[k]; if(!D3.tot){ if(D3.mt===MT) return mFig[id]||(mFig[0]||(mFig[0]=mk(2,2,()=>{}))); D3.mt=MT; const d=d3Fig(id,st,S,a===.45||a===.22?{ dreh:.35 }:{ dreh:.35, tr:a }); if(d) return mFig[id]=mFig[k]=mk(S,S,g=>{ g.imageSmoothingQuality="high"; g.drawImage(d,0,0,S,S); }); } return mFig[k]=mk(S,S,g=>{ const z=S/104; g.translate(S/2,S*.66); g.scale(z,z); heroRig(g,id,st,{ p:null, a:a??null, big:true }); }); }   // Füsse bei 88 % der Höhe
 const MCAMS={ "ov-title":[0,0,1,0], "ov-koop":[-.04,.06,1.35,.5], "ov-worlds":[0,.02,2.3,.5], "ov-heroes":[0,.3,1.7,.45], "ov-shop":[.06,-.1,1.25,.72], "ov-lobby":[0,.22,1.5,.6] };
 let mQ=1, mBuf=null, mAcc=0, mN=0, mSlow=0, mLite=false, mDirty=30, mCurLast="";
 function renderMenu(dt){ // teure Szene in einen Zwischenspeicher, darüber nur Funken und Schnee
@@ -3416,7 +3421,7 @@ function toggleSound(){ unlockAudio(); meta.sound=!meta.sound; saveMeta(); if(ma
 $("btn-sound").addEventListener("click", toggleSound); $("btn-sound2").addEventListener("click", toggleSound);
 function musicLabel(){ $("btn-music").textContent=$("btn-music2").textContent=`Musik: ${meta.music===false?"aus":"an"}`; }
 function toggleMusic(){ meta.music = meta.music===false; saveMeta(); unlockAudio(); if(MUS.bus) MUS.bus.gain.value = meta.music===false?0:1; if(meta.music!==false && !MUS.theme) setMusic(state==="play"?"battle":"title"); musicLabel(); }
-$("btn-music").addEventListener("click", toggleMusic); $("btn-music2").addEventListener("click", toggleMusic); musicLabel();
+$("btn-3d").addEventListener("click", d3Wechsel); $("btn-3d2").addEventListener("click", d3Wechsel); d3Knopf(); $("btn-music").addEventListener("click", toggleMusic); $("btn-music2").addEventListener("click", toggleMusic); musicLabel();
 
 function newWorlds(){ meta.wSeen=meta.wSeen||{}; const n=WLIST.filter(w=>WORLDS[w].lv&&worldOpen(w)&&!meta.wSeen[w]); if(!n.length) return ""; for(const w of n) meta.wSeen[w]=1; saveMeta(); return `Neue Welt offen: ${n.map(w=>WORLDS[w].name).join(", ")}! Dazu ein neuer Pfad und mehr Ränge in der Götterschmiede.`; }
 function gameOver(){
@@ -3464,6 +3469,7 @@ $("btn-hero-prev").addEventListener("click", ()=>godStep(-1)); $("btn-hero-next"
 function fitCv(cv){ const q=Math.min(devicePixelRatio||1,mLite?1.25:2), w=cv.clientWidth, h=cv.clientHeight, W=Math.round(w*q), H=Math.round(h*q); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const g=cv.getContext("2d"); g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
 function heroBig(g,id,x,y,z,t){ // Figur mit Atem und Schlag: x,y = Füsse, z = Massstab
   const k=t/.75, a=k<1? .22+k*.74 : null, st=heroLv(id), b=Math.sin(MT*1.9)*.012; g.save(); g.translate(x,y);
+  { g.imageSmoothingQuality="high"; const S=Math.ceil(z*104*g.getTransform().a), d=D3.tot?null:d3Fig(id,st,S,k<1?{ t:MT, tr:k }:{ t:MT }); if(d){ g.drawImage(d,-52*z,-91*z,104*z,104*z); g.restore(); return; } }
   if(a!=null){ g.scale(z*(1-b*.4),z*(1+b)); g.translate(0,-22.5); g.lineJoin="round"; heroRig(g,id,st,{ p:null, a, big:true }); }
   else { const q=g.getTransform().a, S=Math.ceil(z*104*q), k=id+"_"+st+"_"+S; if(hbKey!==k){ hbKey=k; hbImg=mk(S,S,h=>{ const s=S/104; h.scale(s,s); h.translate(52,68); h.lineJoin="round"; heroRig(h,id,st,{ p:null, a:null, big:true }); }); } g.scale(1-b*.4,1+b); g.drawImage(hbImg,-52*z,-90.5*z,104*z,104*z); }   // ruhig stehend: fertiges Bild
   g.restore(); }

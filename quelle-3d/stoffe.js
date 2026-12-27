@@ -19,10 +19,10 @@ ${RAUSCH}
 // Ergebnis: Farbe, Höhe; R = Rauheit, E = Glut
 void stoff(vec2 u, out vec3 col, out float h, out float R, out float E){
   float n=fbm(u*6.,6.), f=fbm(u*24.+3.,24.), g=vn(u*200.,200.); E=0.; R=.92;
-  if(art==0){ // Gras: gestreckte Halme in drei Richtungen
-    float b=max(vn2(vec2(u.x*96.,u.y*16.),vec2(96.,16.)), vn2(vec2(u.x*16.+7.,u.y*96.),vec2(16.,96.))); h=b*.55+n*.45; col=mix(A*.55,B*1.15,smoothstep(.25,.85,h)); col*=.82+.36*f; col=mix(col,C,smoothstep(.62,.8,n)*.35); }
+  if(art==0){ // Gras: Büschel mit feinen Halmen, vom Wind verwirbelt
+    vec2 w=(vec2(vn(u*12.+3.,12.),vn(u*12.+40.,12.))-.5)*.05; vec4 z=zell(u*46.+w*46.,46.,1.); float ri=h21(z.zw+7.), b=1.-smoothstep(.05,.62,z.x); float ha=vn2(vec2((u.x+w.x)*120.,(u.y+w.y)*34.),vec2(120.,34.)); h=b*.4+ha*.25+n*.4; col=mix(A*.62,B*1.08,smoothstep(.2,.9,h+.12*(ri-.5))); col*=.84+.3*f; col=mix(col,C,smoothstep(.6,.8,n)*.3); }
   else if(art==1){ // Pflastersteine
-    vec2 q=u*11.; q.x+=.0; vec4 z=zell(q+vec2(0.,0.)+(f-.5)*.18,11.,.62); float e=z.y-z.x, r=h21(z.zw+4.); float s=smoothstep(.03,.2,e); h=s*(.55+.3*r)+.12*f*s+.03*g; col=mix(A*.32,mix(A,B,r)*(.72+.5*f),s); col*=mix(.8,1.08,smoothstep(.1,.35,e)); R=mix(.98,.78-.12*r,s); col=mix(col,C,(1.-s)*.45*smoothstep(.45,.6,n)); }
+    vec2 q=u*11.; q.x+=.0; vec4 z=zell(q+vec2(0.,0.)+(f-.5)*.18,11.,.62); float e=z.y-z.x, r=h21(z.zw+4.); float s=smoothstep(.03,.2,e); h=s*(.55+.3*r)+.12*f*s+.03*g; col=mix(A*.5,mix(A,B,r)*(.72+.5*f),s); col*=mix(.8,1.08,smoothstep(.1,.35,e)); R=mix(.98,.78-.12*r,s); col=mix(col,C,(1.-s)*.45*smoothstep(.45,.6,n)); }
   else if(art==2){ // geschichteter Fels
     float w=fbm(u*5.+9.,5.), l=abs(fract(u.y*7.+w*2.2)-.5)*2., r=1.-abs(2.*fbm(u*9.,9.)-1.); h=.35*l+.45*r*r+.25*f; vec4 z=zell(u*7.+w*.5,7.,.9); h*=.65+.5*smoothstep(.0,.16,z.y-z.x); col=mix(A*.5,B*1.1,smoothstep(.15,.85,h)); col*=.8+.4*f; R=.88; }
   else if(art==3){ // Schnee
