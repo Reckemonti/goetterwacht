@@ -77,9 +77,11 @@ test('Souls per run and hero bonuses reach the run', () => {
 });
 
 test('Every hero level 0 to 20 has its own look', () => {
-  const c = context(block('const LOOK={') + line(/const LPART=[^\n]+/) + 'globalThis.LOOK=LOOK; globalThis.LPART=LPART;');
-  assert.equal(c.LPART.length, 21);
-  for (const id of ['donar', 'ulfr', 'skadi', 'hel']) { const L = c.LOOK[id]; assert.equal(L.length, 21, id); assert.equal(new Set(L.map(x => x[0])).size, 21, id + ' names'); assert.equal(new Set(L.map(x => x.slice(1).join())).size, 21, id + ' colours'); }
+  const c = context(block('const LOOK={') + 'globalThis.LOOK=LOOK;');
+  const teile = new Set([...script.matchAll(/^  ([a-zäöü]+):\(g,n,o\)=>/gm)].map(m => m[1])); assert.ok(teile.size > 30);
+  for (const id of ['donar', 'ulfr', 'skadi', 'hel']) { const L = c.LOOK[id]; assert.equal(L.length, 21, id); assert.equal(new Set(L.map(x => x[0])).size, 21, id + ' names'); assert.equal(new Set(L.map(x => x.slice(1).join())).size, 21, id + ' colours');
+    for (const x of L.slice(1)) for (const t of x[7].split(' ')) assert.ok(teile.has(t.replace(/\d+$/, '')), `${id} ${x[0]}: ${t}`);
+    assert.ok(!(L[20][1] > 38 && L[20][1] < 60), id + ' ends in its own colour, not in gold'); }
 });
 
 test('Heldenhalle lives in the Ruhmeshalle, heroes drawn by stage', () => {

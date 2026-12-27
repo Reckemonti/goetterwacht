@@ -4475,8 +4475,8 @@ void main(){ vec4 c=texture2D(t,vU); float a=c.a*vF.w; if(a<.02${n?"||(vF.w>.99&
   vec2 g=texture2D(re,vU).xy; vec3 n=normalize(vec3(g.x*sign(vF.x),g.y,.62)); float d=smoothstep(.05,.95,dot(n,normalize(vec3(-.62,.62,.48)))), fuss=smoothstep(-.02,.34,vH.y);
   float gott=step(.5,vT.r)*step(vT.a,.001); vec3 li=mix(sc,so,d); li*=mix(.7,1.,fuss); li+=bo*max(0.,-n.y)*.9*(1.-fuss*.5); li*=mix(dun,1.,gott); vec3 h=f*mix(li,vec3(1.08),eigen*.75); h+=so*pow(max(0.,dot(n,normalize(vec3(-.5,.72,.62)))),18.)*.10*(1.-eigen);
   h+=sc*.035; float ab=.45+.75*max(0.,dot(n,normalize(vec3(vD.x,.12,vD.y+.35)))); h+=min(vL,vec3(.8))*(.04+f*1.1)*ab*(1.-.85*gott); f=mix(h,vec3(1.),vF.z*smoothstep(.06,.3,dot(f,vec3(.35,.5,.15))));
-  ${s?`// Umkehrung der Filmkurve aus nach.js, damit die gezeichnete Farbe unver\xE4ndert ankommt
-  vec3 y=min(f,vec3(.80)+.06*f), A=2.43*y-2.51, B=.59*y-.03, C=.14*y; f=max((-B-sqrt(max(B*B-4.*A*C,vec3(0.))))/(2.*A),vec3(0.))/.62/mix(vec3(1.),ton,.6); gl_FragColor=vec4(f,a);`:`gl_FragColor=vec4(f,a);
+  ${s?`// Umkehrung der Filmkurve aus nach.js, damit die gezeichnete Farbe unver\xE4ndert ankommt; G\xF6tter \xFCberstrahlen sich nicht selbst
+  vec3 y=min(f,vec3(mix(.80,.70,gott))+.06*f), A=2.43*y-2.51, B=.59*y-.03, C=.14*y; f=max((-B-sqrt(max(B*B-4.*A*C,vec3(0.))))/(2.*A),vec3(0.))/.62/mix(vec3(1.),ton,.6); gl_FragColor=vec4(f,a);`:`gl_FragColor=vec4(f,a);
 #include <colorspace_fragment>
 `} }`})}schatten(t){let e=new fi({side:Te});return e.onBeforeCompile=n=>{n.uniforms.t={value:t},n.vertexShader=n.vertexShader.replace("#include <common>",`#include <common>
 `+_f).replace("#include <begin_vertex>",vf+" vec3 transformed=vec3(iP.x+l.x*.62,iP.y-l.y*1.02,iP.z+l.x*.78);"),n.fragmentShader=n.fragmentShader.replace("#include <common>",`#include <common>
