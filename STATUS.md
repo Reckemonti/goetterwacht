@@ -1,8 +1,13 @@
 # Status
 
-Stand: 27.12.2026, Version 66 (live)
+Stand: 27.12.2026, Version 67 (fertig auf dem Arbeitszweig, wartet auf OK von Nico; live ist Version 66)
 
 ## Zuletzt geändert
+- Version 67 (Claude, Wunsch Nico): **Titel und Nebenseiten neu.**
+  - Nebenseiten stehen in der echten 3D-Welt der gewählten Welt (`MW`, `MWS`, `mwBild`): Götter gross auf Runenkreis zwischen Feuerschalen, Texte auf dunklen Tafeln. Der Kampf startet auf der Karte aus der Heldenwahl (`DFRISCH`).
+  - **Jeder Torbogen hat einen eigenen Rahmen** (`TOR`, `gateDraw`): Flechtholz, Eis, Felsblöcke, Lavastein, Gruft, Kristallstein.
+  - Titelbild mit Licht (`beleuchte`): Mond und Glut auf Wolf, Göttern und Klippe, Feuerschalen, geschuppte Schlange. Ohne 3D ruhiger Himmel statt Rachen hinter den Texten.
+  - Test `werkzeuge/menue.js` (Weg Welten, Heldenwahl, Kampf, Titel, Schmiede in 3D).
 - Version 66 (Claude, Wunsch Nico): Gaben und Schicksalswurf gehen erst nach 10 s statt 5 s von selbst weiter.
 - Version 65 (Claude, Wunsch Nico): **Bedenkzeiten.** Gaben und Schicksalswurf gehen nach 5 s von selbst weiter (der eigene Gott wählt), die Todesmünze wird nach 20 s abgelehnt; Restzeit sichtbar, auch online. Test `werkzeuge/frist.js`.
 - Version 64 (Claude, Wunsch Nico): **Blitze und Götterangriffe stehen in der 3D-Welt.**

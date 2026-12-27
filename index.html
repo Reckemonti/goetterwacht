@@ -216,7 +216,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 @keyframes mrise{from{opacity:0;transform:translateY(18px)}}
 .ov h2.t{font-family:var(--font-menu);font-weight:800;letter-spacing:.01em;font-size:clamp(30px,5vw,44px);line-height:1}
 .ov .runes{display:none}
-.ov .hint{color:var(--mute);line-height:1.35}
+.ov .hint{color:var(--mute);line-height:1.35}.menu .hint{color:#ded4cb;text-shadow:0 1px 4px #000}.menu>.ov-in>.hint:not(:empty):not(#best-heroes),.menu>.ov-in>.take>.takeb{background:rgba(14,11,17,.8);padding:5px 14px}.menu>.ov-in>.take>.takeb{padding:14px 16px}
 /* Knöpfe: schräg geschlagene Klingen */
 .ov .btn{border:0;border-radius:0;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);background:linear-gradient(180deg,#433b47,#29232d);box-shadow:inset 0 1px 0 rgba(255,240,220,.22),inset 0 -3px 0 rgba(0,0,0,.4);padding:11px 22px;font-size:17px;letter-spacing:.02em;min-height:44px;transition:filter .12s,transform .12s}
 .ov .btn:hover{filter:brightness(1.18)}.ov .btn:active{transform:translateY(2px)}.ov .btn:focus-visible{outline-offset:-5px}
@@ -285,7 +285,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 #startbar{position:static;background:none;padding:4px 0 0;gap:7px}#startbar .row{width:min(560px,100%);flex-wrap:nowrap}#btn-start{flex:1 1 auto;padding-inline:12px;white-space:nowrap;font-size:clamp(20px,6vw,27px)}#btn-shop3{padding-inline:16px;white-space:nowrap}#btn-run-box{font-size:15px;min-height:40px;padding-block:6px}
 #ov-heroes .sub{letter-spacing:0;text-transform:none;font-size:15px;color:#e2d8cf;text-shadow:0 1px 4px #000}
 @media (orientation:landscape){#ov-heroes>.ov-in{min-height:340px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto minmax(0,.55fr);column-gap:26px;align-items:center;justify-items:center}#ov-heroes .mhead,#ov-heroes .sub{grid-column:1/-1}#ov-heroes .hstage{grid-column:1;grid-row:3/9;height:100%}#ov-heroes :is(.hinfo,#gods,#best-heroes,#startbar){grid-column:2}#ov-heroes .hinfo{align-self:end}}
-@media (max-height:480px){.hinfo p{display:none}.hinfo h3{font-size:40px}#gods .god canvas{width:42px;height:42px}#best-heroes:empty{display:none}#ov-heroes>.ov-in{gap:4px}}
+@media (max-height:480px){.gate canvas{max-height:50vh}.ov .worlds .gate b.n{font-size:28px}.hinfo p{display:none}.hinfo h3{font-size:40px}#gods .god canvas{width:42px;height:42px}#best-heroes:empty{display:none}#ov-heroes>.ov-in{gap:4px}}
 @media (max-height:720px) and (orientation:portrait){.hinfo p{font-size:14px;line-height:1.22}#gods .god canvas{width:46px;height:46px}}
 /* Götterschmiede: Runenkreis um den Helden */
 .purse{display:flex;gap:12px;font-weight:700;font-size:16px;text-shadow:0 1px 4px #000;white-space:nowrap}#runes-shop{color:var(--gold)}#souls-hall{color:#7dffb4}
@@ -311,7 +311,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 .finfo h3{margin:0;font:800 28px/1 var(--font-menu);color:var(--g,var(--c));display:flex;justify-content:space-between;gap:10px;align-items:baseline}.finfo h3 small{font:700 16px var(--font-ui);color:var(--bone);white-space:nowrap}
 .finfo p{margin:0;font-size:16px;line-height:1.32;color:#e8dfd6}.finfo .mk{color:#ffd59a}.finfo .now b{color:#fff}
 .finfo .btn{width:100%;margin-top:3px}.finfo .bar{height:7px;border-radius:0;background:#17131b;margin:0}.finfo .bar i{background:var(--g,var(--c))}
-.vstrip{background:none;border:0;padding:4px 10px;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#ffb18a;min-height:36px}.vstrip span{display:flex;gap:4px}.vstrip i{width:7px;height:14px;background:#4a3a3c;clip-path:polygon(50% 0,100% 60%,50% 100%,0 60%)}.vstrip i.on{background:#ff8a3c;box-shadow:0 0 6px #ff8a3c}
+.vstrip{background:rgba(14,11,17,.82);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);border:0;padding:4px 20px;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#ffb18a;min-height:36px}.vstrip span{display:flex;gap:4px}.vstrip i{width:7px;height:14px;background:#4a3a3c;clip-path:polygon(50% 0,100% 60%,50% 100%,0 60%)}.vstrip i.on{background:#ff8a3c;box-shadow:0 0 6px #ff8a3c}
 #hero-msg{min-height:20px;color:#ffd59a;font-weight:600;text-align:center}#hero-msg:empty{min-height:0}
 @media (orientation:landscape){.forge{grid-template-rows:1.5fr 1fr;grid-template-columns:auto minmax(280px,420px);justify-content:center;align-items:center;column-gap:clamp(18px,4vw,56px)}#shop{width:min(52vw,calc(100dvh - 118px),660px);grid-row:1/3}.finfo{align-self:end;min-height:190px}.vstrip{align-self:start}.st0 em{font-size:clamp(17px,4.6vh,32px)}}
 @media (orientation:landscape) and (max-height:480px){#ov-shop>.ov-in{gap:4px;padding-block:4px}#ov-shop h2.t{font-size:24px}#shop{width:calc(100dvh - 58px);margin-top:-46px;align-self:start}.shop-gods{justify-content:flex-end}.st0 .lvl-n{font-size:11px}}
@@ -3246,7 +3246,7 @@ function fenrirDraw(c,open,t,al=1){ // Kopf aus zwei vorbereiteten Bildern, Kief
 function sceneBox(){ // Lage der Szene: Hochformat Wolf in der Mitte, Querformat rechts
   const port=VH>VW*1.05, vis=MCUR==="ov-title"&&!$("ov-title").hidden, act=vis?document.querySelector(".t-act").offsetTop:VH-248, logo=vis?document.querySelector(".t-logo").getBoundingClientRect().bottom:VH*.21, fig0=Math.min(VH*.125,VW*.27), ridge=act-14;   // Platz zwischen Schriftzug und Knöpfen
   const s = port? Math.min(VW/480, Math.max((ridge-fig0*.9-logo)/335, VW*.00135)) : Math.min(VH/620, VW*.56/640);
-  return port? { port, s, wx:VW*.5-WM[0]*s-VW*.12, wy:logo+12+186*s-WM[1]*s, ridge, rx:VW*.5, rw:VW*.92, fig:Math.min(VH*.125,VW*.27) } : { port, s, wx:VW*.6-WM[0]*s, wy:VH*.37-WM[1]*s, ridge:VH*.83, rx:VW*.72, rw:VW*.5, fig:Math.min(VH*.2,VW*.13) }; }
+  return port? { port, s, wx:VW*.5-WM[0]*s-VW*.12, wy:logo+12+186*s-WM[1]*s, ridge, rx:VW*.5, rw:VW*.92, fig:Math.min(VH*.125,VW*.27) } : { port, s, wx:VW*.6-WM[0]*s, wy:VH*.37-WM[1]*s, ridge:VH*.83, rx:VW*(VH<480?.775:.72), rw:VW*(VH<480?.41:.5), fig:Math.min(VH*.2,VW*.13) }; }
 function menuBuild(){ // teure Teile einmal zeichnen, danach nur noch verschieben
   const B=sceneBox(), vis=MCUR==="ov-title", q=Math.min(DPR,1.5); mSky={ B, vis, k:VW+"x"+VH+"x"+DPR };
   mSky.img=mk(Math.round(VW*1.12*q),Math.round(VH*1.08*q),(g,w,h)=>{ g.scale(q,q); const W=VW*1.12, H=VH*1.08;
@@ -3269,9 +3269,11 @@ const oben=x=>{ for(let i=0;i+1<pts.length;i++) if(x<=pts[i+1][0]) return pts[i]
     // Schneedecke mit Dicke, Wehen und Zapfen
     const sn=[], un=[]; for(let x=0;x<=rw;x+=7){ const t=oben(x), d=9+5*Math.sin(x*.021+1)+4*Math.sin(x*.057)+r()*4+(r()<.13?r()*13:0); sn.push([x,t-4-2*Math.sin(x*.03)]); un.push([x,t+d]); } const G5=g.createLinearGradient(0,y0-6,0,y0+26); G5.addColorStop(0,"#f3f7ff"); G5.addColorStop(.35,"#b9c8ea"); G5.addColorStop(1,"#5f6f9d"); g.fillStyle="rgba(5,4,8,.5)"; mPath(g,[...sn,...un.map(([x,y])=>[x+2,y+5]).reverse()],true); g.fill(); g.fillStyle=G5; mPath(g,[...sn,...un.reverse()],true); g.fill(); g.strokeStyle="rgba(255,255,255,.85)"; g.lineWidth=1.8; mPath(g,sn); g.stroke();
  }) };
-  mFig={};
+  mFig={}; mVor=0;
 }
 function menuFig(id,px,a){ const st=heroLv(id), S=Math.round(Math.min(a===.45||a===.22?560:380,px*1.9*Math.min(DPR,1.5))), k=id+"_"+st+"_"+S+"_"+a; if(mFig[k]) return mFig[k]; return mFig[k]=mk(S,S,g=>{ const z=S/104; g.translate(S/2,S*.66); g.scale(z,z); heroRig(g,id,st,{ p:null, a:a??null, big:true }); g.setTransform(1,0,0,1,0,0); beleuchte(g.canvas,MLI,[.55,.52,.68],{ n:150, glanz:.24 }); }); }
+/* Schlagbilder der Götter nach und nach vorbereiten, damit im Titel nichts stockt */
+let mVor=0; function menuVorab(B){ const ids=["ulfr","donar","skadi","hel"]; if(mVor>=40||mN%5) return; const id=ids[mVor%4], lead=meta.lastGod&&GODS[meta.lastGod]?meta.lastGod:"donar"; menuFig(id,B.fig*(id===lead?1.32:.98),Math.floor(mVor/4)/9); mVor++; }
 const MLI=[[-.62,-.62,.5,.78,.82,.95],[.7,.5,.25,.42,.18,.06]];   // Füsse bei 88 % der Höhe
 const MCAMS={ "ov-title":[0,0,1,0], "ov-koop":[0,.03,1.06,.3], "ov-board":[0,.03,1.06,.3], "ov-worlds":[0,.02,1.5,.45], "ov-heroes":[0,.05,1.2,.35], "ov-shop":[.02,.02,1.15,.6], "ov-lobby":[0,.05,1.2,.5] };
 let mQ=1, mBuf=null, mAcc=0, mN=0, mSlow=0, mLite=false, mDirty=30, mCurLast="";
@@ -3282,6 +3284,7 @@ function renderMenu(dt){ // teure Szene in einen Zwischenspeicher, darüber nur 
   if(MCUR!==mCurLast){ mCurLast=MCUR; mDirty=2; } mDirty-=dt; mAcc=Math.min(.1,mAcc+dt); const move=mDirty>0||mRoar>0||mBite>0||mIntro<1; mN++;
   mQ=Math.min(1,(mLite?1:1.6)/DPR); const bw=Math.round(cv.width*mQ), bh=Math.round(cv.height*mQ); if(!mBuf||mBuf.width!==bw||mBuf.height!==bh){ mBuf=mk(bw,bh,()=>{}); mDirty=Math.max(mDirty,.3); }   // Szene auf Handys etwas gröber, Funken und Schrift bleiben scharf
   if(move? (!mLite||mN%2===0) : (MCUR==="ov-title"&&!mReduced&&(!mLite||mN%3===0))) { menuScene(mBuf.getContext("2d"),mAcc,B); mAcc=0; }
+  if(MCUR==="ov-title"&&mIntro>=1&&!mReduced) menuVorab(B);
   c0.setTransform(1,0,0,1,0,0); c0.drawImage(mBuf,0,0,cv.width,cv.height); c0.setTransform(DPR,0,0,DPR,0,0); menuFront(c0,dt,B);
 }
 /* ---------------- Kampf im Hauptmenü (v60) ----------------
@@ -3358,7 +3361,7 @@ function menuScene(c,dt,B){
   c.fillStyle="#08060a"; c.fillRect(0,0,VW,VH);
   c.save(); c.translate(mx+rnd(-sh,sh),my+rnd(-sh,sh)); c.scale(mCam.z,mCam.z); c.translate(-mx-mCam.x,-my-mCam.y);
   c.drawImage(mSky.img,-VW*.06-mPx*VW*.008,-VH*.04-mPy*VH*.006,VW*1.12,VH*1.08);
-  if(mFlash>0){ c.fillStyle=`rgba(210,222,255,${mFlash*.5})`; c.fillRect(-VW,-VH,VW*3,VH*3); }
+  if(mFlash>0){ const q=c.createLinearGradient(0,VH*.35,0,VH*.74); q.addColorStop(0,`rgba(210,222,255,${Math.min(1,mFlash*.5)})`); q.addColorStop(1,"rgba(210,222,255,0)"); c.fillStyle=q; c.fillRect(-VW,-VH,VW*3,VH*3); }
   showStep(dt,B); if(!mReduced) showBack(c,dt,B);
   // Wetterleuchten hinter dem Wolf
   mBoltT-=dt; if(mBoltT<=0&&!mReduced){ mBoltT=rnd(3,7); mFlash=Math.max(mFlash,.55); if(mForkT<=0){ mBolt(VW*rnd(.05,.95),VH*rnd(.45,.66),VW*.03); mFlash=.6; } }
@@ -3423,7 +3426,8 @@ function mwLage(P){ const R=el=>{ const q=el&&el.getBoundingClientRect(); return
   return null; }
 function mwBild(dt){ const P=MWS[MCUR]; if(!P||document.hidden||!MW.id&&MCUR==="ov-worlds"&&mBite>.45){ MW.id=""; return false; } if(!d3Start()) return false;
   MT+=dt; if(MW.id!==MCUR){ MW.id=MCUR; MW.t=0; MW.al=1; } const want=wid(selWorld); if(decorWorld!==want){ if(MW.al<1&&!MW.neu){ MW.neu=true; MW.al=1; } else { genDecor(want); MW.neu=false; } }
-  mSlow+=((dt>.03?1:0)-mSlow)*Math.min(1,dt*.7); if(mSlow>.7&&MT>4) mLite=true; MW.t+=dt; MW.dk+=(P.dk-MW.dk)*Math.min(1,dt*6); MW.al=Math.max(0,MW.al-Math.min(dt,.05)*3.2);
+  mSlow+=((dt>.03?1:0)-mSlow)*Math.min(1,dt*.7); if(mSlow>.7&&MT>4) mLite=true; MW.t+=dt; if(mSlow>.9&&MW.t>4&&D3.stufe>1&&D3Q!=="1"){ D3.d.setStufe(--D3.stufe); MW.t=1; }   // langsame Grafik: einfacheres Licht
+  MW.dk+=(P.dk+(decorWorld==="eis"?.24:0)-MW.dk)*Math.min(1,dt*6); MW.al=Math.max(0,MW.al-Math.min(dt,.12)*3.2);
   mPx+=((MOBILE?Math.sin(MT*.35)*.6:mTx)-mPx)*Math.min(1,dt*3); mPy+=((MOBILE?Math.cos(MT*.27)*.4:mTy)-mPy)*Math.min(1,dt*3);
   const L=mwLage(P), g=430; MW.fig.length=0; MW.bei.length=0; let Z=(P.z||1)*Math.max(VW,VH)/1000;
   if(L){ Z=L[2]/g; const big=P.runde?.8:1; if(P.held||P.schmiede&&forgeView==="gott") MW.fig.push(mwGott(P.held?selGod||"donar":meta.forgeGod,0,0,g,false,hsT)); if(P.sieger) MW.fig.push(mwGott((meta.best&&GODS[meta.best.god]?meta.best.god:meta.lastGod)||"donar",0,0,g,false));
