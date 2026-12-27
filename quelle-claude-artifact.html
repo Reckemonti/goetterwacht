@@ -360,7 +360,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
     <div class="t-gap"></div>
     <div class="t-god"><div class="t-name"><b id="t-gname"></b><span id="t-glook"></span></div><div class="t-wahl" role="group" aria-label="Gott wählen"><button type="button" data-tgod="donar" aria-label="Donar"><canvas width="152" height="152"></canvas></button><button type="button" data-tgod="ulfr" aria-label="Ulfr"><canvas width="152" height="152"></canvas></button><button type="button" data-tgod="skadi" aria-label="Skadi"><canvas width="152" height="152"></canvas></button><button type="button" data-tgod="hel" aria-label="Hel"><canvas width="152" height="152"></canvas></button></div></div>
     <nav class="t-act" aria-label="Hauptmenü"><button class="tm haupt" id="btn-solo" type="button"><b>Kämpfen</b><small>allein gegen die Wellen</small></button><button class="tm" id="btn-koop" type="button" title="Online bis 3 Spieler, zu zweit an einem Gerät oder mit Bots"><b>Gemeinsam</b><small>mit Freunden oder Bots</small></button><button class="tm" id="btn-shop" type="button"><b>Götterschmiede</b><small><span id="runes-title"></span>, <span id="souls-title"></span></small></button><button class="tm" id="btn-ach" type="button"><b>Ruhm</b><small><span id="ach-count"></span> Erfolge</small></button></nav>
-    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 70</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
+    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 71</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
   </div>
 </div>
 
@@ -2353,6 +2353,13 @@ function pickKind(w){
 }
 const CROWD = { 1:260, 2:320, 3:380 }, TOUGH = .85;   // Grenze je Spielerzahl; f-mal weniger Gegner haben f^TOUGH-mal so viel Leben, etwas mehr Schaden und f-mal so viel Beute
 function thick(e,f){ if(!e || f<=1) return e; const h=Math.pow(f,TOUGH); e.hp*=h; e.maxHp*=h; e.dmg*=Math.pow(f,.4); e.xp*=f; e.wt=f; return e; }
+const steht = ()=> G.coop ? PLS().filter(p=>!p.down&&!p.gone) : [G], zuNah = (x,y)=> G.coop && steht().some(p=>Math.hypot(p.x-x,p.y-y)<220);   // im Koop erscheint nie eine Horde mitten auf einem Mitspieler
+function wolfHorde(w,thin){ // Rudel von einer Seite, wächst mit der Spielerzahl
+  const a=Math.random()*TAU, R=Math.hypot(VW,VH)/2/(ZOOM*CZ)+40, n=Math.round((20+w*5)*coopF().cap/thin);
+  for(let i=0;i<n;i++) for(let v=0;v<6;v++){ const b=a+rnd(-.5,.5), r=R+rnd(0,160)+v*90, x=clamp(SPC().x+Math.cos(b)*r,-WORLD,WORLD), y=clamp(SPC().y+Math.sin(b)*r,-WORLD,WORLD); if(zuNah(x,y)&&v<5) continue; thick(spawnEnemy("wolf",x,y,{sp:ETYPES.wolf.sp*1.25}),thin); break; } }
+function einkreisen(w,thin){ // ein Kreis um jeden stehenden Spieler; wer nah beisammen steht, teilt sich einen dichteren Kreis
+  const K=[], R=360; for(const p of steht()){ const k=K.find(k=>Math.hypot(k.x-p.x,k.y-p.y)<200); if(k){ k.x=(k.x*k.n+p.x)/(k.n+1); k.y=(k.y*k.n+p.y)/(k.n+1); k.n++; } else K.push({ x:p.x, y:p.y, n:1 }); }
+  for(const k of K){ const n=Math.max(12,Math.round((14+w*3)*COOP[k.n].cap/thin)); for(let i=0;i<n;i++){ const a=i/n*TAU, x=clamp(k.x+Math.cos(a)*R,-WORLD,WORLD), y=clamp(k.y+Math.sin(a)*R,-WORLD,WORLD); if(!zuNah(x,y)) thick(spawnEnemy(w>=6&&i%2?"wolf":"draugr",x,y),thin); } } }
 function spawner(dt){
   spawnAt = freeCoop()? spawnC() : null;
   if(G.phase==="break") return;
@@ -2365,11 +2372,10 @@ function spawner(dt){
     if(e && G.event==="blutmond"){ e.sp*=1.25; }
     if(e && w>=5 && Math.random()<.004+w*.004){ e.elite=true; e.hp*=4; e.maxHp*=4; e.r*=1.4; e.scale*=1.4; e.xp*=8; e.dmg*=1.5; e.kbm*=.4; } }
   // wolf horde storms in from one side, mid-wave from wave 4
-  if(w>=5 && G.phase==="fight" && !G.hordeDone && G.waveT<waveLen(w)*.5){ G.hordeDone=true; const a=Math.random()*TAU, R=Math.hypot(VW,VH)/2/(ZOOM*CZ)+40, n=Math.round((20+w*5)/thin);
-    for(let i=0;i<n;i++){ const b=a+rnd(-.5,.5), r=R+rnd(0,160); thick(spawnEnemy("wolf", clamp(SPC().x+Math.cos(b)*r,-WORLD,WORLD), clamp(SPC().y+Math.sin(b)*r,-WORLD,WORLD), {sp:ETYPES.wolf.sp*1.25}),thin); }
+  if(w>=5 && G.phase==="fight" && !G.hordeDone && G.waveT<waveLen(w)*.5){ G.hordeDone=true; wolfHorde(w,thin);
     banner({eis:"Ein Rudel Frostwölfe naht",muspel:"Glutwölfe hetzen heran",helheim:"Das Totenrudel naht",ragnarok:"Fenrirs Brut naht"}[G.world]||"Eine Wolfshorde naht","Sie kommen von einer Seite"); sfx("howl"); }
   // occasional encirclement
-  if(w>=3 && Math.random()<dt*(.02+w*.004) && alive<cap*.9){ const n=14+w*3, R=360; for(let i=0;i<n;i++){ const a=i/n*TAU; spawnEnemy(w>=6&&i%2?"wolf":"draugr", clamp(SPC().x+Math.cos(a)*R,-WORLD,WORLD), clamp(SPC().y+Math.sin(a)*R,-WORLD,WORLD)); } banner(null,"Sie kreisen dich ein"); }
+  if(w>=3 && Math.random()<dt*(.02+w*.004) && alive<cap*.9){ einkreisen(w,G.coop?thin:1); banner(null,G.coop?"Sie kreisen euch ein":"Sie kreisen dich ein"); }
 }
 const BOSSES = ["jotunn","hrimwolf","surt","nidhogg","modgud","fafnir"];
 const BOSSNAME = { jotunn:"Hrungnir der Frostriese", hrimwolf:"Hrimfang der Eiswolf", surt:"Surtrs Glut", nidhogg:"Nidhögg der Wurzelnager", modgud:"Modgud, Wächterin der Hel", fafnir:"Fafnir der Goldwurm" };
@@ -4442,7 +4448,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 70;
+const GAME_VERSION = 71;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio
@@ -4534,7 +4540,7 @@ function simRun(god, opt={}){
 function powerSetup(m){ // Ausbau, der ungefähr zur Machtstufe m passt (nur zum Messen)
   const f=Math.min(1,m/80), g=clamp((m-80)/61,0,1), forge={}; for(const k in META){ const x=META[k].ext||0, b=META[k].max+Math.min(10,x); forge[k]=Math.floor(b*f+Math.max(0,x-10)*g); }
   const n=Math.round(10*f+28*g), ice={}; ICE_SKILLS.slice(0,n).forEach(k=>{ ice[k.id]=true; }); return { forge, hero:Math.round(10*f+10*g), ice }; }
-window.__gw = { hitPlayer, PLS, update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { wolfHorde, einkreisen, hitPlayer, PLS, update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Start (v69): vier Runen flammen im Dunkeln auf, dann bricht das Reich des Gottes herein; Einladungslinks überspringen es ----
 (function introFenrir(){
   const el=$("intro"), tt=$("ov-title"); let done=false, go=false; const t0=performance.now(), DUR=2700;

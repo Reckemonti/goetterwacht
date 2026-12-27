@@ -1,8 +1,10 @@
 # Status
 
-Stand: 27.12.2026, Version 70 (live, OK von Nico)
+Stand: 27.12.2026, Version 71 (live, OK von Nico)
 
 ## Zuletzt geändert
+- Version 71 (Claude, OK von Nico): **Wolfshorde und Einkreisen wachsen mit der Spielerzahl** (Bots zählen mit).
+  - Horde: zu zweit 35 %, zu dritt 65 % mehr Wölfe (`wolfHorde`). Einkreisen: ein Kreis um jeden stehenden Spieler; wer nah beisammen steht, teilt sich einen dichteren Kreis (`einkreisen`). Im Koop erscheint dabei kein Gegner näher als 190 an einem Spieler. Allein unverändert, Zahl der Bosse unverändert. Test: `werkzeuge/horde.js`.
 - Version 70 (Claude, Wunsch Nico): **Koop mit Bots, Hauptmenü ohne Ruckeln, Hel ohne Wurzeln, Balken der Mitspieler klein.**
   - Bots: «Gemeinsam», dann «Mit Bots» (ein oder zwei, ohne Internet), oder freie Plätze der Online-Lobby füllen. Ein Bot ist ein normaler Lobby-Platz mit `bot:true` ohne Verbindung; kommt ein Mensch dazu, macht ein Bot Platz. Gleiche Schmiede und gleicher Heldengrad wie der Gastgeber. Sie bleiben in der Nähe, nehmen Gaben selbst und beleben wieder. Tests: `werkzeuge/bots.js`, `werkzeuge/bots-online.js`.
   - Hauptmenü: Der Gott wird in jedem Bild neu gezeichnet (vorher acht Standbilder in 3.4 s). Licht vorberechnet (`mKarte`), Vorbereitung in Häppchen (`menuVorab`), dunkle Flächen als ein fertiges Bild (`mSl`). Bei langsamer Grafik sinkt die Auflösung (`mFein`, `mStufe`), Bilder werden nicht mehr ausgelassen.
