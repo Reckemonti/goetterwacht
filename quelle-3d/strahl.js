@@ -5,7 +5,7 @@ export class Strahl {
   constructor(sz,welt){ this.w=welt; const g=new THREE.InstancedBufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute([0,-1,0,1,-1,0,1,1,0,0,1,0],3)); g.setIndex([0,1,2,0,2,3]); this.a={}; for(const [k,n] of [["sA",4],["sB",4],["sC",4],["sD",2]]){ const b=this.a[k]=new THREE.InstancedBufferAttribute(new Float32Array(N*n),n); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k,b); } this.g=g; this.n=0;
     const m=new THREE.ShaderMaterial({ side:THREE.DoubleSide, depthWrite:false, transparent:true, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneFactor, vertexShader:`attribute vec4 sA,sB,sC; attribute vec2 sD; varying float vQ, vA, vK; varying vec3 vC;
 void main(){ vec4 a=viewMatrix*vec4(sA.xyz,1.), b=viewMatrix*vec4(sB.xyz,1.); vec2 d=b.xy-a.xy; float l=max(length(d),.001); d/=l; float t=position.x, w=mix(sA.w,sB.w,t); vec4 p=mix(a,b,t); p.xy+=vec2(-d.y,d.x)*position.y*w+d*(t*2.-1.)*min(w*.12,3.)*step(.01,sC.w); vQ=position.y; vA=mix(sD.x,sD.y,t); vK=sC.w; vC=sC.rgb*sC.rgb; gl_Position=projectionMatrix*p; gl_Position.z-=.006; }`,
-      fragmentShader:`varying float vQ, vA, vK; varying vec3 vC; void main(){ float q=abs(vQ), h=pow(1.-q,2.4), k=smoothstep(.2,.07,q)*vK; gl_FragColor=vec4((vC*h*.85+mix(vC,vec3(1.),.75)*k*3.2)*vA,1.);
+      fragmentShader:`varying float vQ, vA, vK; varying vec3 vC; /* Kantenglättung rechnet knapp ausserhalb des Bandes: ohne Begrenzung wird pow ungültig und es entstehen schwarze Punkte */ void main(){ float q=min(abs(vQ),1.), h=pow(max(0.,1.-q),2.4), k=(1.-smoothstep(.05,.24,q))*vK; gl_FragColor=vec4((vC*h*.7+mix(vC,vec3(1.),.7)*k*2.6)*max(vA,0.),1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` });

@@ -14,7 +14,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<script src="gw3d.js?v=964996326"></script>
+<script src="gw3d.js?v=2824983014"></script>
 <title>Götterwacht</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -988,14 +988,18 @@ const GODFEET=22.5/AZ;
 ["donar","ulfr","skadi","hel"].forEach((id,i)=>setTimeout(()=>{ if(!GODIMG[id]) godArt(id); },1800+i*350));   // Bilder vorab, damit der erste Götterangriff nicht stockt
 function runeRing(c,x,y,r,rgb,a,rot){ c.save(); c.translate(x,y); c.rotate(rot); c.globalAlpha=a; c.strokeStyle=`rgb(${rgb})`; c.lineWidth=2; c.beginPath(); c.arc(0,0,r,0,TAU); c.stroke(); c.lineWidth=1.2; c.beginPath(); c.arc(0,0,r*.86,0,TAU); c.stroke();
   c.fillStyle=`rgb(${rgb})`; c.font="20px 'Noto Sans Runic', serif"; c.textAlign="center"; c.textBaseline="middle"; const rs="ᚠᚢᚦᚨᚱᚲᚷᚹᚺᛉᛟᛏ"; for(let i=0;i<12;i++){ c.save(); c.rotate(i/12*TAU); c.fillText(rs[i],0,-r*.93); c.restore(); } c.restore(); }
+/* Donars Auftritte: Anlauf und knapp eine Sekunde Gewitter, dann blitzt es ohne ihn weiter. Je Spieler nur einer; fremde Götter kleiner und blasser */
+const GROSS=o=>fremd(o.own)?.62:1, BLASS=o=>fremd(o.own)?.6:1;
+function donarDa(){ const L=[], dazu=(o,dk,ph)=>{ if(dk<=0) return; const i=L.findIndex(a=>a.o.own===o.own); if(i<0) L.push({ o, dk, ph }); else if(L[i].dk<dk) L[i]={ o, dk, ph }; };
+  for(const t of teles) if(t.god==="donar"){ const k=1-t.t/t.m; dazu(t,Math.min(1,k*2.5),k<.35?0:k<.6?1:2); }
+  for(const s of storms){ const e=s.m-s.t, q=e%.72/.72; dazu(s,clamp((.95-e)/.3,0,1),q<.2?3:q<.5?4:q<.72?1:2); } return L; }
+let WOLKE=null; const sturmWolke=()=>WOLKE||(WOLKE=mk(256,128,g=>{ const I=g.createImageData(256,128); for(let y=0;y<128;y++) for(let x=0;x<256;x++){ const u=(x-128)/128, v=(y-64)/64, n=fbm(x*.022+3,y*.045+9,4), h=fbm(x*.03+40,y*.05+2,3), a=clamp((n+.42-(u*u*1.05+v*v*1.1))*2.1-.35,0,1), i=(y*256+x)*4, l=clamp(h*1.5-.25-v*.3,0,1); I.data[i]=22+l*78; I.data[i+1]=34+l*104; I.data[i+2]=62+l*128; I.data[i+3]=a*a*(3-2*a)*255; } g.putImageData(I,0,0); }));   // zerrissener Wolkenfetzen aus Rauschen, keine Kugeln
 function drawGods(c){ // Auftritt der Götter: Donar riesig am Himmel, Ulfr und Skadi springen herab, Hel steigt aus der Tiefe
-  let dk=0, D0=null, ph=-1; for(const t of teles) if(t.god==="donar"){ const k=1-t.t/t.m; dk=Math.max(dk,Math.min(1,k*2)); D0=t; ph=k<.35?0:k<.6?1:2; }
-  for(const s of storms){ dk=Math.max(dk,Math.min(1,s.t/.5)); D0=s; const q=((s.m-s.t)%.72)/.72; ph=q<.2?3:q<.5?4:q<.72?1:2; }
-  if(dk>0){ const D=350, x=D0.x, y=Math.max(D0.y-165, D0.y+(camY-D0.y)*TY-VH/2/(ZOOM*CZ)+205)+Math.sin(T*2)*6; c.save(); c.translate(0,D0.y); c.scale(1,1/TY); c.translate(0,-D0.y); c.globalCompositeOperation="lighter"; c.globalAlpha=.6*dk; c.drawImage(GLOW.blue,x-290,y-290,580,560); c.globalCompositeOperation="source-over";
-    c.globalAlpha=.94*dk; godDraw(c,"donar",ph,x,y,D,false);
-    c.fillStyle="#2b4468"; for(let i=0;i<9;i++){ const u=i-4, r=34+12*Math.sin(i*2.1); c.globalAlpha=.34*dk; c.beginPath(); c.ellipse(x+u*34+Math.sin(T*.8+i)*9,y+66+8*Math.cos(i*1.7+T*.6),r*1.35,r*.62,0,0,TAU); c.fill(); }
-    if(ph===3){ c.globalCompositeOperation="lighter"; c.globalAlpha=.8*dk; c.drawImage(GLOW.white,x+60,y-50,120,120); } c.globalAlpha=1; c.globalCompositeOperation="source-over"; c.restore(); if(Math.random()<.05*dk) flash=Math.max(flash,.16); }
-  for(const t of teles){ if(!t.god||t.god==="donar") continue; up(c,t.x,t.y,()=>{ const k=Math.max(0,t.t/t.m), C=GODC[t.god], D=250, up=D*GODFEET, bw=26+70*(1-k), hel=t.god==="hel";
+  for(const {o:D0,dk,ph} of donarDa()){ const D=270*GROSS(D0), x=D0.x, y=Math.max(D0.y-165, D0.y+(camY-D0.y)*TY-VH/2/(ZOOM*CZ)+205)+Math.sin(T*2)*6; c.save(); c.translate(0,D0.y); c.scale(1,1/TY); c.translate(0,-D0.y); c.globalCompositeOperation="lighter"; c.globalAlpha=.4*dk*BLASS(D0); c.drawImage(GLOW.blue,x-D*.75,y-D*.75,D*1.5,D*1.5); c.globalCompositeOperation="source-over";
+    c.globalAlpha=.86*dk*BLASS(D0); godDraw(c,"donar",ph,x,y,D,false);
+    if(!fremd(D0.own)) for(let i=0;i<3;i++){ c.globalAlpha=.5*dk; c.drawImage(sturmWolke(),x+(i-1)*62-95+Math.sin(T*.8+i*2)*9,y+42+i%2*10,190,64); }
+    if(ph===3){ c.globalCompositeOperation="lighter"; c.globalAlpha=.8*dk; c.drawImage(GLOW.white,x+60,y-50,120,120); } c.globalAlpha=1; c.globalCompositeOperation="source-over"; c.restore(); if(Math.random()<.05*dk&&!fremd(D0.own)) flash=Math.max(flash,.16); }
+  for(const t of teles){ if(!t.god||t.god==="donar") continue; up(c,t.x,t.y,()=>{ const k=Math.max(0,t.t/t.m), C=GODC[t.god], D=215*GROSS(t), up=D*GODFEET, bw=26+70*(1-k), hel=t.god==="hel";
     if(hel){ const o=Math.min(1,(1-k)*2.4), rise=clamp((.72-k)/.6,0,1), e=1-(1-rise)*(1-rise); helGate(c,t.x,t.y,o,1); godRise(c,t.x,t.y,D,e,k<.1?3:k<.3?2:1,1);
       if(Math.random()<.8) particle(t.x+rnd(-60,60),t.y+rnd(-10,10),0,-rnd(60,190),.6,4,C.pi); return; }
     const h=1150*Math.pow(k,2.2), y=t.y-up-h, f=k<.07?3:k<.6?2:1;
@@ -1004,7 +1008,7 @@ function drawGods(c){ // Auftritt der Götter: Donar riesig am Himmel, Ulfr und 
     for(let g=2;g>=1;g--){ c.globalAlpha=.22/g*Math.min(1,k*4); godDraw(c,t.god,f,t.x,y-g*46*(.3+k),D,false); } c.globalAlpha=1;
     c.globalCompositeOperation="lighter"; c.globalAlpha=.6; c.drawImage(GLOW[C.glow],t.x-D*.55,y-D*.55,D*1.1,D*1.1); c.globalAlpha=1; c.globalCompositeOperation="source-over"; godDraw(c,t.god,f,t.x,y,D,false);
     if(Math.random()<.8) particle(t.x+rnd(-40,40),y+rnd(-20,40),0,-200,.35,4,C.pi); }); } }
-function drawGodsAfter(c){ for(const f of effects){ if(f.k!=="god"||f.d>0) continue; const u=1-f.l/f.m, C=GODC[f.god]; if(!C) continue; const D=250, a=Math.min(1,f.l/.35); c.save(); c.translate(0,f.y); c.scale(1,1/TY); c.translate(0,-f.y);   // nach dem Schlag: noch kurz da, dann löst er sich in Licht auf
+function drawGodsAfter(c){ for(const f of effects){ if(f.k!=="god"||f.d>0) continue; const u=1-f.l/f.m, C=GODC[f.god]; if(!C) continue; const D=215*GROSS(f), a=Math.min(1,f.l/.3); c.save(); c.translate(0,f.y); c.scale(1,1/TY); c.translate(0,-f.y);   // nach dem Schlag: noch kurz da, dann löst er sich in Licht auf
     if(f.god==="hel"){ helGate(c,f.x,f.y,Math.min(1,f.l/.4),1); godRise(c,f.x,f.y,D,Math.min(1,f.l/.5),u<.4?4:u<.55?3:5,1); c.restore(); continue; }
     c.fillStyle=`rgba(0,0,0,${.45*a})`; c.beginPath(); c.ellipse(f.x,f.y,62,20,0,0,TAU); c.fill(); c.globalCompositeOperation="lighter"; c.globalAlpha=.55*a; c.drawImage(GLOW[C.glow],f.x-150,f.y-200,300,300); c.globalCompositeOperation="source-over";
     c.globalAlpha=a; godDraw(c,f.god,u<.6?4:5,f.x,f.y-D*GODFEET-(1-a)*40,D,false); c.globalAlpha=1; c.restore(); if(a<1) particle(f.x+rnd(-45,45),f.y-rnd(0,110),0,-rnd(60,160),.5,4,C.pi); } }
@@ -1864,9 +1868,9 @@ function weaponsUpdate(dt){ SRC="passive";
       else if(id==="slam"){ w.t=L(D.cd,l)*cdm*(w.evo?.75:1)*(1-(G.up||meta.up).ulti*.03); const R=L(D.rad,l)*A, dmg=L(D.dmg,l)*OV(l)*G.dmgMul;
         const others=Object.keys(GODS).filter(k=>k!==G.god), gd=others[G.slamGod++%others.length];
         const tx=G.x+G.dirx*40, ty=G.y+G.diry*40;
-        G.ultiDim=gd==="donar"?2.4:1.25; sfx(gd==="donar"?"thunder":gd==="skadi"?"whoosh":"roar");
-        teles.push({kind:"slam", x:tx, y:ty, r:R, t:gd==="donar"?1.6:1.25, m:gd==="donar"?1.6:1.25, god:gd, fn:(x,y)=>{ godSlam(x,y,R,dmg,gd); if(w.evo) after(.38,()=>godSlam(x,y,R*1.3,dmg*.7,gd)); }});
-        banner(null, `${GODS[gd].name} greift ein`); }
+        if(!G.coop) G.ultiDim=gd==="donar"?1.1:.7; sfx(gd==="donar"?"thunder":gd==="skadi"?"whoosh":"roar");
+        teles.push({kind:"slam", x:tx, y:ty, r:R, t:gd==="donar"?1:.9, m:gd==="donar"?1:.9, god:gd, fn:(x,y)=>{ godSlam(x,y,R,dmg,gd); if(w.evo) after(.38,()=>godSlam(x,y,R*1.3,dmg*.7,gd)); }});
+        if(!istBot(G.pid)) banner(null, `${GODS[gd].name} greift ein`); }
       else if(id==="valkring"){ w.t=L(D.cd,l)*cdm; const a0=Math.random()*TAU, base={ n:L(D.cnt,l), dmg:L(D.dmg,l)*OV(l)*G.dmgMul*(w.evo?1.3:1), reach:L(D.reach,l)*A*(w.evo?1.3:1), t:0, dur:w.evo?2.3:1.8 };
         base.tier=vtier(l); base.fire=hasCombo("feuerreigen"); base.ft=0; base.own=G.pid;
         spirals.push({...base, id:valkId++, a0, dir:1}); if(w.evo) spirals.push({...base, id:valkId++, a0:a0+Math.PI/base.n, dir:-1}); sfx("whoosh"); }
@@ -1917,7 +1921,7 @@ let strikeId=1;
 function baseStrike(id,w){
   G.atkT=ATKL;
   const l=w.lvl, D=WEAP[id], sid=strikeId++; let dmg=L(D.dmg,l)*OV(l)*G.dmgMul;
-  if(G.sk.tyr){ w.n=(w.n||0)+1; if(w.n%4===0){ dmg*=3; effects.push({k:"ring",x:G.x,y:G.y,r:90,l:.4,m:.4,c:"rgba(255,215,120,"}); text(G.x,G.y-44,"Tyrs Urteil",2); } }
+  if(G.sk.tyr){ w.n=(w.n||0)+1; if(w.n%4===0){ dmg*=3; effects.push({k:"ring",x:G.x,y:G.y,r:90,l:.4,m:.4,c:"rgba(255,215,120,"}); if(!istBot(G.pid)) text(G.x,G.y-44,"Tyrs Urteil",2); } }
   const R=L(D.rad,l)*G.area, n=query(G.x,G.y,R);
   for(let q=0;q<n;q++){ const e=E[QR[q]]; hurt(e,dmg,e.x-G.x,e.y-G.y,id==="smash"?220:160,id==="smash"?1:0); if(id==="cleave"&&G.frenzyT>0) heal(.6); if(id==="thrust") e.slow=Math.max(e.slow||0,1.4); if(G.world==="eis") e.slow=Math.max(e.slow,1); }
   kick=Math.max(kick,.18);
@@ -1936,9 +1940,9 @@ function chainLightning(from,dmg,jumps){
 }
 function strike(x,y,dmg,aoe,chain){
   // jagged bolt from the sky
-  const pts=[]; let cx=x+rnd(-60,60), cy=y-520; const segs=9; for(let i=0;i<=segs;i++){ const t=i/segs; pts.push([cx+(x-cx)*t+(i&&i<segs?rnd(-22,22):0), cy+(y-cy)*t]); }
-  effects.push({k:"bolt", pts, l:.2, m:.2}); effects.push({k:"ring", x, y, r:aoe, l:.3, m:.3, c:"rgba(160,225,255,"});
-  burst(x,y,14,PIDX.frost,260,.4,2.5); flash=Math.max(flash,.12); shake=Math.max(shake,3); sfx("bolt",x,y);
+  const pts=[], cx=x+rnd(-60,60), cy=y-520, X=blitzWeg(16,44,Math.random()*999); for(let i=0;i<=16;i++){ const t=i/16; pts.push([Math.round(cx+(x-cx)*t+X[i]), Math.round(cy+(y-cy)*t)]); }
+  const fr=fremd(G.pid); effects.push({k:"bolt", pts, l:.2, m:.2, own:G.pid}); effects.push({k:"ring", x, y, r:aoe, l:.3, m:.3, c:"rgba(160,225,255,"});
+  burst(x,y,14,PIDX.frost,260,.4,2.5); if(!fr){ flash=Math.max(flash,.08); shake=Math.max(shake,2); } sfx("bolt",x,y);
   const n=query(x,y,aoe); for(let q=0;q<n;q++) hurt(E[QR[q]],dmg,0,0,0,1);
   if(chain){ let from={x,y}; for(let c=0;c<2;c++){ const e=randomEnemyNear(from.x,from.y,180); if(!e) break; effects.push({k:"arc", x1:from.x,y1:from.y,x2:e.x,y2:e.y,l:.15,m:.15}); hurt(e,dmg*.6,0,0,0,1); from=e; } }
 }
@@ -1951,13 +1955,17 @@ const CRATER = mk(256,256,(g)=>{ g.translate(128,128);
   g.fillStyle="#3b3631"; for(let i=0;i<22;i++){ const a=rnd(0,TAU), r=rnd(70,110); g.beginPath(); g.arc(Math.cos(a)*r,Math.sin(a)*r,rnd(2,6),0,TAU); g.fill(); } });
 const CRATER_GLOW = { donar:"rgba(130,210,255,", ulfr:"rgba(255,196,64,", skadi:"rgba(190,240,255,", hel:"rgba(150,255,100," };
 const storms=netRec(own([]),"m");
-function godSlam(x,y,R,dmg,gd){ const prevSrc=SRC; SRC="slam";
+const istBot=k=>!!(G&&G.coop&&NET.host&&NET.rs[k]&&NET.rs[k].bot), fremd=k=>netCoop()&&k!=null&&k!==localPid();
+let leise=false;
+function godSlam(x,y,R,dmg,gd){ // Götterangriff eines Mitspielers: gleiche Wirkung, aber kaum Blitzen und Wackeln, kein Anhalten, bei Bots keine grosse Meldung
+  if(!fremd(G.pid)) return godSlam1(x,y,R,dmg,gd); const a=[flash,kick,shake,G.hitstop]; leise=istBot(G.pid); try{ godSlam1(x,y,R,dmg,gd); } finally{ leise=false; flash=a[0]+(flash-a[0])*.2; kick=a[1]+(kick-a[1])*.2; shake=a[2]+(shake-a[2])*.2; G.hitstop=a[3]; } }
+function godSlam1(x,y,R,dmg,gd){ const prevSrc=SRC; SRC="slam";
   if(gd){ const big=gd==="ulfr", C=GODC[gd];
-    if(gd!=="donar" && !effects.some(f=>f.k==="god"&&f.god===gd&&f.l>.3)){ const m={ulfr:1.05,skadi:1.15,hel:1.7}[gd]; effects.push({k:"god",god:gd,x,y,l:m,m}); }
+    if(gd!=="donar" && !effects.some(f=>f.k==="god"&&f.god===gd&&f.l>.3)){ const m={ulfr:.6,skadi:.65,hel:.9}[gd]; effects.push({k:"god",god:gd,x,y,l:m,m,own:G.pid}); }
     if(gd!=="donar"){ craters.push({x,y,r:R*(big?1.15:.75),t:big?14:9,god:gd}); if(craters.length>8) craters.shift(); }
     G.hitstop=.2; flash=Math.max(flash,.3);
     buzz(gd==="ulfr"?[80,30,160]:60);
-    if(gd==="donar"){ G.hitstop=0; flash=.3; storms.push({x,y,t:3.6,m:3.6,acc:0,dmg:dmg*.2,R:R*2}); banner("Donars Zorn",null); kick=Math.max(kick,.5); return; }
+    if(gd==="donar"){ G.hitstop=0; flash=.3; storms.push({x,y,t:2.2,m:2.2,acc:0,dmg:dmg*.2*3.6/2.2*1.5,R:R*2}); banner("Donars Zorn",null); kick=Math.max(kick,.5); return; }
     if(gd==="skadi"){ G.hitstop=0; flash=.15; icewaves.push({x,y,F:R*1.9,t:0,dur:.75,id:valkId++,rows:[]}); banner("Ewiger Winter",null); sfx("freeze"); kick=Math.max(kick,.6);
       const n=query(x,y,R); for(let q=0;q<n;q++){ const e=E[QR[q]]; hurt(e,dmg*.7,0,0,0,1); } return; }
     if(gd==="hel"){ G.hitstop=0; flash=.12; pools.push({x,y,r:R*1.15,t:4.2,m:4.2,dps:dmg*.34,enemy:false,tick:0,col:"green",pull:true}); banner("Helheim öffnet sich","Das Totenreich reisst alle in die Tiefe"); kick=Math.max(kick,.8); shake=Math.max(shake,12); sfx("big");
@@ -2281,7 +2289,7 @@ function icewavesUpdate(dt){
 }
 function stormsUpdate(dt){ SRC="slam";
   for(let i=storms.length-1;i>=0;i--){ const s=storms[i]; s.t-=dt; s.acc+=dt; if(s.t<=0){ storms.splice(i,1); continue; }
-    while(s.acc>=.12){ s.acc-=.12; asP(s.own||0,()=>{ const e=randomEnemyNear(s.x,s.y,s.R); if(e) strike(e.x,e.y,s.dmg,48,false); else { const a=Math.random()*TAU, r=rnd(0,s.R); strike(s.x+Math.cos(a)*r,s.y+Math.sin(a)*r,s.dmg,48,false); } }); } }
+    while(s.acc>=.18){ s.acc-=.18; asP(s.own||0,()=>{ const e=randomEnemyNear(s.x,s.y,s.R); if(e) strike(e.x,e.y,s.dmg,48,false); else { const a=Math.random()*TAU, r=rnd(0,s.R); strike(s.x+Math.cos(a)*r,s.y+Math.sin(a)*r,s.dmg,48,false); } }); } }
 }
 function explode(x,y,R,dmg,evo,el){
   kick=Math.max(kick,.25);
@@ -2719,7 +2727,7 @@ function enterIce(){
 
 /* ---------------- banner ---------------- */
 let bannerTimer=0;
-function banner(title, sub){ if(BOT.on) return; if(NET.host && NET.inRound) NET.q.push([title||"",sub||""]); showBanner(title,sub); }   // Meldung für alle
+function banner(title, sub){ if(BOT.on||leise) return; if(NET.host && NET.inRound) NET.q.push([title||"",sub||""]); showBanner(title,sub); }   // Meldung für alle
 function showBanner(title, sub){ const b=$("banner"); b.innerHTML = (title?esc(title):"") + (sub?`<small>${esc(sub)}</small>`:""); b.classList.remove("show"); void b.offsetWidth; b.classList.add("show"); clearTimeout(bannerTimer); bannerTimer=setTimeout(()=>b.classList.remove("show"), 2300); }
 function ownBanner(title, sub){ // persönliche Meldung: gross beim eigenen Spieler, die anderen sehen sie in der Ereignisliste
   if(BOT.on) return; if(NET.guest) return; if(!G.coop){ banner(title,sub); return; }
@@ -2952,24 +2960,24 @@ function d3Figuren(x0,y0,x1,y1,setz){ const o=D3O, neu=(A,f,r,x,y,D,flip)=>{ o.A
 const D3C={ frost:"160,225,255", gold:"255,205,90", fire:"255,120,40", red:"255,60,50", white:"255,255,255", violet:"190,120,255", green:"110,255,170", blue:"90,160,255" }, D3FC=new Map(), d3Farbe=c=>{ let q=D3FC.get(c); if(!q) D3FC.set(c,q=c.replace(/^rgba?\(/,"").replace(/,$/,"")); return q; };
 /* Blitze und Götterangriffe in der 3D-Welt. K3 rechnet Bildschirmhöhe in Raumhöhe um */
 const K3=1.4867, D3B={}, d3Bildchen=(k,w,h,fn)=>D3B[k]||(D3B[k]=mk(w,h,fn)), D3NARBE=[];
-const d3Fels=glut=>d3Bildchen(glut?"meteor":"fels",96,96,g=>{ g.translate(48,48); g.scale(2,2); poly(g,glut?"#6a2a16":"#857b6c",[[-20,-6],[-9,-20],[12,-18],[21,2],[8,19],[-14,14]],2); poly(g,glut?"#ff9a3a":"#a79c8a",[[-14,-6],[-7,-15],[8,-13],[2,-4]],0); }), d3Hand=()=>d3Bildchen("hand",96,128,g=>drawHand(g,48,126,0,1.25,1)), d3Puff=()=>d3Bildchen("puff",160,96,g=>{ const B=[[38,60,26],[66,42,32],[100,46,30],[126,62,24],[82,66,28]]; for(const [f,dx,dy,k] of [["#16243c",0,0,4],["#33507c",0,0,0],["#46689a",-2,-6,-7],["#5a7fb2",-5,-11,-15]]){ g.fillStyle=f; for(const [x,y,r] of B){ g.beginPath(); g.arc(x+dx,y+dy,Math.max(3,r+k),0,TAU); g.fill(); } } }), d3Zapfen=()=>d3Bildchen("zapfen",32,80,g=>{ poly(g,"#cdeeff",[[4,4],[28,4],[16,76]],1.5); poly(g,"#fff",[[9,6],[14,6],[15,50]],0); });
+const d3Fels=glut=>d3Bildchen(glut?"meteor":"fels",96,96,g=>{ g.translate(48,48); g.scale(2,2); poly(g,glut?"#6a2a16":"#857b6c",[[-20,-6],[-9,-20],[12,-18],[21,2],[8,19],[-14,14]],2); poly(g,glut?"#ff9a3a":"#a79c8a",[[-14,-6],[-7,-15],[8,-13],[2,-4]],0); }), d3Hand=()=>d3Bildchen("hand",96,128,g=>drawHand(g,48,126,0,1.25,1)), d3Zapfen=()=>d3Bildchen("zapfen",32,80,g=>{ poly(g,"#cdeeff",[[4,4],[28,4],[16,76]],1.5); poly(g,"#fff",[[9,6],[14,6],[15,50]],0); });
 const d3Gott=id=>{ const A=godArt(id); A.fuss=GODFEET/HK; return A; }, d3Zufall=n=>{ const q=Math.sin(n*127.1)*43758.5453; return (q-Math.floor(q))*2-1; };
-/* gezackter Blitz mit Ästen von A nach B, zittert alle 40 ms neu */
-function d3Blitz(w,ax,ay,ah,bx,by,bh,br,c,a,sd,aeste){ const L=Math.hypot(bx-ax,by-ay,bh-ah), n=Math.max(3,Math.min(14,Math.round(L/34))), s0=sd+Math.floor(T*25)*7.3, st=Math.min(30,L*.09); let px=ax, py=ay, ph=ah; for(let i=1;i<=n;i++){ const u=i/n, z=i===n?0:st, x=ax+(bx-ax)*u+d3Zufall(s0+i)*z, y=ay+(by-ay)*u+d3Zufall(s0+i+50)*z*.25, h=Math.max(2,ah+(bh-ah)*u+d3Zufall(s0+i+90)*z*.4), b=br*(.75+.45*u); w.strahl(px,py,ph,x,y,h,b,b,c,a,a,1);
-    if(aeste&&i<n&&d3Zufall(s0+i+200)>.15){ const r=d3Zufall(s0+i+300)>0?1:-1, l=26+38*Math.abs(d3Zufall(s0+i+400)), mx=x+r*l*.6, mh=Math.max(4,h-l*.7); w.strahl(x,y,h,mx,y,mh,br*.55,br*.4,c,a*.8,a*.6,1); w.strahl(mx,y,mh,mx+r*l*.35,y,Math.max(2,mh-l*.9),br*.4,br*.15,c,a*.6,0,1); } px=x; py=y; ph=h; } }
+/* Blitz: jede Strecke wird immer wieder in der Mitte versetzt, grobe Knicke zuerst, feine zuletzt. Läuft nach unten spitz zu, Äste zweigen schräg nach unten ab */
+function blitzWeg(n,amp,sd){ const X=new Float32Array(n+1); let k=0; for(let st=n;st>1;st>>=1){ for(let i=st>>1;i<n;i+=st) X[i]=(X[i-(st>>1)]+X[i+(st>>1)])/2+d3Zufall(sd+ ++k)*amp; amp*=.56; } return X; }
+function d3Blitz(w,ax,ay,ah,bx,by,bh,br,c,a,sd,aeste){ const L=Math.hypot(bx-ax,by-ay,bh-ah), n=L>330?32:L>120?16:8, s0=sd+Math.floor(T*11)*7.3, X=blitzWeg(n,L*.085,s0), H=blitzWeg(n,L*.03,s0+60), P=i=>{ const u=i/n; return [ax+(bx-ax)*u+X[i],ay+(by-ay)*u,Math.max(2,ah+(bh-ah)*u+H[i])]; };
+  let p=P(0); for(let i=1;i<=n;i++){ const q=P(i), u=i/n, d=br*(1.05-.35*u); w.strahl(p[0],p[1],p[2],q[0],q[1],q[2],d,d,c,a,a,1);
+    if(aeste&&i>n*.15&&i<n*.8&&d3Zufall(s0+i+200)>.62){ const r=d3Zufall(s0+i+300)>0?1:-1, l=L*(.1+.1*Math.abs(d3Zufall(s0+i+400))), Y=blitzWeg(8,l*.13,s0+i*9); let e=q; for(let j=1;j<=8;j++){ const v=j/8, f=[q[0]+r*l*.55*v+Y[j],q[1],Math.max(2,q[2]-l*v)]; w.strahl(e[0],e[1],e[2],f[0],f[1],f[2],br*.5*(1.1-v),br*.5*(1-v)+.6,c,a*.75*(1.1-v),a*.75*(1-v),1); e=f; } } p=q; } }
 function d3Goetter(w){ // Donar als Riese in den Wolken, Ulfr und Skadi stürzen vom Himmel, Hel steigt durch den Boden herauf
-  let dk=0, D0=null, ph=-1; for(const t of teles) if(t.god==="donar"){ const k=1-t.t/t.m; dk=Math.max(dk,Math.min(1,k*2)); D0=t; ph=k<.35?0:k<.6?1:2; }
-  for(const s of storms){ dk=Math.max(dk,Math.min(1,s.t/.5)); D0=s; const q=((s.m-s.t)%.72)/.72; ph=q<.2?3:q<.5?4:q<.72?1:2; }
-  D3.dk=dk; if(dk>0){ const x=D0.x, z=D0.y-30, oben=Math.max(D0.y-165,D0.y+(camY-D0.y)*TY-VH/2/(ZOOM*CZ)+205), h=(D0.y-oben-20+Math.sin(T*2)*6)*K3, C=GODC.donar.rgb, P=d3Puff();
-    w.gott(d3Gott("donar"),ph,x,z,h-350*HK*GODFEET/HK*K3,350*HK,.96*dk,false,ph===3?1.25:1.1); for(let i=0;i<11;i++){ const u=i-5, r=62+20*Math.sin(i*2.1); w.ding(P,x+u*30+Math.sin(T*.8+i)*12,z+6+i%3*3,h-74*K3+Math.abs(u)*7+15*Math.cos(i*1.7+T*.6),r*2.1,r*1.2,0,.93*dk,1,1); if(i%3===Math.floor(T*9)%3) w.strahl(x+u*34-14,z+12,h-70*K3,x+u*34+16,z+12,h-86*K3,9,5,C,.7*dk,.2*dk,1); }
-    w.licht(x,D0.y,(D0.R||D0.r||200)*1.5,C,(ph===3?1.5:.55)*dk); w.schein(x,D0.y,(D0.R||D0.r||200)*1.1,C,.22*dk); if(D0.R) w.rune(x,D0.y,D0.R*.9,C,.35*dk,.6); }
-  for(const t of teles){ if(!t.god||t.god==="donar") continue; const k=Math.max(0,t.t/t.m), C=GODC[t.god], D=250*HK, A=d3Gott(t.god);
-    if(t.god==="hel"){ d3Tor(w,t.x,t.y,Math.min(1,(1-k)*2.4),C.rgb); const q=clamp((.72-k)/.6,0,1), e=1-(1-q)*(1-q); if(e>0) w.gott(A,k<.1?3:k<.3?2:1,t.x,t.y,-(1-e)*250*K3,D,1,false,1.15); if(Math.random()<.8) particle(t.x+rnd(-60,60),t.y+rnd(-10,10),0,-rnd(60,190),.6,4,C.pi); continue; }
+  D3.dk=0; for(const {o:D0,dk,ph} of donarDa()){ const gr=GROSS(D0), bl=BLASS(D0), meins=!fremd(D0.own); if(meins) D3.dk=Math.max(D3.dk,dk*.6); const x=D0.x, z=D0.y-30, oben=Math.max(D0.y-165,D0.y+(camY-D0.y)*TY-VH/2/(ZOOM*CZ)+205), h=(D0.y-oben-20+Math.sin(T*2)*6)*K3, C=GODC.donar.rgb;
+    w.gott(d3Gott("donar"),ph,x,z,h-270*gr*GODFEET*K3,270*gr*HK,.86*dk*bl,false,ph===3?1.25:1.1); if(meins) for(let i=0;i<3;i++) w.ding(sturmWolke(),x+(i-1)*66+Math.sin(T*.8+i*2)*10,z+6+i%3*3,h-58*K3+i%2*12,200,74*K3*.8,0,.5*dk,1,1);
+    w.licht(x,D0.y,(D0.R||D0.r||200)*1.5,C,(ph===3?1.2:.45)*dk*bl); w.schein(x,D0.y,(D0.R||D0.r||200)*1.1,C,.18*dk*bl); if(D0.R) w.rune(x,D0.y,D0.R*.9,C,.35*dk,.6); }
+  for(const t of teles){ if(!t.god||t.god==="donar") continue; const k=Math.max(0,t.t/t.m), C=GODC[t.god], D=215*HK*GROSS(t), bl=BLASS(t), A=d3Gott(t.god);
+    if(t.god==="hel"){ d3Tor(w,t.x,t.y,Math.min(1,(1-k)*2.4),C.rgb); const q=clamp((.72-k)/.6,0,1), e=1-(1-q)*(1-q); if(e>0) w.gott(A,k<.1?3:k<.3?2:1,t.x,t.y,-(1-e)*250*K3,D,bl,false,1.15); if(Math.random()<.8) particle(t.x+rnd(-60,60),t.y+rnd(-10,10),0,-rnd(60,190),.6,4,C.pi); continue; }
     const h=1150*Math.pow(k,2.2)*K3, f=k<.07?3:k<.6?2:1, bw=40+90*(1-k); w.strahl(t.x,t.y-40,0,t.x,t.y-40,1300,bw,bw*.45,C.rgb,.1+.22*(1-k),0,0); w.schatten(t.x,t.y,90*(1.3-k*.7),.7*(1-k));
-    for(let g=2;g>=1;g--) w.gott(A,f,t.x,t.y-g*2,h+g*70*(.3+k),D,.26/g*Math.min(1,k*4),false,1.2); w.gott(A,f,t.x,t.y,h,D,1,false,1.15); for(let i=-1;i<=1;i++) w.strahl(t.x+i*62,t.y-14,h+90,t.x+i*52,t.y-14,h+330*(.3+k),10,3,C.rgb,.4*Math.min(1,k*3),0,0); w.licht(t.x,t.y,t.r*1.6,C.rgb,1.1*(1-k)); if(Math.random()<.8) particle(t.x+rnd(-40,40),t.y-h/K3/TY+rnd(-20,40),0,-200,.35,4,C.pi); }
-  for(const f of effects){ if(f.k!=="god"||f.d>0) continue; const u=1-f.l/f.m, C=GODC[f.god]; if(!C) continue; const D=250*HK, a=Math.min(1,f.l/.35), A=d3Gott(f.god), e=(f.m-f.l);
-    if(f.god==="hel"){ const o=Math.min(1,f.l/.5); d3Tor(w,f.x,f.y,Math.min(1,f.l/.4),C.rgb); w.gott(A,u<.4?4:u<.55?3:5,f.x,f.y,-(1-o)*250*K3,D,1,false,1.15); }
-    else { w.gott(A,u<.6?4:5,f.x,f.y,(1-a)*40*K3,D,a<1?a*.98:1,false,1.15,(1-a)*.5); w.schein(f.x,f.y,170,C.rgb,.3*a); w.licht(f.x,f.y,280,C.rgb,(f.god==="skadi"?.45:1)*Math.max(0,1-e*1.6)+.2*a); if(e<.3) w.strahl(f.x,f.y-30,0,f.x,f.y-30,1300,150*(1-e*2.6),60,C.rgb,1-e*3.2,0,.35);
+    for(let g=2;g>=1;g--) w.gott(A,f,t.x,t.y-g*2,h+g*70*(.3+k),D,.26/g*Math.min(1,k*4),false,1.2); w.gott(A,f,t.x,t.y,h,D,bl,false,1.15); for(let i=-1;i<=1;i++) w.strahl(t.x+i*62,t.y-14,h+90,t.x+i*52,t.y-14,h+330*(.3+k),10,3,C.rgb,.4*Math.min(1,k*3),0,0); w.licht(t.x,t.y,t.r*1.6,C.rgb,1.1*(1-k)); if(Math.random()<.8) particle(t.x+rnd(-40,40),t.y-h/K3/TY+rnd(-20,40),0,-200,.35,4,C.pi); }
+  for(const f of effects){ if(f.k!=="god"||f.d>0) continue; const u=1-f.l/f.m, C=GODC[f.god]; if(!C) continue; const D=215*HK*GROSS(f), bl=BLASS(f), a=Math.min(1,f.l/.3), A=d3Gott(f.god), e=(f.m-f.l);
+    if(f.god==="hel"){ const o=Math.min(1,f.l/.5); d3Tor(w,f.x,f.y,Math.min(1,f.l/.4),C.rgb); w.gott(A,u<.4?4:u<.55?3:5,f.x,f.y,-(1-o)*250*K3,D,bl,false,1.15); }
+    else { w.gott(A,u<.6?4:5,f.x,f.y,(1-a)*40*K3,D,(a<1?a*.98:1)*bl,false,1.15,(1-a)*.5); w.schein(f.x,f.y,170,C.rgb,.3*a); w.licht(f.x,f.y,280,C.rgb,(f.god==="skadi"?.45:1)*Math.max(0,1-e*1.6)+.2*a); if(e<.3) w.strahl(f.x,f.y-30,0,f.x,f.y-30,1300,150*(1-e*2.6),60,C.rgb,1-e*3.2,0,.35);
       const g=Math.min(1,e*8)*Math.min(1,f.l*3); if(f.god==="skadi"){ for(let i=0;i<26;i++){ const b=i*2.4, q=70+i*5.5; w.zacke(f.x+Math.cos(b)*q,f.y+Math.sin(b)*q,(74-i*1.6)*g*(.75+.25*Math.sin(i*5)),19,b,.42); } } else for(let i=0;i<18;i++){ const b=i/18*TAU, q=95+14*Math.sin(i*5); w.dorn(f.x+Math.cos(b)*q,f.y+Math.sin(b)*q,(38+14*Math.sin(i*3))*g,24,b,.6); }
       if(a<1) particle(f.x+rnd(-45,45),f.y-rnd(0,110),0,-rnd(60,160),.5,4,C.pi); } } }
 function d3Tor(w,x,y,o,c){ if(o<=0) return; w.sog(x,y,150*o,c,1); w.ring(x,y,150*o,c,.9*o,3); w.schein(x,y,230*o,c,.4*o); w.licht(x,y,300,c,.9*o); for(let i=0;i<8;i++){ const q=(T*.55+i/8)%1, a=i*2.4+T*.7, r=118*o*(1-q*.35), X=x+Math.cos(a)*r, Y=y+Math.sin(a)*r; w.strahl(X,Y,q*150,X,Y,q*150+34,9,2,c,.6*(1-q)*o,0,0); w.ding(SPR.wisp,X,Y,12+q*170,24,26,0,(1-q)*o,1.2); } }
@@ -2979,7 +2987,7 @@ function d3Rest(w,im){
     else if(t.z&&(t.kind==="slam"||t.kind==="drop")&&(t.z==="fels"||t.z==="meteor")&&1-k>=.45){ const q=(.55-k)/.55, h=(1-q)*620*K3, m=t.z==="meteor", x=t.x+(1-q)*186; w.schatten(t.x,t.y,t.r?t.r*.8:40,.6*q); w.ding(d3Fels(m),x,t.y,h+20,58,58,q*5,1,m?1.35:1.1); if(m){ w.strahl(x,t.y,h+20,x+70,t.y,h+300,30,6,D3C.fire,.95,0,.5); w.strahl(x,t.y,h+20,x+50,t.y,h+200,46,10,D3C.red,.5,0,0); w.licht(t.x,t.y,240,D3C.fire,.9*q); } } }
   for(const f of effects){ if(f.d>0||f.k==="god") continue; const k=f.l/f.m, u=1-k;
     if(f.k==="bolt"){ const P=f.pts, e=P[P.length-1]; if(!im(e[0],e[1],200)) continue; const sd=e[0]*.13+e[1]*.7, c="140,205,255", o=P[0], ho=(e[1]-o[1])*TY*K3; if(!f.nb){ f.nb=1; D3NARBE.push({ x:e[0], y:e[1], t:1.5, s:sd%6 }); if(D3NARBE.length>26) D3NARBE.shift(); }
-      d3Blitz(w,o[0],e[1]-6,ho,e[0],e[1],2,15,c,.35+.65*k,sd,1); d3Blitz(w,o[0]+10,e[1]-10,ho,e[0],e[1],2,7,c,.6*k,sd+33,0); w.strahl(e[0],e[1],0,e[0],e[1],190,46*k+10,8,c,.7*k,0,0); w.welle(e[0],e[1],64,c,k,.3+.6*u,sd%6); w.schein(e[0],e[1],120,c,.9*k); w.licht(e[0],e[1],230,c,1.5*k); }
+      const gr=GROSS(f), bl=gr<1?.45:.8; d3Blitz(w,o[0],e[1]-6,ho,e[0],e[1],2,gr<1?6:12,c,(.35+.65*k)*bl,sd,gr<1?0:1); if(gr===1) d3Blitz(w,o[0]+10,e[1]-10,ho,e[0],e[1],2,5,c,.45*k,sd+33,0); w.strahl(e[0],e[1],0,e[0],e[1],150*gr,(34*k+8)*gr,8,c,.55*k*bl,0,0); w.welle(e[0],e[1],64,c,k*bl,.3+.6*u,sd%6); w.schein(e[0],e[1],100*gr,c,.7*k*bl); w.licht(e[0],e[1],230,c,1.2*k*bl); }
     else if(f.k==="arc"){ if(im(f.x1,f.y1,120)||im(f.x2,f.y2,120)){ d3Blitz(w,f.x1,f.y1+8,34,f.x2,f.y2+8,30,9,"150,215,255",.3+.7*k,f.x1+f.y2,0); w.schein(f.x2,f.y2+14,46,"150,215,255",.6*k); w.licht(f.x2,f.y2,110,"150,215,255",.6*k); } }
     else if(f.k==="rays"){ for(let i=0;i<14;i++){ const a=f.a0+i/14*TAU+u*.6, r=f.r*(.4+u)*.8; w.strahl(f.x,f.y,30,f.x+Math.cos(a)*r,f.y+Math.sin(a)*r,60+130*(i%3),10,46,D3C.gold,.5*k,0,0); } w.schein(f.x,f.y,220,D3C.gold,.9*k); w.licht(f.x,f.y,420,D3C.gold,1.4*k); }
     else if(f.k==="roots"){ const g=Math.min(1,(f.m-f.l)/.25)*Math.min(1,f.l/.5); w.schein(f.x,f.y,f.r*1.1,"110,190,80",.4*g); w.schatten(f.x,f.y,f.r,.5*g); for(let i=0;i<22;i++){ const a=i*2.4+f.seed, q=f.r*Math.sqrt(i/22); w.dorn(f.x+Math.cos(a)*q,f.y+Math.sin(a)*q,(30+12*Math.sin(i*3))*g,8,a+2.6,.75); } }
@@ -3047,7 +3055,7 @@ function knapp(dt){ const K=KN; if(D3Q==="1"||document.hidden||!(dt>0)||dt>.2||s
   if(K.m>1/47){ K.gut=0; if(K.t>.22){ if(K.k===1) K.vor=K.m; if(K.k<=.56){ if(K.t>1.5&&K.m>K.vor*.92){ K.k=1; K.aus=20; } } else { if(K.k<1&&K.auf){ K.warte=Math.min(16,K.warte*2); K.auf=0; } K.k=Math.max(.55,K.k*(K.m>1/36?.78:.88)); K.t=0; } } }
   else if(K.m<1/56&&K.k<1){ K.gut+=dt; if(K.gut>K.warte){ K.k=Math.min(1,K.k+.09); K.gut=0; K.auf=1; K.t=0; } } return K.k; }
 /* Bilder nacheinander in die Grafikkarte laden, bevor sie gebraucht werden: je Bild höchstens eines */
-const D3VOR=[]; function d3Vorrat(){ D3VOR.length=0; D3VOR.push(...["axe","barrel","raven","wisp","spear","arrow","hammer"].map(k=>()=>SPR[k]),...GEM.map(g=>()=>g),...VSPR.filter(Boolean).map(g=>()=>g),d3Puff,d3Hand,d3Zapfen,()=>d3Fels(true),()=>d3Fels(false)); const eig=[...new Set((G.coop?PLS():[G]).map(p=>p.god))]; for(const id of [...eig,...Object.keys(GODS).filter(g=>!eig.includes(g))]) D3VOR.push(()=>d3Gott(id)); }
+const D3VOR=[]; function d3Vorrat(){ D3VOR.length=0; D3VOR.push(...["axe","barrel","raven","wisp","spear","arrow","hammer"].map(k=>()=>SPR[k]),...GEM.map(g=>()=>g),...VSPR.filter(Boolean).map(g=>()=>g),sturmWolke,d3Hand,d3Zapfen,()=>d3Fels(true),()=>d3Fels(false)); const eig=[...new Set((G.coop?PLS():[G]).map(p=>p.god))]; for(const id of [...eig,...Object.keys(GODS).filter(g=>!eig.includes(g))]) D3VOR.push(()=>d3Gott(id)); }
 function d3Bild(dt,Z,sx,sy){ if(!d3Start()) return false; D3.dt=dt; try{ const neu=!D3.d.bereit(); if(!neu&&!ANIMQ.length&&D3VOR.length&&!BOT.on){ const A=D3VOR.shift()(); if(A) D3.d.vor(A); } D3.d.bild({ camX, camY, Z, sx, sy, VW, VH, dpr:DPR, dt, kn:neu?1:knapp(dt) }); d3Zeigen(true);
     // Tempo beobachten: dauerhaft unter 38 Bildern je Sekunde → eine Stufe tiefer, zuletzt zurück auf 2D
     if(neu||document.hidden||D3Q==="1"){ D3.gt=0; D3.sum=D3.n=0; } else if(dt>0&&state==="play"){ D3.gt+=dt; if(D3.gt>3){ D3.sum+=dt; D3.n++; if(D3.sum>4||D3.sum>1.5&&D3.n<18){ const f=D3.n/D3.sum; D3.sum=D3.n=0; if(f<38){ if(D3.stufe>1){ D3.d.setStufe(--D3.stufe); D3.gt=0; } else if(f<24&&d3Pref()==="auto") d3Aus("zu langsam"); if(f<12&&d3Pref()==="auto") d3Aus("zu langsam"); } } } }
@@ -3173,7 +3181,8 @@ function render(dt){
   // effects (additive)
   c.globalCompositeOperation="lighter";
   for(const f of effects){ if(f.d>0) continue; if(D3a) break; const k=f.l/f.m;
-    if(f.k==="bolt"){ c.strokeStyle=`rgba(140,210,255,${.45*k})`; c.lineWidth=9; c.lineJoin="round"; c.beginPath(); f.pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); c.strokeStyle=`rgba(255,255,255,${k})`; c.lineWidth=2.5; c.stroke(); const [lx,ly]=f.pts[f.pts.length-1]; c.globalAlpha=k; c.drawImage(GLOW.frost,lx-60,ly-60,120,120); c.globalAlpha=1; }
+    if(f.k==="bolt"){ const g=GROSS(f), b=BLASS(f), P=f.pts, m=P.length-1, sd=P[m][0]; c.lineJoin=c.lineCap="round"; c.beginPath(); P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); for(let i=3;i<m-2;i+=4){ const r=d3Zufall(sd+i)>0?1:-1, [x,y]=P[i]; c.moveTo(x,y); for(let j=1;j<4;j++) c.lineTo(x+r*j*(8+4*d3Zufall(sd+i*j)),y+j*(15+5*d3Zufall(sd+i+j))); }
+      for(const [w,q,cc] of [[13,.13,"90,170,255"],[5,.4,"150,215,255"],[1.8,1,"255,255,255"]]){ c.strokeStyle=`rgba(${cc},${q*k*b})`; c.lineWidth=w*g; c.stroke(); } const [lx,ly]=f.pts[f.pts.length-1]; c.globalAlpha=k*BLASS(f); c.drawImage(GLOW.frost,lx-60,ly-60,120,120); c.globalAlpha=1; }
     else if(f.k==="arc"){ c.strokeStyle=`rgba(200,240,255,${k})`; c.lineWidth=2; c.beginPath(); c.moveTo(f.x1,f.y1); const mx=(f.x1+f.x2)/2+rnd(-20,20), my=(f.y1+f.y2)/2+rnd(-20,20); c.lineTo(mx,my); c.lineTo(f.x2,f.y2); c.stroke(); }
     else if(f.k==="ring"){ const u=1-k, eb=1+2.70158*Math.pow(u-1,3)+1.70158*Math.pow(u-1,2); c.strokeStyle=f.c+(k*.9)+")"; const rr=Math.max(1,f.r*(.35+.75*eb)); c.lineWidth=2+5*k; c.beginPath(); c.arc(f.x,f.y,rr,0,TAU); c.stroke(); c.strokeStyle=f.c+(k*.28)+")"; c.lineWidth=8+22*k; c.beginPath(); c.arc(f.x,f.y,Math.max(1,rr-6*k),0,TAU); c.stroke(); }
     else if(f.k==="slash"){ const u=1-k, dir=f.dir||1, sw=f.half?2.9:TAU*1.02, hd=f.a+dir*sw*(1-Math.pow(1-Math.min(1,u*1.5),2)), len=(f.half?1.7:2.6)*Math.min(1,.25+u*3), n=9, cc=f.c||"rgba(255,90,70,", R=f.r*.86; c.lineCap="butt";   // Sichel: vorne breit und hell, hinten dünn
@@ -4557,7 +4566,7 @@ function simRun(god, opt={}){
 function powerSetup(m){ // Ausbau, der ungefähr zur Machtstufe m passt (nur zum Messen)
   const f=Math.min(1,m/80), g=clamp((m-80)/61,0,1), forge={}; for(const k in META){ const x=META[k].ext||0, b=META[k].max+Math.min(10,x); forge[k]=Math.floor(b*f+Math.max(0,x-10)*g); }
   const n=Math.round(10*f+28*g), ice={}; ICE_SKILLS.slice(0,n).forEach(k=>{ ice[k.id]=true; }); return { forge, hero:Math.round(10*f+10*g), ice }; }
-window.__gw = { wolfHorde, einkreisen, hitPlayer, PLS, update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { donarDa, istBot, wolfHorde, einkreisen, hitPlayer, PLS, update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Start (v69): vier Runen flammen im Dunkeln auf, dann bricht das Reich des Gottes herein; Einladungslinks überspringen es ----
 (function introFenrir(){
   const el=$("intro"), tt=$("ov-title"); let done=false, go=false; const t0=performance.now(), DUR=2700;
