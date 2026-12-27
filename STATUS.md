@@ -1,6 +1,6 @@
 # Status
 
-Stand: 25.12.2026, Version 60 (Branch, noch nicht live; live ist 59)
+Stand: 27.12.2026, Version 60 (live)
 
 ## Zuletzt geändert
 - Version 60 (Claude, Wunsch Nico: schwerer, mehr Welten, 3D-Karten wie League of Legends, lebendige Welt, episches Hauptmenü):
