@@ -1,11 +1,11 @@
 /* Zeichen am Boden: Warnkreise, Kegel, Runenringe, Krater, Fallen, Gebetskreise. Ein einziger Zeichenaufruf, die Form entsteht im Shader. */
 import * as THREE from "three";
-export const M_GLUEH=0, M_WARN=1, M_RING=2, M_BOGEN=3, M_KEGEL=4, M_BALKEN=5, M_RUNE=6, M_KRATER=7, M_ZIEL=8, M_FALLE=9, M_SOG=10, M_SCHEIBE=11;
-const NMAX=700;
+export const M_GLUEH=0, M_WARN=1, M_RING=2, M_BOGEN=3, M_KEGEL=4, M_BALKEN=5, M_RUNE=6, M_KRATER=7, M_ZIEL=8, M_FALLE=9, M_SOG=10, M_SCHEIBE=11, M_WELLE=12, M_HIEB=13, M_LEBEN=14;
+const NMAX=1600;
 export class Marken {
   constructor(sz,welt){ this.w=welt; const g=new THREE.InstancedBufferGeometry(), q=new THREE.PlaneGeometry(2,2); g.setAttribute("position",q.attributes.position); g.setIndex(q.index); const mk=n=>{ const a=new THREE.InstancedBufferAttribute(new Float32Array(NMAX*n),n); a.setUsage(THREE.DynamicDrawUsage); return a; }; this.a=mk(4); this.b=mk(4); this.c=mk(4); this.d=mk(4); g.setAttribute("iA",this.a); g.setAttribute("iB",this.b); g.setAttribute("iC",this.c); g.setAttribute("iD",this.d); this.g=g; this.n=0;
-    const m=new THREE.ShaderMaterial({ depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneMinusSrcAlphaFactor, uniforms:{ zeit:welt.u.zeit }, vertexShader:`attribute vec4 iA,iB,iC,iD; varying vec2 vP; varying vec2 vS; varying vec4 vC,vD;
-void main(){ vP=position.xy*1.12; vS=iB.xy; vC=iC; vD=iD; vec2 p=position.xy*1.12*iB.xy; float c=cos(iB.z), s=sin(iB.z); vec3 w=vec3(iA.x+p.x*c-p.y*s, iA.y+3., iA.z+p.x*s+p.y*c); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); gl_Position.z-=iA.w*gl_Position.w; }`,
+    const m=new THREE.ShaderMaterial({ side:THREE.DoubleSide, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneMinusSrcAlphaFactor, uniforms:{ zeit:welt.u.zeit }, vertexShader:`attribute vec4 iA,iB,iC,iD; varying vec2 vP; varying vec2 vS; varying vec4 vC,vD;
+void main(){ vP=position.xy*1.12; vS=iB.xy; vC=iC; vD=iD; vec2 p=position.xy*1.12*iB.xy; float c=cos(iB.z), s=sin(iB.z); vec3 w=vec3(iA.x+p.x*c-p.y*s, iA.y+3.+iB.w, iA.z+p.x*s+p.y*c); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); gl_Position.z-=iA.w*gl_Position.w; }`,
     fragmentShader:`uniform float zeit; varying vec2 vP,vS; varying vec4 vC,vD;
 float ring(float r,float m,float b,float aa){ return 1.-smoothstep(b-aa,b+aa,abs(r-m)); }
 void main(){ int t=int(vD.x+.5); vec2 p=vP; float r=length(p), an=atan(p.y,p.x), aa=max(fwidth(r),.002)*1.2, px=1./max(vS.x,1.), a=0., add=.6; vec3 c=vC.rgb; float k=vD.y, k2=vD.z;
@@ -29,6 +29,10 @@ void main(){ int t=int(vD.x+.5); vec2 p=vP; float r=length(p), an=atan(p.y,p.x),
 #include <colorspace_fragment>
    return; }
  else if(t==10){ float s=sin(an*3.+r*9.+zeit*7.); a=smoothstep(1.,.75,r)*(.55+.45*smoothstep(.2,.9,s)*r); c=mix(vec3(.0),vC.rgb*1.4,smoothstep(.3,1.,r)*(.35+.65*smoothstep(.2,.9,s))); add=.1; }
+ else if(t==12){ float q=k+.022*sin(an*9.+k2)+.014*sin(an*23.-k2*2.)-r, st=.72+.28*sin(an*41.+k2*3.); a=smoothstep(-.012,.004,q)*(exp(-max(q,0.)*24.)*1.15+exp(-max(q,0.)*5.5)*.34*st); c*=1.+1.6*exp(-abs(q)*42.); add=.72; }
+ else if(t==13){ float w=abs(vD.w), d=mod((k-an)*sign(vD.w),6.28319), h=clamp(1.-d/k2,0.,1.)*step(d,k2), in0=.97-w*pow(h,.6), b=smoothstep(in0,.97,r)*smoothstep(.99,.965,r); a=b*b*pow(h,1.2)*(.8+.2*sin(r*70.+an*2.)); float ke=exp(-abs(.95-r)*34.)*h*h*step(r,.985); a+=ke*.7; c=mix(c,vec3(1.),ke*.55)*(1.+1.8*ke); add=.7; }
+ else if(t==14){ // Lebensring: roter Bogen schrumpft nach vorne zusammen und wird dunkler, darunter Schatten und dunkle Rille
+   float w=abs(atan(p.x,p.y))/3.14159, d=5.2*px, rr=1.-d, rille=ring(r,rr,d*.5+1.3*px,aa), an2=ring(r,rr,d*.5,aa)*smoothstep(k+.012,k-.004,w)*step(.002,k); a=max(.5*smoothstep(1.05,.2,r),rille*.8); c=vec3(0.); float gold=k2*ring(r,1.02,1.1*px,aa); c=mix(c,vC.rgb*(.45+.95*k),an2); a=max(a,an2*.97); c=mix(c,vec3(1.5,.85,.12),gold); a=max(a,gold); add=0.; }
  else { a=smoothstep(1.,.96,r); add=k; }
  a=clamp(a,0.,1.4)*vC.a; if(a<.004) discard; gl_FragColor=vec4(c*a,min(1.,a)*(1.-add));
 #include <tonemapping_fragment>
@@ -37,6 +41,6 @@ void main(){ int t=int(vD.x+.5); vec2 p=vP; float r=length(p), an=atan(p.y,p.x),
     this.me=new THREE.Mesh(g,m); this.me.frustumCulled=false; this.me.renderOrder=2; sz.add(this.me); }
   auf(){ this.n=0; }
   /* t Form, x/y Ort, rx/ry Halbmesser, dr Drehung, rgb 0..1, a Deckkraft, k/k2/k3 Formwerte */
-  setze(t,x,y,rx,ry,dr,r,g,b,a,k=0,k2=0,k3=1,vor=.012){ const i=this.n; if(i>=NMAX||a<=.004) return; this.n++; const j=i*4, A=this.a.array,B=this.b.array,C=this.c.array,D=this.d.array; A[j]=x; A[j+1]=this.w.hoehe(x,y); if(A[j+1]<0) A[j+1]=0; A[j+2]=y; A[j+3]=vor; B[j]=rx; B[j+1]=ry; B[j+2]=dr; C[j]=r*r; C[j+1]=g*g; C[j+2]=b*b; C[j+3]=a; D[j]=t; D[j+1]=k; D[j+2]=k2; D[j+3]=k3; }
+  setze(t,x,y,rx,ry,dr,r,g,b,a,k=0,k2=0,k3=1,vor=.012,hoch=0){ const i=this.n; if(i>=NMAX||a<=.004) return; this.n++; const j=i*4, A=this.a.array,B=this.b.array,C=this.c.array,D=this.d.array; A[j]=x; A[j+1]=this.w.hoehe(x,y); if(A[j+1]<0) A[j+1]=0; A[j+2]=y; A[j+3]=vor; B[j]=rx; B[j+1]=ry; B[j+2]=dr; B[j+3]=hoch; C[j]=r*r; C[j+1]=g*g; C[j+2]=b*b; C[j+3]=a; D[j]=t; D[j+1]=k; D[j+2]=k2; D[j+3]=k3; }
   zu(){ this.g.instanceCount=this.n; this.me.visible=this.n>0; for(const a of [this.a,this.b,this.c,this.d]){ a.clearUpdateRanges(); a.addUpdateRange(0,this.n*4); a.needsUpdate=true; } }
 }

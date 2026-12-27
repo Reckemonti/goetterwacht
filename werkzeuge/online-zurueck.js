@@ -21,7 +21,7 @@ ok('host god is blocked', await g.evaluate(()=>document.querySelector('[data-lgo
 await g.click('[data-lgod=skadi]'); await until(h,()=>__gw.NET.slots[1].god==='skadi'); await g.click('#btn-lobby-ready'); ok('guest ready', await until(g,()=>document.getElementById('lobby-msg').textContent.includes('bereit')));
 ok('host can start', await until(h,()=>!document.getElementById('btn-lobby-start').disabled)); await h.click('#btn-lobby-start');
 ok('host runs coop', await until(h,()=>__gw.state==='play' && __gw.G.coop && __gw.PL2().god==='skadi' && __gw.PL1().god==='donar'));
-await h.evaluate(()=>{ __gw.PL2().weapons.thrust.lvl=4; __gw.G.wave=3; });
+await h.evaluate(()=>{ __gw.PL2().weapons.thrust.lvl=4; __gw.G.wave=3; setInterval(()=>{ for(const e of __gw.E) e.on=false; __gw.PL1().hp=__gw.PL1().maxHp; },50); });   // ohne Gegner: sonst verfälschen Stufenaufstieg oder Tod des wartenden Gastgebers das Ergebnis
 const url=`${base}?koop=${code}${REAL?'':'&netz=lokal'}`; await g.close(); console.log('     guest closed the page');
 ok('host notices and plays on', await until(h,()=>__gw.PL2().gone && __gw.PL2().down,null,40000));
 const g2=await ctx.newPage(); await g2.setViewportSize({width:390,height:844}); g2.on('pageerror',e=>{ err++; console.log('ERR guest2',e.message); });

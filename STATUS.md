@@ -1,8 +1,14 @@
 # Status
 
-Stand: 27.12.2026, Version 62 (live)
+Stand: 27.12.2026, Version 63 (live)
 
 ## Zuletzt geändert
+- Version 63 (Claude, Rückmeldungen Nico nach Version 62):
+  - **Figuren gehören zur Welt:** Sonnen- und Schattenseite, Licht der Welt, Widerschein vom Boden, Schwanken beim Gehen. Kein heller Rand (Nico).
+  - **Leben der Gegner als roter Ring** unter den Füssen, schrumpft und wird dunkler (Idee Nico). Boden ruhiger, Farben kräftiger, kleinere Schadenszahlen.
+  - **Fähigkeiten in der Welt:** Wellen, Hiebe, Hämmer, Speere und Eiszacken (`zacken.js`) mit Schatten, Licht auf Boden und Figuren (`d3Wirkung`).
+  - **Porträt, Leben und Fähigkeiten oben links.**
+  - **Fehler behoben:** In Version 62 waren in 3D alle Bodenzeichen unsichtbar, auch Warnflächen. `werkzeuge/d3.js` prüft das jetzt im Bild.
 - Version 62 (Claude, Wunsch Nico: Darstellung wie League of Legends, gezeichnete Figuren behalten ihren Charme):
   - **Echte 3D-Welt** mit three.js: Quelltext in `quelle-3d/`, gebaut mit `werkzeuge/build3d.sh` zu `gw3d.js` (muss neben `index.html` liegen).
   - **Gezeichnete Götter und Gegner in der 3D-Welt** (`bilder.js`, `d3Figuren`): stehen aufrecht, werfen Schatten, verschwinden hinter Bäumen und Mauern, Farben wie gezeichnet. Der Versuch mit 3D-Figuren wirkte kalt und ist entfernt (letzter Stand davon: Commit 8332818).

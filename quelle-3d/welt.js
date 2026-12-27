@@ -56,6 +56,7 @@ void lage(vec2 uv,float l,float w,inout vec4 c,inout vec4 n){ vec4 a=texture(tF,
   vec2 nx=ng.xy*2.-1.; gW=normalize(vec3(wn.x+nx.x*1.1,wn.y,wn.z+nx.y*1.1));
   if(steil>.01){ vec3 b=pow(abs(wn),vec3(3.)); b.y=0.; b/=b.x+b.z+1e-4; vec4 cr=vec4(0.),nr=vec4(0.),t; if(b.z>.02){ t=vec4(0.); lage(vec2(vW.x,-vW.y*1.1)/170.,2.,b.z,cr,t); nr+=t; vec2 q=(t.xy/b.z*2.-1.)*b.z*steil; gW+=vec3(q.x,-q.y,0.)*1.0; } if(b.x>.02){ t=vec4(0.); lage(vec2(vW.z,-vW.y*1.1)/170.+.4,2.,b.x,cr,t); nr+=t; vec2 q=(t.xy/b.x*2.-1.)*b.x*steil; gW+=vec3(0.,-q.y,q.x)*1.0; } cg=mix(cg,cr,steil); ng=mix(ng,nr,steil); gW=normalize(gW); }
   float nass=vQ.w*(1.-vQ.y); cg.rgb*=mix(1.,.5,nass); ng.z=mix(ng.z,.25,nass*.8);
+  { float lu=dot(cg.rgb,vec3(.3,.55,.15)); cg.rgb=mix(vec3(lu),cg.rgb,${({mittgard:".80",eis:".8",jotun:".82",muspel:".62",helheim:".6",ragnarok:".72"})[art]})*${({mittgard:".74",eis:".88",jotun:".76",muspel:".56",helheim:".7",ragnarok:".62"})[art]}; ng.w*=.72; }   // Boden ruhiger und dunkler als die Figuren
   gC=cg; gN=ng; diffuseColor.rgb*=cg.rgb; float tief=smoothstep(-12.,-120.,vW.y); diffuseColor.rgb*=1.-.85*tief; }`)
       .replace("#include <color_fragment>","diffuseColor.rgb*=vColor.rgb;")
       .replace("#include <roughnessmap_fragment>","float roughnessFactor=clamp(gN.z,.12,1.);")
