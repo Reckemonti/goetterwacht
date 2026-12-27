@@ -96,7 +96,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .livelater{display:none}.ov.live .card p+p{display:none}.ov.live .card h4{font-size:16px;margin:2px 0}.ov.live .card .lvl{font-size:11px}.ov.live .card .ic{width:34px;height:34px;font-size:20px}
 #updbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:60;display:flex;gap:10px;align-items:center;background:rgba(7,11,18,.92);border:1px solid var(--gold,#f2c14e);border-radius:12px;padding:8px 12px;font-size:14px;max-width:calc(100% - 24px)}#updbar[hidden]{display:none}#updbar .btn{padding:6px 12px;min-height:0}
 .ov.live .livelater{display:inline-flex}.ov.live h2.t{order:-2}.ov.live .ov-in>.row{order:-1;margin:0}
-.livebar{display:none;width:100%;height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}.ov.live .livebar{display:block}.livebar i{display:block;height:100%;width:100%;background:var(--gold)}
+.livebar{display:none;width:100%;height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}.ov.live .livebar,.livebar.an{display:block}.livebar i{display:block;height:100%;width:100%;background:var(--gold)}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.03)}}
 @keyframes aura{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 0%,transparent)}50%{box-shadow:0 0 28px 2px color-mix(in srgb,var(--c) 35%,transparent)}}
@@ -348,7 +348,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
     <div class="t-gap"></div>
     <div class="t-act"><button class="btn gold big battle" id="btn-solo" type="button">Kämpfen <small>allein</small></button><button class="btn big battle two" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät">Gemeinsam <small>Koop bis 3 Spieler</small></button></div>
     <div class="t-nav"><button class="stonebtn" id="btn-shop" type="button"><i aria-hidden="true">ᚦ</i><b>Götterschmiede</b><small><span id="runes-title"></span>, <span id="souls-title"></span></small></button><button class="stonebtn" id="btn-ach" type="button"><i aria-hidden="true">ᛏ</i><b>Ruhm</b><small><span id="ach-count"></span> Erfolge</small></button></div>
-    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 64</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
+    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 65</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
   </div>
 </div>
 
@@ -1551,16 +1551,21 @@ function tickCoinBurn(area,dt,enemies,damage){
   if(area.tick<=0){ area.tick=.4; for(const enemy of enemies){ if(enemy.on && Math.hypot(enemy.x-area.x,enemy.y-area.y)<area.r+enemy.r) damage(enemy,area.dps*.4); } }
   return true;
 }
+/* Bedenkzeit: Wer nicht antwortet, hält das Spiel nicht auf. zeig(rest in s) jede Zehntelsekunde, danach fertig(). Zählt nur, solange die Seite sichtbar ist und derselbe Zustand gilt */
+const FRIST={ gabe:5, tod:20 }; let fristIv=0;
+function fristAus(){ clearInterval(fristIv); fristIv=0; }
+function frist(sek,zeig,fertig){ fristAus(); const lauf=G, st=state; let rest=sek, l=performance.now(); zeig(rest); fristIv=setInterval(()=>{ const n=performance.now(), d=Math.min(.5,(n-l)/1000); l=n; if(G!==lauf||state!==st){ fristAus(); return; } if(document.hidden) return; rest-=d; if(rest<=0){ fristAus(); zeig(0); fertig&&fertig(); } else zeig(rest); },100); }
 function openCoinOffer(){
   if(!G || BOT.on || !isCoinOfferWave(G.wave) || G.coinOffered[G.wave]) return;
   G.coinOffered[G.wave]=true; state="coin"; showCoin();
-  if(NET.host && NET.inRound){ NET.votes={}; NET.voteT=15; nRound({t:"coin"}); castVote(-1); }
+  if(NET.host && NET.inRound){ NET.votes={}; NET.voteT=FRIST.tod; nRound({t:"coin"}); castVote(-1); }
 }
 function showCoin(){ const net=NET.on;
   $("coin-msg").textContent=(net?"Wagt ihr es gemeinsam? Totenkopf bedeutet den sofortigen Tod für alle. Das Kleeblatt stärkt eure Gaben. Die Mehrheit entscheidet, bei Gleichstand wird nicht geworfen.":"Nimmst du das Risiko an? Totenkopf bedeutet den sofortigen Tod. Das Kleeblatt stärkt deine Gaben.");
   $("coin-death").textContent=net?"☠ Der Tod beobachtet euch schweigend.":"☠ Der Tod beobachtet dich schweigend."; $("coin-token").classList.remove("spin"); $("coin-token").textContent="ᚱ"; $("coin-votes").hidden=!net; $("coin-votes").innerHTML="";
   $("btn-coin-yes").textContent=net?"Ja, werfen":"Münzwurf annehmen"; $("btn-coin-no").textContent=net?"Nein":"Ablehnen"; for(const id of ["btn-coin-yes","btn-coin-no"]){ $(id).disabled=false; $(id).classList.remove("voted"); }
   show("ov-coin"); sting("call"); $("btn-coin-yes").focus({preventScroll:true});
+  if(!net) frist(FRIST.tod,t=>{ $("btn-coin-no").textContent=`Ablehnen (${Math.ceil(t)})`; },()=>coinTap(false));
 }
 function showVotes(v,left){ $("coin-votes").innerHTML=PLS().filter(p=>!p.gone).map(p=>`<span style="--c:${PCOLS[p.pid]}" class="${v[p.pid]==null?"":v[p.pid]?"yes":"no"}">${esc(pName(p.pid))}: ${v[p.pid]==null?"überlegt …":v[p.pid]?"Ja":"Nein"}</span>`).join("")+`<small>noch ${Math.max(0,Math.ceil(left))} s</small>`;
   const m=v[localPid()]; $("btn-coin-yes").classList.toggle("voted",m===true); $("btn-coin-no").classList.toggle("voted",m===false); }
@@ -1570,7 +1575,7 @@ function coinEnd(){ NET.votes=null; NET.flip=false; nRound({t:"coinend"}); hide(
 function voteTick(dt){ // Fristen, damit niemand die Runde aufhält
   if(state==="fate"){ if((NET.fateT-=dt)<=0) fateDone(); }
   else if(state==="coin" && NET.votes && !NET.flip){ const a=Math.ceil(NET.voteT); NET.voteT-=dt; if(NET.voteT<=0) coinDecide(); else if(Math.ceil(NET.voteT)!==a){ nRound({t:"votes",v:NET.votes,left:NET.voteT}); showVotes(NET.votes,NET.voteT); } } }
-function flipShow(){ $("btn-coin-yes").disabled=true; $("btn-coin-no").disabled=true; $("coin-death").textContent="☠ Der Tod wirft die Münze …"; $("coin-token").classList.add("spin"); $("coin-msg").textContent="Die Münze dreht sich im Schatten."; ui("spin"); }
+function flipShow(){ fristAus(); $("btn-coin-yes").disabled=true; $("btn-coin-no").disabled=true; $("coin-death").textContent="☠ Der Tod wirft die Münze …"; $("coin-token").classList.add("spin"); $("coin-msg").textContent="Die Münze dreht sich im Schatten."; ui("spin"); }
 function resolveCoinFlip(outcome){
   if(!G || state!=="coin") return; const net=NET.host&&NET.inRound, run=G; NET.flip=net; flipShow(); if(net) nRound({t:"coinflip"});
   setTimeout(()=>{
@@ -2499,22 +2504,22 @@ function rollFate(){
 function openFate(){
   state="fate"; G.pendingFate--; rollFate();
   const v={ r:fateRes.map(r=>r.f.rune), c:fateRes.map(r=>!!r.curse), html:fateRes.map(r=>`<div class="card ${r.curse?"curse":"evo"}"><div class="ic">${r.f.rune}</div><div><div class="lvl">${r.curse?"Fluch":r.blessed?"Gesegnet":"Schicksal"}</div><h4>${r.f.name}</h4><p>${r.f.txt(r.v)}</p></div></div>`).join("") };
-  if(NET.host && NET.inRound){ NET.fateV=v; NET.oks={}; NET.fateT=11; nRound({t:"fate",v}); }
+  if(NET.host && NET.inRound){ NET.fateV=v; NET.oks={}; NET.fateT=1.5+FRIST.gabe; nRound({t:"fate",v}); }
   showFate(v);
 }
 let fateIv=0, fateTo=0;
 function showFate(v, fast){ // Würfel und Karten, bei allen Spielern gleich
-  clearInterval(fateIv); clearTimeout(fateTo); const b=$("btn-fate"); $("fate-cards").innerHTML=""; b.hidden=true; b.disabled=false; b.textContent=NET.on?"Bereit":"Annehmen"; $("fate-ok").textContent=""; $("fate-sub").textContent=NET.on?"Die Nornen werfen die Runen. Das Schicksal gilt für euch alle":"Die Nornen werfen die Runen";
+  clearInterval(fateIv); clearTimeout(fateTo); fristAus(); const b=$("btn-fate"); $("fate-cards").innerHTML=""; b.hidden=true; b.disabled=false; b.textContent=NET.on?"Bereit":"Annehmen"; $("fate-ok").textContent=""; $("fate-sub").textContent=NET.on?"Die Nornen werfen die Runen. Das Schicksal gilt für euch alle":"Die Nornen werfen die Runen";
   const dice=[$("die0"),$("die1")]; dice.forEach(d=>{ d.className="die roll"; });
   show("ov-fate"); sting("call");
   const reduce=fast||matchMedia("(prefers-reduced-motion: reduce)").matches;
   let n=0; fateIv=setInterval(()=>{ dice.forEach(d=>d.textContent=pick(FATE).rune); if(++n%2===0) ui("dice"); }, 70);
   fateTo=setTimeout(()=>{ clearInterval(fateIv);
     dice.forEach((d,i)=>{ d.textContent=v.r[i]; d.className="die done"+(v.c[i]?" cursed":""); }); $("fate-cards").innerHTML=v.html;
-    $("fate-sub").textContent= v.c.some(Boolean)? "Ein Fluch, doch dafür ein starker Segen" : NET.on? "Das Schicksal ist euch gnädig" : "Das Schicksal ist dir gnädig"; b.hidden=false; b.focus({preventScroll:true}); ui(v.c.some(Boolean)?"thunder":"win");
+    $("fate-sub").textContent= v.c.some(Boolean)? "Ein Fluch, doch dafür ein starker Segen" : NET.on? "Das Schicksal ist euch gnädig" : "Das Schicksal ist dir gnädig"; b.hidden=false; b.focus({preventScroll:true}); { const net=NET.on, w=net?"Bereit":"Annehmen"; frist(FRIST.gabe,t=>{ if(!b.disabled) b.textContent=`${w} (${Math.ceil(t)})`; },net?null:fateDone); } ui(v.c.some(Boolean)?"thunder":"win");
   }, reduce?50:1500);
 }
-function fateDone(){ clearInterval(fateIv); clearTimeout(fateTo); if(fateRes.some(r=>r.curse)) G.cursed=true; allP(()=>{ fateRes.forEach(r=>r.f.apply(r.v)); applyPassives(); }); if(NET.host&&NET.inRound){ nRound({t:"fateend"}); feed(`Schicksal: ${fateRes.map(r=>r.f.name).join(", ")}`,-1); } hide("ov-fate"); state="play"; lastT=performance.now(); renderSlots(); }
+function fateDone(){ fristAus(); clearInterval(fateIv); clearTimeout(fateTo); if(fateRes.some(r=>r.curse)) G.cursed=true; allP(()=>{ fateRes.forEach(r=>r.f.apply(r.v)); applyPassives(); }); if(NET.host&&NET.inRound){ nRound({t:"fateend"}); feed(`Schicksal: ${fateRes.map(r=>r.f.name).join(", ")}`,-1); } hide("ov-fate"); state="play"; lastT=performance.now(); renderSlots(); }
 const voters = ()=> PLS().filter(p=>!p.gone).map(p=>p.pid);
 function fateOk(k){ if(state!=="fate") return; if(k>=0) NET.oks[k]=1; const V=voters(), n=V.filter(i=>NET.oks[i]).length; if(n>=V.length){ fateDone(); return; } nRound({t:"fcount",n,all:V.length}); fateCount(n,V.length); }
 function fateCount(n,all){ $("fate-ok").textContent=`${n} von ${all} bereit`; }
@@ -2555,7 +2560,7 @@ function openLevel(){
   { const lt = G.chest? "Schatz des Wächters" : `Stufe ${G.level - G.pendingLv + 1}`; $("level-title").textContent = (G.coop? `Spieler ${G.pid+1} · ${GODS[G.god].name}: ${lt}` : lt) + (G.level>LV_SLOW?" · +3 % Schaden dazu":""); }
   liveClose(); $("cards").innerHTML = offers.map(cardHtml).join("");
   $("btn-reroll").hidden = !(G.rerolls>0); $("btn-reroll").textContent=`Neu würfeln (${G.rerolls})`;
-  show("ov-level"); ui("level");
+  show("ov-level"); ui("level"); $("level-bar").classList.add("an"); frist(FRIST.gabe,t=>{ $("level-hint").textContent=`Wähle eine Gabe der Götter, sonst wählt dein Gott in ${Math.ceil(t)} s`; $("level-bar").firstChild.style.width=t/FRIST.gabe*100+"%"; },()=>{ const o=botPick(offers); autoNote(o); choose(o); });
   setTimeout(()=>{ const b=$("cards").querySelector("button"); b&&b.focus({preventScroll:true}); },50);
 }
 $("cards").addEventListener("click", e=>{ const b=e.target.closest("[data-i]"); if(!b) return; if(NET.on && !liveUiOn()) return; if(liveUiOn()){ if(NET.guest) netCard(+b.dataset.i); else livePick(0,+b.dataset.i); return; } if(state!=="level") return; choose(offers[+b.dataset.i]); });
@@ -2570,7 +2575,7 @@ function applyCard(o){
 function choose(o){ applyCard(o);
   if(G.coop){ toP(0); if(++G.lvTurn>=G.np){ G.lvTurn=0; G.pendingLv--; G.chest=false; } renderSlots(); }   // Koop: einer nach dem anderen
   else { G.pendingLv--; G.chest=false; }
-  hide("ov-level"); state="play"; lastT=performance.now();
+  fristAus(); $("level-bar").classList.remove("an"); hide("ov-level"); state="play"; lastT=performance.now();
 }
 function slotsHtml(P){ let h="";
   for(const id in P.weapons){ const w=P.weapons[id]; h+=`<div class="wslot${w.evo?" evo":""}" data-w="${id}" title="${WEAP[id].name}">${WEAP[id].rune}<i>${w.lvl}${w.evo?"★":""}</i></div>`; }
@@ -4217,8 +4222,8 @@ function guestOver(m){
 $("btn-tolobby").addEventListener("click", toLobby);
 
 /* ---- Karten ohne Unterbruch: Das Spiel läuft weiter, jeder wählt auf seinem Gerät.
-   Wer wählt, ist geschützt; nach LIVE_T Sekunden wird die erste Karte genommen. ---- */
-const LIVE_T = 10;
+   Wer wählt, ist geschützt; nach LIVE_T Sekunden wählt der eigene Gott die beste Karte. ---- */
+const LIVE_T = FRIST.gabe;
 const liveOn = ()=> !!(G && !BOT.on && (G.coop ? NET.host : cardMode()==="live"));   // Solo: Karten im Kampf, wenn so eingestellt
 const liveUiOn = ()=> $("ov-level").classList.contains("live") && !$("ov-level").hidden;
 const cardName = o => o.t==="w"? `${WEAP[o.id].name} ${G.weapons[o.id]?G.weapons[o.id].lvl:1}` : o.t==="evo"? (EVO[o.id]?EVO[o.id].name:WEAP[o.id].name) : o.t==="p"? `${PASS[o.id].name} ${G.passives[o.id]||1}` : o.t==="heal"?"Heilung":o.t==="runes"?"Runen":"Macht";
@@ -4230,7 +4235,7 @@ function liveUpdate(dt){
   for(let k=0;k<n;k++){ const P=PLk(k), L=NET.live[k], s=NET.rs[k];
     if(k && P.gone){ NET.live[k]=null; G.lvq[k]=0; continue; }
     if(k && s && !s.in && G.time<15) P.inv=Math.max(P.inv,.12);                                                    // Gast geschützt, bis seine Steuerung ankommt
-    if(L){ if(L.open){ L.t-=dt; P.inv=Math.max(P.inv,.12); if(k===0) $("level-bar").firstChild.style.width=Math.max(0,L.t/LIVE_T*100)+"%"; if(L.t<=0) livePick(k,0); } }
+    if(L){ if(L.open){ L.t-=dt; P.inv=Math.max(P.inv,.12); if(k===0) $("level-bar").firstChild.style.width=Math.max(0,L.t/LIVE_T*100)+"%"; if(L.t<=0) livePick(k,Math.max(0,L.o.indexOf(asP(k,()=>botPick(L.o))))); } }
     else if(G.lvq[k]>0 && !P.down){ G.lvq[k]--;
       if(k? s&&s.auto : cardMode()==="auto"){ const o=asP(k,()=>botPick(buildOffers())); liveTake(k,o); if(k===0){ ui("level"); floatTxt("✦ "+asP(0,()=>cardName(o))); } else NET.txs.push([P.x,P.y-44,"✦ "+asP(k,()=>cardName(o)),2]); continue; }
       asP(k,()=>{ NET.live[k]={ o:buildOffers(), t:LIVE_T, open:false }; }); liveShow(k); } }
@@ -4246,11 +4251,11 @@ function liveShow(k){ const L=NET.live[k]; if(!L) return;
   asP(k,()=>{ const title=`${GODS[G.god].name}: neue Gabe`+(G.lvq[k]>0?` (+${G.lvq[k]} offen)`:"")+(G.level>LV_SLOW?" · +3 % Schaden":""), html=L.o.map(cardHtml).join("");
     if(k===0){ liveUi(title, html, G.rerolls, L.open); if(!L.open) ui("level"); } else nTo(NET.rs[k],{t:"cards", title, html, rerolls:G.rerolls}); }); }
 function liveUi(title, html, rerolls, open){ const ov=$("ov-level"); ov.classList.add("live"); $("level-title").textContent=title; $("cards").innerHTML=html;
-  $("level-hint").textContent="Das Spiel läuft weiter. Solange die Karten offen sind, bist du geschützt (10 s)."; $("level-bar").firstChild.style.width="100%";
+  $("level-hint").textContent="Das Spiel läuft weiter. Solange die Karten offen sind, bist du geschützt. Nach 5 s wählt dein Gott."; $("level-bar").firstChild.style.width="100%";
   $("btn-reroll").hidden=!(rerolls>0); $("btn-reroll").textContent=`Neu würfeln (${rerolls})`; ov.hidden=!open; }
 function liveClose(){ const ov=$("ov-level"); $("livebtn").hidden=true; NET.gopen=false; if(!ov.classList.contains("live")) return; $("cards").innerHTML=""; ov.classList.remove("live"); ov.hidden=true; $("level-hint").textContent="Wähle eine Gabe der Götter"; }
 function livePick(k,i){ const L=NET.live[k]; if(!L) return; const o=L.o[i|0]||L.o[0]; NET.live[k]=null; liveTake(k,o); if(k===0) liveClose(); else nTo(NET.rs[k],{t:"cardsoff"}); }
-function liveReroll(k){ const L=NET.live[k]; if(!L) return; let ok=false; asP(k,()=>{ if(G.rerolls>0){ G.rerolls--; L.o=buildOffers(); ok=true; } }); if(ok) liveShow(k); }
+function liveReroll(k){ const L=NET.live[k]; if(!L) return; let ok=false; asP(k,()=>{ if(G.rerolls>0){ G.rerolls--; L.o=buildOffers(); L.t=LIVE_T; ok=true; } }); if(ok) liveShow(k); }
 setInterval(()=>{ if(NET.guest && NET.conn && NET.conn.via && !document.hidden) NET.conn.via().then(v=>{ NET.via=v; }); }, 4000);   // direkt oder über den Umweg-Server
 setInterval(()=>{ if(NET.guest && NET.conn) NET.conn.send({ t:"hb", T:performance.now(), w:NET.via||undefined, p:NET.ping==null?undefined:Math.round(NET.ping) }); }, 1000);   // Herzschlag: hält die Verbindung wach und misst die Laufzeit
 $("livebtn").addEventListener("click", liveOpen);
@@ -4284,7 +4289,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 64;
+const GAME_VERSION = 65;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio

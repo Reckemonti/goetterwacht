@@ -1,8 +1,9 @@
 # Status
 
-Stand: 27.12.2026, Version 64
+Stand: 27.12.2026, Version 65 (live)
 
 ## Zuletzt geändert
+- Version 65 (Claude, Wunsch Nico): **Bedenkzeiten.** Gaben und Schicksalswurf gehen nach 5 s von selbst weiter (der eigene Gott wählt), die Todesmünze wird nach 20 s abgelehnt; Restzeit sichtbar, auch online. Test `werkzeuge/frist.js`.
 - Version 64 (Claude, Wunsch Nico): **Blitze und Götterangriffe stehen in der 3D-Welt.**
   - Neu `quelle-3d/strahl.js`: Leuchtbänder zwischen zwei Raumpunkten (gezackte Blitze mit Ästen, Lichtsäulen, Schweife), von Bäumen und Mauern verdeckt, dazu Brandspuren am Boden.
   - Donar über Wolken, Ulfr und Skadi stürzen vom Himmel, Hel steigt durch ein Tor im Boden; Fels- und Eiskranz beim Einschlag. Zwei echte Lichter beleuchten die Umgebung (nur Grafik «Hoch»), die Welt wird dabei dunkler.
