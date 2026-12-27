@@ -1,6 +1,6 @@
 # Status
 
-Stand: 27.12.2026, Version 67 (fertig auf dem Arbeitszweig, wartet auf OK von Nico; live ist Version 66)
+Stand: 27.12.2026, Version 67 (live)
 
 ## Zuletzt geändert
 - Version 67 (Claude, Wunsch Nico): **Titel und Nebenseiten neu.**
