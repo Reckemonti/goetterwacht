@@ -127,7 +127,7 @@ h2.t{font-family:var(--font-display);font-weight:800;letter-spacing:.06em;margin
 .lslot.ok{border-color:var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 22%,transparent)}.lslot.empty{opacity:.6;border-style:dashed}
 .lslot canvas{width:84px;height:84px}.lslot h4{margin:0;font-size:18px;color:var(--c);overflow:hidden;text-overflow:ellipsis}.lslot h4 small{color:var(--mute);font-weight:500}.lslot p{margin:3px 0 6px;font-size:14px;color:#c9d3e0}
 .lwait{width:84px;height:84px;display:grid;place-items:center;font-family:var(--font-rune);font-size:36px;color:var(--mute);animation:lwait 1.8s ease-in-out infinite}@keyframes lwait{50%{opacity:.25}}
-.lst{font-size:13px;font-weight:700;color:var(--mute)}.lslot.ok .lst{color:var(--c)}.lping{font-size:12px;color:var(--mute)}
+.lslot .btn.small{font-size:15px;padding:7px 12px;margin:6px 6px 0 0}.lslot.empty:has(button){opacity:1}.lbot{display:block}.lst{font-size:13px;font-weight:700;color:var(--mute)}.lslot.ok .lst{color:var(--c)}.lping{font-size:12px;color:var(--mute)}
 .lname{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--mute)}.lname input{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 17px/1 inherit;padding:9px 12px;width:180px}
 .lgods{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.lgod{width:118px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;display:grid;justify-items:center;gap:2px}.lgod canvas{width:56px;height:56px}.lgod b{color:var(--c);font-size:16px}.lgod small{font-size:11px;color:var(--mute)}.lgod.sel{border-color:var(--c);box-shadow:0 0 20px color-mix(in srgb,var(--c) 30%,transparent)}.lgod:disabled{opacity:.4}
 .votes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}.votes[hidden]{display:none}.votes span{border:1px solid var(--c);border-radius:999px;padding:4px 12px;font-size:15px}.votes .yes{background:rgba(89,227,154,.2)}.votes .no{background:rgba(255,77,61,.2)}.votes small{color:var(--mute)}.btn.voted{outline:3px solid var(--gold);outline-offset:2px}
@@ -334,8 +334,8 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 .mtabs{display:flex;gap:6px}
 #ach-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:9px;width:100%}#ach-list .card{padding:10px 13px;align-items:center;grid-template-columns:44px minmax(0,1fr);animation:none}#ach-list .ic{width:44px;height:44px;font-size:24px}#ach-list .cost{font:700 15px var(--font-ui);margin-top:2px;color:var(--gold)}#ach-list .card p{margin-top:1px}
 .ov .card:not(button){cursor:default}#ach-list .todo .ic{color:#9b9099}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(820px,100%);margin:auto 0}.duo>div{display:grid;gap:10px;align-content:start}.duo p{margin:-10px 0 0;font-size:16px;line-height:1.35;padding:20px 18px 14px;background:rgba(14,11,17,.88);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
-.ov .duo .btn{width:100%;font-size:clamp(23px,6vw,34px);padding:26px 12px;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(1080px,100%);margin:auto 0}.duo>div{display:grid;gap:10px;align-content:start}.duo p{margin:-10px 0 0;font-size:16px;line-height:1.35;padding:20px 18px 14px;background:rgba(14,11,17,.88);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.ov .duo .btn{width:100%;font-size:clamp(22px,2.3vw,31px);padding:26px 12px;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%)}
 @media (max-width:620px){.duo{grid-template-columns:1fr;gap:20px}}
 .lslot{border:0;border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);background:linear-gradient(170deg,rgba(58,50,62,.95),rgba(24,20,28,.96));border-left:5px solid var(--c)}.lslot.ok{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 34%,#2a2430),rgba(24,20,28,.96))}.lslot.empty{border-left-color:#5a515c}.lslot h4{font:700 22px/1.1 var(--font-menu)}
 .lgod{border:0;border-radius:0;background:rgba(34,29,38,.92);clip-path:polygon(50% 0,100% 13%,100% 100%,0 100%,0 13%);box-shadow:inset 0 -3px 0 #4a424c;padding-top:10px}.lgod.sel{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 42%,#1c1720),#1c1720);box-shadow:inset 0 -4px 0 var(--c)}.lgod b{font:700 19px/1 var(--font-menu)}
@@ -376,7 +376,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
     <h1 class="t-logo">Götterwacht</h1>
     <div class="t-gap"></div>
     <div class="t-god"><div class="t-name"><b id="t-gname"></b><span id="t-glook"></span></div><div class="t-wahl" role="group" aria-label="Gott wählen"><button type="button" data-tgod="donar" aria-label="Donar"><canvas width="152" height="152"></canvas></button><button type="button" data-tgod="ulfr" aria-label="Ulfr"><canvas width="152" height="152"></canvas></button><button type="button" data-tgod="skadi" aria-label="Skadi"><canvas width="152" height="152"></canvas></button><button type="button" data-tgod="hel" aria-label="Hel"><canvas width="152" height="152"></canvas></button></div></div>
-    <nav class="t-act" aria-label="Hauptmenü"><button class="tm haupt" id="btn-solo" type="button"><b>Kämpfen</b><small>allein gegen die Wellen</small></button><button class="tm" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät"><b>Gemeinsam</b><small>Koop bis 3 Spieler</small></button><button class="tm" id="btn-shop" type="button"><b>Götterschmiede</b><small><span id="runes-title"></span>, <span id="souls-title"></span></small></button><button class="tm" id="btn-ach" type="button"><b>Ruhm</b><small><span id="ach-count"></span> Erfolge</small></button></nav>
+    <nav class="t-act" aria-label="Hauptmenü"><button class="tm haupt" id="btn-solo" type="button"><b>Kämpfen</b><small>allein gegen die Wellen</small></button><button class="tm" id="btn-koop" type="button" title="Online bis 3 Spieler, zu zweit an einem Gerät oder mit Bots"><b>Gemeinsam</b><small>mit Freunden oder Bots</small></button><button class="tm" id="btn-shop" type="button"><b>Götterschmiede</b><small><span id="runes-title"></span>, <span id="souls-title"></span></small></button><button class="tm" id="btn-ach" type="button"><b>Ruhm</b><small><span id="ach-count"></span> Erfolge</small></button></nav>
     <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 69</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
   </div>
 </div>
@@ -430,6 +430,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
   <div class="duo">
     <div><button class="btn gold big" id="btn-koop-net" type="button">Online mit Link</button><p>Für 2 bis 3 Spieler. Du wählst die Welt und schickst den Link aus der Lobby. Dort sieht jeder, wer dabei ist, und wählt seinen Gott. Gestartet wird, wenn alle bereit sind.</p></div>
     <div><button class="btn big" id="btn-koop-local" type="button">Am gleichen Gerät</button><p>Für 2 Spieler. Spieler 1 läuft mit W A S D, Spieler 2 mit den Pfeiltasten. Auf dem Handy gehört die linke Bildhälfte Spieler 1, die rechte Spieler 2.</p></div>
+    <div><button class="btn big" id="btn-koop-bots" type="button">Mit Bots</button><p>Du und ein oder zwei Bots, ganz ohne Internet. Sie laufen mit dir, kämpfen selbst und beleben dich wieder. In der Online-Lobby kannst du freie Plätze auch mit Bots füllen.</p></div>
   </div>
 </div></div>
 <div class="ov menu" id="ov-lobby" hidden><div class="ov-in">
@@ -719,7 +720,7 @@ const LOOK={
   donar:[["Sterblich"],["Eisenschmied",28,.75,.72,205,"#b9855a",0,"schild"],["Nordmann",212,.35,.85,205,"#c3cddb",0,"schild pelz"],["Sturmwache",214,1.1,.88,205,"#9fb4cc",0,"schild riss1"],["Hagelpanzer",196,1.1,1.02,195,"#dfeaf5",0,"schild dorn riss1"],["Regenkrieger",186,1.2,.7,190,"#8fc3c8",0,"wolke3 riss1 dorn"],["Kettenträger",222,.3,.6,210,"#aab4c4",0,"wolke3 kette riss2"],["Wetterleuchten",238,1.3,.8,220,"#b9c6ff",0,"wolke4 stangen1 riss2"],["Donnerfaust",220,1.7,.66,205,"#cfe0ff",0,"wolke4 stangen1 dorn riss3"],["Blitzfänger",22,1.1,.72,200,"#e39a5e",0,"stangen3 riss3 wolke3"],["Sturmauge",190,1.4,.56,185,"#c9f4f4",[200,.3,.9],"sturm wolke4 riss3"],["Wolkenbrecher",226,.35,1.12,212,"#eef3ff",[210,.2,1.05],"wolke7 regen riss2"],["Schwarzer Regen",228,.7,.45,205,"#8e9dbb",[220,.2,.55],"wolke7 regen stangen2 riss3"],["Donnerkeil",252,1.3,.62,248,"#c9c4ff",[250,.3,.8],"geweih1 dorn riss4 wolke4"],["Himmelsriss",272,1.5,.5,270,"#e2ccff",[265,.4,.7],"geweih1 stangen3 riss5 splitter"],["Blitzgeweih",208,1.7,.74,198,"#d8f1ff",[205,.4,.95],"geweih2 wolke5 riss4 dorn"],["Orkan",178,1.1,.46,178,"#b5f0e6",[180,.3,.6],"geweih2 sturm regen wolke6 riss4"],["Nachtgewitter",240,1.1,.4,232,"#9aa8ff",[240,.4,.5],"geweih2 stangen3 wolke8 riss5"],["Weltensturm",280,1.2,.4,285,"#e6b8ff",[280,.4,.5],"geweih3 sturm splitter wolke6 riss5"],["Zorn des Himmels",205,.5,.36,200,"#cfeaff",[205,.3,.45],"geweih3 stangen3 wolke9 regen riss5"],["Herz des Sturms",222,.9,.27,192,"#dff6ff",[215,.5,.35],"geweih3 sturm wolke9 regen riss6"]],
   ulfr:[["Sterblich"],["Waldläufer",28,.7,.75,40,"#c9a36a",0,"pfeile"],["Grauwolf",215,.18,1,45,"#e8eef6",0,"pfeile bemalung"],["Rotfuchs",16,1.25,1.05,34,"#ead9b0",0,"halsband bemalung"],["Eisenwolf",212,.35,.72,48,"#dbe6f7",0,"halsband pfeile kette1"],["Moorjäger",92,.45,.66,70,"#d8c08a",0,"schädel1 mantel pfeile"],["Schneewolf",205,.3,1.45,195,"#c8f0ff",0,"mantel halsband bemalung"],["Narbenpelz",18,.6,.7,36,"#e6d2b0",0,"narben2 schädel1 halsband"],["Kettenreisser",32,.3,.88,42,"#b8c0cc",0,"kette3 halsband narben1"],["Knochenjäger",40,.4,1.2,38,"#f4ead0",0,"dornen3 schädel2 maske"],["Aschewolf",220,.1,.62,30,"#c8c4c0",0,"dornen3 rauch1 narben2"],["Glutpelz",14,1.25,.72,28,"#ffb27a",0,"glut1 narben3 schädel1"],["Rudelkönig",26,.75,.55,40,"#efe0bd",0,"mantel maske schädel3 dornen3"],["Nebelwolf",196,.3,1.02,185,"#dffaff",0,"rauch2 dornen4 kette2"],["Mondjäger",245,.4,.62,210,"#d5dcff",0,"maske narben3 mantel pfeile"],["Dornenwolf",82,.4,.46,62,"#e4d8a8",0,"dornen6 hauer schädel2 narben2"],["Rauchwolf",20,.18,.5,26,"#c9b8a8",0,"rauch3 hauer glut1 dornen4"],["Weltenbrand",10,1.1,.5,22,"#ffa064",0,"glut2 narben4 hauer kette2"],["Kettensprenger",215,.22,.42,34,"#c6d2e2",0,"kette4 halsband hauer dornen5 narben3"],["Schattenbestie",262,.35,.38,38,"#cfc4e6",0,"rauch3 maske hauer dornen6 glut1"],["Fenrirs Blut",14,.35,.27,24,"#f1e4cc",0,"glut3 dornen6 kette4 rauch2 hauer maske narben5"]],
   skadi:[["Sterblich"],["Fellträgerin",30,.5,.88,200,"#c9a36a",0,"pelz"],["Schieferjägerin",212,.3,.8,205,"#e8eef6",0,"pelz speere"],["Fjordblau",212,1.35,.86,208,"#e8f4ff",0,"speere frost"],["Reifhaut",200,.5,1.12,195,"#ffffff",0,"frost zapfen1 pelz"],["Tannenfrost",160,.6,.76,165,"#d6ffe9",0,"speere pelz zapfen1"],["Neuschnee",205,.2,1.16,200,"#ffffff",0,"pelz flocken frost"],["Firnläuferin",188,1.1,.98,186,"#e2fbff",0,"kristall3 zapfen1"],["Eiszapfen",206,1.3,.86,200,"#dff1ff",0,"zapfen3 kristall3 frost"],["Schneesturm",216,.3,1.1,210,"#ffffff",0,"flocken schleier1 pelz zapfen2"],["Gletscherherz",196,1.6,.82,190,"#c8f6ff",0,"kristall5 wuchs frost"],["Polarnacht",236,1,.58,205,"#c0ccff",0,"stern speere zapfen2"],["Blaueis",214,1.6,.78,208,"#cfe4ff",0,"kristall5 wuchs krone"],["Rosenfrost",318,.6,1.04,310,"#ffdcf4",0,"stern wuchs flocken"],["Schwarzeis",228,.5,.46,195,"#b8c8e0",0,"kristall7 krone zapfen3"],["Nordlicht",166,1.05,.8,140,"#d8ffe8",0,"schleier3 krone frost"],["Sternenfrost",250,1,.72,225,"#e0dcff",0,"stern schleier2 kristall5"],["Tiefenfrost",202,1.5,.54,190,"#b8f0ff",0,"kristall7 wuchs zapfen3 krone"],["Kristallhaut",182,1.5,.92,180,"#f4ffff",0,"kristall7 wuchs krone frost"],["Polarsturm",268,.7,.8,165,"#e8dcff",0,"schleier3 kristall7 flocken krone zapfen3"],["Ewiger Winter",206,.75,1.1,172,"#ffffff",0,"schleier4 kristall9 stern krone wuchs flocken zapfen3"]],
-  hel:[["Sterblich"],["Grabtuch",40,.55,1.05,150,"#b8a988",0,"moos1"],["Friedhofsasche",200,.15,.95,150,"#c4c8c4",0,"moos1 löcher1"],["Moderluft",132,.5,.86,130,"#a8b088",[56,.8,.95],"fäule1 moos2 schleim1"],["Totengräberin",28,.8,.68,120,"#a08a60",[48,1,.9],"wurzeln1 löcher1 moos1"],["Sumpfleiche",86,.9,.76,95,"#a8a860",[62,1.1,.86],"fäule1 schleim2 moos2 pfütze1"],["Bleiche Fäulnis",72,.35,1.4,100,"#d8d8b0",[66,.9,.92],"fäule1 beulen1 löcher2 schleim1"],["Grauschimmel",168,.35,1.25,125,"#c8dcd0",[120,.35,.9],"fäule2 moos3 pilze1 fliegen1"],["Pilzmutter",18,.95,.76,90,"#e0b080",[60,.9,.86],"fäule2 pilze2 moos2 pfütze1"],["Moorhexe",104,1.05,.56,85,"#a8c060",[70,1.1,.76],"fäule1 wurzeln2 schleim2 pfütze2 fliegen1"],["Giftadern",285,.7,.62,100,"#b8d070",[74,.9,.82],"fäule2 beulen2 adern pilze1 schleim2"],["Seuchenbringerin",60,1.1,.7,78,"#d0c850",[64,1.2,.8],"fäule2 wolke2 beulen2 fliegen2 löcher2"],["Fliegenkönigin",48,.45,.44,92,"#a8a878",[66,.8,.7],"fäule2 flügel fliegen3 schleim2"],["Wundbrand",325,.65,.5,100,"#c0b080",[76,1,.72],"fäule3 adern beulen3 löcher2 schleim2"],["Giftsumpf",112,1.5,.5,82,"#98d050",[78,1.2,.72],"fäule3 pfütze3 schleim3 wurzeln2 pilze2"],["Pestwolke",72,1.3,.62,72,"#d8e060",[70,1.3,.72],"fäule2 wolke4 fliegen3 beulen2 schleim2"],["Faulfleisch",300,.4,.52,88,"#b0b878",[80,1,.62],"fäule3 augen löcher3 schleim3 pilze2"],["Schwarzschimmel",160,.35,.34,95,"#98a890",[100,.5,.55],"fäule2 pilze3 moos3 flügel fliegen2"],["Säurebraut",88,1.8,.62,76,"#d0f060",[72,1.5,.8],"fäule3 schleim4 pfütze3 wolke3 adern"],["Leichenblüte",296,1,.4,92,"#c8e080",[84,1.1,.6],"fäule2 wurzeln3 pilze3 augen flügel beulen2"],["Königin der Fäulnis",98,.9,.27,84,"#a8c860",[82,1.2,.52],"fäule3 flügel wurzeln3 pilze3 augen schleim3 pfütze3 fliegen2"]] };
+  hel:[["Sterblich"],["Grabtuch",40,.55,1.05,150,"#b8a988",0,"moos1"],["Friedhofsasche",200,.15,.95,150,"#c4c8c4",0,"moos1 löcher1"],["Moderluft",132,.5,.86,130,"#a8b088",[56,.8,.95],"fäule1 moos2 schleim1"],["Totengräberin",28,.8,.68,120,"#a08a60",[48,1,.9],"löcher2 moos1 schleim1"],["Sumpfleiche",86,.9,.76,95,"#a8a860",[62,1.1,.86],"fäule1 schleim2 moos2 pfütze1"],["Bleiche Fäulnis",72,.35,1.4,100,"#d8d8b0",[66,.9,.92],"fäule1 beulen1 löcher2 schleim1"],["Grauschimmel",168,.35,1.25,125,"#c8dcd0",[120,.35,.9],"fäule2 moos3 pilze1 fliegen1"],["Pilzmutter",18,.95,.76,90,"#e0b080",[60,.9,.86],"fäule2 pilze2 moos2 pfütze1"],["Moorhexe",104,1.05,.56,85,"#a8c060",[70,1.1,.76],"fäule1 schleim2 pfütze2 fliegen1"],["Giftadern",285,.7,.62,100,"#b8d070",[74,.9,.82],"fäule2 beulen2 adern pilze1 schleim2"],["Seuchenbringerin",60,1.1,.7,78,"#d0c850",[64,1.2,.8],"fäule2 wolke2 beulen2 fliegen2 löcher2"],["Fliegenkönigin",48,.45,.44,92,"#a8a878",[66,.8,.7],"fäule2 flügel fliegen3 schleim2"],["Wundbrand",325,.65,.5,100,"#c0b080",[76,1,.72],"fäule3 adern beulen3 löcher2 schleim2"],["Giftsumpf",112,1.5,.5,82,"#98d050",[78,1.2,.72],"fäule3 pfütze3 schleim3 pilze2"],["Pestwolke",72,1.3,.62,72,"#d8e060",[70,1.3,.72],"fäule2 wolke4 fliegen3 beulen2 schleim2"],["Faulfleisch",300,.4,.52,88,"#b0b878",[80,1,.62],"fäule3 augen löcher3 schleim3 pilze2"],["Schwarzschimmel",160,.35,.34,95,"#98a890",[100,.5,.55],"fäule2 pilze3 moos3 flügel fliegen2"],["Säurebraut",88,1.8,.62,76,"#d0f060",[72,1.5,.8],"fäule3 schleim4 pfütze3 wolke3 adern"],["Leichenblüte",296,1,.4,92,"#c8e080",[84,1.1,.6],"fäule2 pilze3 augen flügel beulen2"],["Königin der Fäulnis",98,.9,.27,84,"#a8c860",[82,1.2,.52],"fäule3 flügel pilze3 augen schleim3 pfütze3 fliegen2"]] };
 const lookTeile=(id,st)=>{ const L=LOOK[id][st]; return L.P||(L.P=Object.fromEntries((L[7]||"").split(" ").filter(Boolean).map(s=>{ const m=s.match(/^(.+?)(\d*)$/); return [m[1],+m[2]||1]; }))); };
 const lookName = (id,l) => (LOOK[id]&&LOOK[id][Math.min(20,l|0)]||["Sterblich"])[0];
 const LMAIN={ donar:[190,245], ulfr:[5,46], skadi:[185,225], hel:[135,185] }, LSUB={ donar:[20,50], hel:[30,62] };
@@ -759,7 +760,6 @@ const TEILH={
   stern:(g,n,o)=>{ g.save(); g.translate(o.hx-1,o.hy-2); halo(g,0,0,27,o.rgb,.4); g.rotate(o.t/6); for(const [w,c] of [[3.2,`rgba(${o.rgb},.45)`],[1.3,"#f4fdff"]]){ g.strokeStyle=c; g.lineWidth=w; g.lineCap="round"; g.beginPath(); for(let i=0;i<6;i++){ const a=i/6*TAU+.52, u=Math.cos(a), v=Math.sin(a); g.moveTo(u*11,v*11); g.lineTo(u*24,v*24); for(const r of [15,19.5]) for(const s of [-1,1]){ g.moveTo(u*r,v*r); g.lineTo(u*(r+3.4)-v*s*3.6,v*(r+3.4)+u*s*3.6); } } g.stroke(); } g.restore(); },
   // Hel
   pfütze:(g,n,o)=>{ const r=13+n*3; for(const [q,c] of [[r+1.4,OLC],[r,"#2f4a16"],[r*.8,`rgb(${o.rgb})`]]){ g.fillStyle=c; g.beginPath(); for(let k=0;k<=22;k++){ const a=k/22*TAU, z=q*(1+.13*Math.sin(a*3+1)+.07*Math.sin(a*5)); g.lineTo(-1+Math.cos(a)*z,24.6+Math.sin(a)*z*.27); } g.fill(); } g.fillStyle="rgba(255,255,220,.8)"; for(let i=0;i<n+1;i++){ const u=((o.t/TAU+i*.4)%1+1)%1; g.globalAlpha=1-u; g.beginPath(); g.arc(-10+i*7,24.4+Math.sin(i*4)*2,.7+u*1.7,0,TAU); g.fill(); } g.globalAlpha=1; },
-  wurzeln:(g,n,o)=>{ const V=[[[-11,23],[-22,12],[-19,-6],[-26,-22]],[[9,23],[20,17],[17,2],[24,-10]],[[-15,23],[-31,18],[-29,2],[-35,-6]]]; for(const [a,b,c,d] of V.slice(0,n)){ const P=u=>{ const w=1-u; return [w*w*w*a[0]+3*w*w*u*b[0]+3*w*u*u*c[0]+u*u*u*d[0]+Math.sin(o.t+u*4)*u*1.4,w*w*w*a[1]+3*w*w*u*b[1]+3*w*u*u*c[1]+u*u*u*d[1]]; }; for(let i=1;i<7;i++){ const p=P(i/7), q=P(i/7+.04), t=Math.atan2(q[1]-p[1],q[0]-p[0])+(i%2?1.4:-1.4); zacke(g,p[0],p[1],t,5.4-i*.35,1.3,"#b8a878","#3a2c1c",.7); } for(const [e,k] of [[1.5,OLC],[0,"#4d3b26"]]) for(let i=0;i<14;i++){ const p=P(i/14), q=P((i+1)/14); g.strokeStyle=k; g.lineCap="round"; g.lineWidth=3.6-i*.18+e; g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); } const e=P(1); halo(g,e[0],e[1],6,o.rgb,.8); ball(g,e[0],e[1],2.1,2.3,"#f6ffd0",`rgb(${o.rgb})`,.8); } },
   flügel:(g,n,o)=>{ for(const [a,l,w] of [[-2.5,33,9.4],[-3.05,26,7.6]]){ g.save(); g.translate(-4,-8); g.rotate(a+Math.sin(o.t*2)*.05); const q=g.createLinearGradient(0,0,l,0); q.addColorStop(0,"rgba(60,70,30,.95)"); q.addColorStop(.5,`rgba(${o.rgb},.62)`); q.addColorStop(1,"rgba(210,220,150,.72)"); shape(g,q,()=>{ g.moveTo(0,-1.4); g.quadraticCurveTo(l*.4,-w*1.25,l,-w*.42); g.lineTo(l*.9,0); g.lineTo(l*1.02,w*.28); g.lineTo(l*.8,w*.35); g.lineTo(l*.82,w*.8); g.quadraticCurveTo(l*.35,w*.9,0,1.4); },1.1); g.strokeStyle="rgba(30,36,14,.85)"; g.lineWidth=.8; g.beginPath(); for(const k of [-.55,-.1,.4]){ g.moveTo(1,0); g.quadraticCurveTo(l*.45,w*k*1.3,l*.88,w*k*.8); } for(const u of [.35,.58,.76]){ g.moveTo(l*u,-w*.66); g.lineTo(l*(u+.05),w*.5); } g.stroke(); g.fillStyle="rgba(10,16,8,.9)"; for(const [u,v,r] of [[.5,.18,1.7],[.72,-.3,1.3]]){ g.beginPath(); g.ellipse(l*u,w*v,r*1.5,r,.4,0,TAU); g.fill(); } g.restore(); } },
   };
 const q3=t=>Math.sin(t*4+1)*1.2;
@@ -813,11 +813,11 @@ function pose3(k,a){ const [f0,f1,e0,e1,wr]=SW3[k], REST=k==="ulfr2"?-20:28; let
 const WTEX=new Map(), WZ=5; function wtex(key,fn){ let t=WTEX.get(key); if(!t){ if(WTEX.size>24) WTEX.clear(); const m=mk(64*WZ,72*WZ,g=>{ g.scale(WZ,WZ); g.translate(32,46); NOH=true; fn(g); NOH=false; }); WTEX.set(key,t={ m, d:mk(m.width,m.height,g=>{ g.drawImage(m,0,0); g.globalCompositeOperation="source-atop"; g.fillStyle="rgba(8,10,20,.62)"; g.fillRect(0,0,m.width,m.height); }) }); } return t; }
 function heroRig(g,id,st,P){   // st = Heldengrad 0 bis 20
   st=id==='vidar'?0:Math.min(20,st|0); PALF=lookPal(id,st); const LK=st?LOOK[id][st]:null, LC=LK?hslRgb(LK[4]):null;
-  const t=P.p||P.t||0, run=P.p!=null, s=run?Math.sin(t):0, c=run?Math.cos(t):0, a=P.a, wind=a==null?0:a<.62?easeO(a/.62):0, hit=a!=null&&a>=.62?easeO(Math.min(1,(a-.62)/.3)):0, G0=22.5;
+  const t=P.p||P.t||0, run=P.p!=null, s=run?Math.sin(t):0, c=run?Math.cos(t):0, a=P.a, wind=a==null?0:a<.62?easeO(a/.62):0, hit=a!=null&&a>=.62?easeO(Math.min(1,(a-.62)/.3)):0, G0=22.5, ru=!run&&a==null&&P.t?Math.sin(t):0;   // ru: ruhiges Atmen im Hauptmenü
   const gold=st>=1, armor=st>=4, runes=st>=7, myth=st>=10, GOLD=LK?LK[5]:"#ffcf5a", metal=gold?GOLD:"#9aa6b8";
   if(gold&&!P.big){ g.strokeStyle=GOLD; g.lineWidth=myth?1.8:1.2; g.beginPath(); g.ellipse(0,23,18,5.6,0,0,TAU); g.stroke(); }
   const rune=(ch,col,x,y,z)=>{ g.save(); g.shadowColor=col; g.shadowBlur=6; g.fillStyle=col; g.font=`${z}px 'Noto Sans Runic', serif`; g.textAlign="center"; g.textBaseline="middle"; g.fillText(ch,x,y); g.restore(); };
-  const lean=(run?.07:0)-wind*.16+hit*.24, body=fn=>{ g.save(); g.translate(hit*2.4-wind*1.6,run?-Math.abs(c)*1.5:0); g.translate(0,10); g.rotate(lean); g.transform(1-.16*Math.abs(TW),TW*.09,0,1,0,0); g.translate(0,-10); fn(); g.restore(); };
+  const lean=(run?.07:0)-wind*.16+hit*.24+ru*.02, body=fn=>{ g.save(); g.translate(hit*2.4-wind*1.6,run?-Math.abs(c)*1.5:ru*.45); g.translate(0,10); g.rotate(lean); g.transform(1-.16*Math.abs(TW),TW*.09,0,1,0,0); g.translate(0,-10); fn(); g.restore(); };
   const arm=(x,y,ang,l1,l2,r0,r1,r2,c0,c1,bend=.5)=>{ const ex=x+Math.sin(ang-bend)*l1, ey=y+Math.cos(ang-bend)*l1, hx=ex+Math.sin(ang+bend*.7)*l2, hy=ey+Math.cos(ang+bend*.7)*l2; tap(g,x,y,r0,ex,ey,r1,c0); tap(g,ex,ey,r1,hx,hy,r2,c1); return [hx,hy]; };
   const hold=(p,ang,fn)=>{ g.save(); g.translate(p[0],p[1]); g.rotate(Math.PI-ang); fn(); g.restore(); };
   const at=a!=null, TW=at?(a<.62?.55*easeO(a/.62):.55-1.25*clamp((a-.62)/.3,0,1)):0;   // Drehung des Oberkörpers
@@ -833,7 +833,7 @@ function heroRig(g,id,st,P){   // st = Heldengrad 0 bis 20
   const step=k=>run?[Math.sin(t)*k*7.5,Math.max(0,Math.cos(t)*k)*5]:[a!=null?k*(3+hit*3.4):0,0];
 
   if(id==="donar"){ // Donnerkrieger (v69): schlank und sehnig, roter Bart, offener Helm mit geschwungenen Hörnern, Umhang im Wind. Ab Stufe 13 werden Haar und Bart zu Blitz
-    const B=LC||"130,205,255", ang=armAng(a,.78+s*.25), SK="#eab09a", SD="#b5705c", BL=st>=13, [H0,H1,H2]=BL?["#f4fcff","#7fd0ff","#3a7fd0"]:["#f58550","#d9622b","#8f3417"], wi=(run?3.4+Math.sin(t*2)*1.4:Math.sin(t)*.9);
+    const B=LC||"130,205,255", ang=armAng(a,.78+s*.25+ru*.05), SK="#eab09a", SD="#b5705c", BL=st>=13, [H0,H1,H2]=BL?["#f4fcff","#7fd0ff","#3a7fd0"]:["#f58550","#d9622b","#8f3417"], wi=(run?3.4+Math.sin(t*2)*1.4:Math.sin(t)*.9);
     gshadow(g,14); if(LK) body(()=>lookBack(g,id,st,t,run));
     const leg=(x,k,d)=>{ const [f,l]=step(k), fx=x+f, fy=G0-l, kx=(x*.6+fx)/2+2, ky=14.6-l*.5; tap(g,x*.6,7,3.9,kx,ky,3,d?"#26304a":"#3f4d70"); tap(g,kx,ky,2.9,fx-.4,fy-4,2.1,d?"#1f2740":"#34415f");
       shape(g,vgr(g,0,fy-10,0,fy,d?"#53648a":"#a9bbdc",d?"#222c46":"#44547a"),()=>{ g.moveTo(fx-2.8,fy-9.4); g.lineTo(fx+.6,fy-10.8); g.lineTo(fx+3,fy-8.8); g.lineTo(fx+2.4,fy-3.4); g.quadraticCurveTo(fx+6.6,fy-2.6,fx+7,fy); g.lineTo(fx-3.4,fy); },1.1); g.fillStyle=metal; g.fillRect(fx-2.8,fy-4.6,5.4,1.2); };
@@ -871,7 +871,7 @@ function heroRig(g,id,st,P){   // st = Heldengrad 0 bis 20
     body(()=>{ if(LK) lookFront(g,id,st,t); if(!BH) tail(); });
   }
   else if(id==="ulfr"){ // Wolfsmensch: Mähne wie Glut, Krallen, zwei Äxte
-    const F0="#d98248", F1="#8a4226", F2="#4a2017", E=LC||"255,190,70", ang=armAng(a,.95+s*.35), jaw=a!=null?.55:run?.16:.1;
+    const F0="#d98248", F1="#8a4226", F2="#4a2017", E=LC||"255,190,70", ang=armAng(a,.95+s*.35+ru*.05), jaw=a!=null?.55:run?.16:.1;
     gshadow(g,16); if(LK) body(()=>lookBack(g,id,st,t,run));
     const leg=(x,k,d)=>{ const [f,l]=step(k), fx=x+f, fy=G0-l, c0=d?F2:F1; tap(g,x*.6-1,8,5.6,x*.6+4+f*.35,13-l*.4,3.8,c0); tap(g,x*.6+4+f*.35,13-l*.4,3.4,fx-2.6,18-l*.8,2.3,c0); shape(g,c0,()=>{ g.moveTo(fx-4,fy-4.6); g.lineTo(fx+2,fy-4); g.lineTo(fx+7,fy-.4); g.lineTo(fx-3.4,fy); },1.1); g.fillStyle="#f6ead0"; for(let i=0;i<3;i++){ g.beginPath(); g.moveTo(fx+3+i*1.6,fy-2); g.lineTo(fx+7+i*1.2,fy+.2); g.lineTo(fx+2.6+i*1.6,fy); g.fill(); } };
     const axe=(z)=>{ limb(g,[[0,7],[0,-19*z]],2.4,"#4a2f1e"); limb(g,[[0,-1],[0,2]],3.2,"#b98a4a"); if(runes) halo(g,5,-15*z,13,E,.65); shape(g,vgr(g,0,-24,12,-6,"#ffffff",myth?GOLD:"#c3cddb",myth?"#3a3430":"#5b687c"),()=>{ g.moveTo(-1,-18*z); g.lineTo(3,-18.6*z); g.quadraticCurveTo(8*z,-22*z,10*z,-26*z); g.quadraticCurveTo(17*z,-15*z,9.6*z,-4*z); g.quadraticCurveTo(7*z,-9*z,3,-11*z); g.lineTo(-1,-11*z); },1.2); poly(g,"#8a97aa",[[-1,-17*z],[-6*z,-15.6*z],[-1,-12*z]],1); g.strokeStyle=`rgba(${E},${runes?1:.55})`; g.lineWidth=1.2; g.beginPath(); g.moveTo(10*z,-25*z); g.quadraticCurveTo(16*z,-15*z,9.8*z,-5*z); g.stroke(); if(LK) lookWaffe(g,id,st); };
@@ -898,7 +898,7 @@ function heroRig(g,id,st,P){   // st = Heldengrad 0 bis 20
       if(LK) lookFront(g,id,st,t); if(!BH) tail(); });
   }
   else if(id==="skadi"){ // Eisjägerin: Geweih aus Eis, Schneemantel, gleitet auf einer Eiskufe
-    const I=LC||"170,235,255", ang=armAng(a,1.1+s*.12), sw=run?5+s*2:Math.sin(t)*.5, tilt=run?.13:0;
+    const I=LC||"170,235,255", ang=armAng(a,1.1+s*.12+ru*.05), sw=run?5+s*2:Math.sin(t)*.5, tilt=run?.13:0;
     gshadow(g,13);
     // Eiskufe und Raureif
     shape(g,vgr(g,0,17,0,24,"#ffffff","#7fd6ff","#3b8fc4"),()=>{ g.moveTo(-14,20.6); g.lineTo(9,20.6); g.quadraticCurveTo(16,20.4,17.6,14.4); g.quadraticCurveTo(18.6,22,11,23.6); g.lineTo(-12,23.6); },1.1); if(run) for(let i=0;i<4;i++){ g.fillStyle=`rgba(235,250,255,${.85-i*.17})`; g.beginPath(); g.arc(-16-i*4-s,21-Math.abs(Math.sin(t+i))*5,2.5-i*.4,0,TAU); g.fill(); }
@@ -947,7 +947,7 @@ function heroRig(g,id,st,P){   // st = Heldengrad 0 bis 20
     body(()=>{ if(!BH) tail(); });
   }
   else { // Hel: schwebende Totenherrin, in den Rippen brennt das Seelenfeuer
-    const S=LC||"140,255,110", ang=armAng(a,1.15+s*.15), sw=run?5+s*2.4:0, hov=-2.4+Math.sin(t*(run?1:0))*1.2, fl=Math.sin(t*3)*.9;
+    const S=LC||"140,255,110", ang=armAng(a,1.15+s*.15+ru*.05), sw=run?5+s*2.4:0, hov=-2.4+Math.sin(t*(run?1:0))*1.2, fl=Math.sin(t*3)*.9;
     gshadow(g,14); halo(g,-1-sw*.3,21,17,S,.34);
     g.save(); g.translate(0,hov); if(LK) body(()=>lookBack(g,id,st,t,run));
     const tail=()=>{ const h=armF(17,4,7.4,-7,ang,8.4,8.6,3.2,2.3,1.9,"#397565","#f6efd8",.5), k=1.05; holdF(h,ang-.55,S,()=>{ limb(g,[[0,8],[1,4],[-.6,-10],[0,-24]],2.2,"#e9dfc4"); g.strokeStyle="rgba(60,50,30,.55)"; g.lineWidth=.8; g.beginPath(); for(let i=-20;i<7;i+=5){ g.moveTo(-1.2,i); g.lineTo(1.2,i+1); } g.stroke(); halo(g,-11*k,-23,runes?20:14,S,runes?.7:.45); shape(g,vgr(g,-22,-24,2,-20,"#eafff4","#5fe0a0","#1e6a52"),()=>{ g.moveTo(3,-27); g.quadraticCurveTo(-15*k,-35*k,-25*k,-9*k); g.quadraticCurveTo(-14*k,-22*k,3,-19.6); },1.3); g.strokeStyle="#fff"; g.lineWidth=1; g.beginPath(); g.moveTo(-23*k,-12*k); g.quadraticCurveTo(-13*k,-23*k,1,-20.6); g.stroke(); ball(g,1,-23,2.8,2.8,"#fffbea","#a89c7c",1); if(LK) lookWaffe(g,id,st); }); ball(g,h[0],h[1],2.3,2.2,"#fffbea","#c4b898",.9); }; if(BH) body(tail); body(()=>{
@@ -1569,7 +1569,7 @@ function newRun(godId, world, god2, m2){   // god2: Name des zweiten Gottes oder
 /* ---------------- Koop: zwei Spieler an einem Gerät oder bis zu drei online (v53) ----------------
    Der Spielzustand G gehört immer dem «aktiven» Spieler; die anderen liegen in G.oth (G.p2 = G.oth[0]).
    toP(k) macht Spieler k aktiv, so laufen alle Spieler-Funktionen unverändert für jeden. */
-const PK = "hpM zT zx zy stT hi pT up god x y r hp maxHp speed armor dmgMul cdMul area magnet regen xpMul runeMul luck inv facing moving dirx diry walk weapons passives revives rerolls fate warT slamGod buffs healBud combos frenzyT kt lowFr passiveT healAcc hl chillT funkeT ymirT kroneCd pack shield shieldT bearT bearCd hasteT idunT heimT rootT sogT einT einh ravens vidar hurtT hurtFx atkT revived pid down revT bk bmx bmy sk gone psx psy mins soulN".split(" ");
+const PK = "hpM zT zx zy stT hi pT up god x y r hp maxHp speed armor dmgMul cdMul area magnet regen xpMul runeMul luck inv facing moving dirx diry walk weapons passives revives rerolls fate warT slamGod buffs healBud combos frenzyT kt lowFr passiveT healAcc hl chillT funkeT ymirT kroneCd pack shield shieldT bearT bearCd hasteT idunT heimT rootT sogT einT einh ravens vidar hurtT hurtFx atkT revived pid down revT bk bmx bmy bzx bzy sk gone psx psy mins soulN".split(" ");
 const COOP = { 1:{ hp:1, boss:1, cap:1, rate:1, xp:1 }, 2:{ hp:1.6, boss:1.8, cap:1.35, rate:1.45, xp:1.25 }, 3:{ hp:2.3, boss:2.9, cap:1.65, rate:1.95, xp:1.5 } };   // je mehr Spieler, desto mehr und stärkere Gegner; Erfahrung langsamer, weil alle wählen
 const MAXP_NET = 3, PCOLS = ["#f2c14e","#7fd8ff","#c79cff"];         // höchstens drei Spieler online; Farbe je Spieler
 const REV_R = 70, REV_T = 3;                                       // Wiederbeleben: so nah und so lange danebenstehen
@@ -1588,7 +1588,7 @@ let spawnAt = null; const SPC = ()=> spawnAt || ctr();
 function spawnC(){ const l=PLS().filter(p=>!p.down&&!p.gone), p=l.length?pick(l):PL1(); return { x:p.x, y:p.y }; }   // Online: Gegner kommen bei einem der Spieler
 function ctr(){ if(!G.coop) return G; const l=PLS(); let x=0,y=0; for(const p of l){ x+=p.x; y+=p.y; } return { x:x/l.length, y:y/l.length }; }
 function nearP(x,y){ if(!G.coop) return G; let b=null, bd=1e18; for(const p of PLS()){ if(p.down) continue; const d=(p.x-x)**2+(p.y-y)**2; if(d<bd){ bd=d; b=p; } } return b||G; }
-const COOPB = { atkT:0, down:false, revT:0, bk:0, bmx:0, bmy:0, hurtT:0, hurtFx:0, revived:false, gone:false, psx:0, psy:0, zT:null, zx:0, zy:0, stT:0, hi:false, pT:null, hpM:1 };
+const COOPB = { atkT:0, down:false, revT:0, bk:0, bmx:0, bmy:0, bzx:0, bzy:0, hurtT:0, hurtFx:0, revived:false, gone:false, psx:0, psy:0, zT:null, zx:0, zy:0, stT:0, hi:false, pT:null, hpM:1 };
 function makeP(k, godId, m2){ // weiterer Spieler mit Nummer k
   const s1={}; for(const f of PK) s1[f]=G[f];
   const god=GODS[godId], u=m2&&m2.up?m2.up:meta.upH[godId], hl=m2&&m2.heroLv?(m2.heroLv[godId]||0):heroLv(godId), maxHp=Math.round((god.hp + u.hp*4)*(1+hl*HERO[godId].hp)), px=[0,40,0][k], py=[0,0,46][k];
@@ -2622,7 +2622,7 @@ function showFate(v, fast){ // Würfel und Karten, bei allen Spielern gleich
   }, reduce?50:1500);
 }
 function fateDone(){ fristAus(); clearInterval(fateIv); clearTimeout(fateTo); if(fateRes.some(r=>r.curse)) G.cursed=true; allP(()=>{ fateRes.forEach(r=>r.f.apply(r.v)); applyPassives(); }); if(NET.host&&NET.inRound){ nRound({t:"fateend"}); feed(`Schicksal: ${fateRes.map(r=>r.f.name).join(", ")}`,-1); } hide("ov-fate"); state="play"; lastT=performance.now(); renderSlots(); }
-const voters = ()=> PLS().filter(p=>!p.gone).map(p=>p.pid);
+const voters = ()=> PLS().filter(p=>!p.gone&&!(NET.rs[p.pid]&&NET.rs[p.pid].bot)).map(p=>p.pid);
 function fateOk(k){ if(state!=="fate") return; if(k>=0) NET.oks[k]=1; const V=voters(), n=V.filter(i=>NET.oks[i]).length; if(n>=V.length){ fateDone(); return; } nRound({t:"fcount",n,all:V.length}); fateCount(n,V.length); }
 function fateCount(n,all){ $("fate-ok").textContent=`${n} von ${all} bereit`; }
 $("btn-fate").addEventListener("click", ()=>{ if(state!=="fate") return; if(!NET.on){ fateDone(); return; } $("btn-fate").disabled=true; $("btn-fate").textContent="Warte auf die anderen"; if(NET.guest) NET.conn&&NET.conn.send({t:"fok"}); else fateOk(0); });
@@ -2731,7 +2731,8 @@ function playerUpdate(dt){
   else if(kp===0){ if(keys.KeyA) mx-=1; if(keys.KeyD) mx+=1; if(keys.KeyW) my-=1; if(keys.KeyS) my+=1; }
   else if(NET.host){ const I=NET.rs[kp]&&NET.rs[kp].in; if(I){ mx=I.mx; my=I.my; } }
   else { if(keys.ArrowLeft) mx-=1; if(keys.ArrowRight) mx+=1; if(keys.ArrowUp) my-=1; if(keys.ArrowDown) my+=1; }
-  const J=kp===1?(NET.host?null:joy2):joy;
+  const bot=kp>0&&NET.host&&NET.rs[kp]&&NET.rs[kp].bot; if(bot){ botLauf(); mx=G.bmx; my=G.bmy; }
+  const J=kp===1?(NET.host?null:joy2):kp>1?null:joy;
   if(J && J.on){ const dx=J.x-J.ox, dy=J.y-J.oy, d=Math.hypot(dx,dy); if(d>6){ const m=Math.min(1,d/50); mx=dx/d*m; my=dy/d*m; } }
   if(kp<=0 && !BOT.on){ if(mx||my) MV.on=false; else if(mvDir(G,MVO)){ mx=MVO[0]; my=MVO[1]; } }   // Tasten und Daumen gehen vor
   if(BOT.on){ if(G.coop){ if(--G.bk<=0){ G.bk=3; botThink(); G.bmx=BOT.mx; G.bmy=BOT.my; } mx=G.bmx; my=G.bmy; }
@@ -2741,7 +2742,7 @@ function playerUpdate(dt){
   if(G.moving){ G.dirx=mx; G.diry=my; if(Math.abs(mx)>.1) G.facing = mx>0?1:-1; G.walk+=dt*10; }
   { const spd=moveSpeed(G), I=kp>0&&NET.host? NET.rs[kp]&&NET.rs[kp].in : null;
     if(I){ const age=Math.min(.18,(performance.now()-I.t)/1000), tx=I.x+I.mx*spd*age+(G.psx-I.ax), ty=I.y+I.my*spd*age+(G.psy-I.ay), dx=tx-G.x, dy=ty-G.y, k=dx*dx+dy*dy>250000?1:Math.min(1,dt*18); G.x=clamp(G.x+dx*k,-WORLD+20,WORLD-20); G.y=clamp(G.y+dy*k,-WORLD+20,WORLD-20); }   // der Mitspieler bewegt seine Figur selbst
-    else if(!(kp>0&&NET.host)){ G.x=clamp(G.x+mx*spd*dt,-WORLD+20,WORLD-20); G.y=clamp(G.y+my*spd*dt,-WORLD+20,WORLD-20); } }
+    else if(!(kp>0&&NET.host)||bot){ G.x=clamp(G.x+mx*spd*dt,-WORLD+20,WORLD-20); G.y=clamp(G.y+my*spd*dt,-WORLD+20,WORLD-20); } }
   edgeOut(G); wallOut(G,17); G.hi=!!terrAt(G.x,G.y,"hill");
   if(G.inv>0) G.inv-=dt; if(G.hurtT>0) G.hurtT-=dt; if(G.atkT>0) G.atkT-=dt;
   G.hp=Math.min(G.maxHp, G.hp + G.regen*dt);
@@ -3273,7 +3274,7 @@ function drawVidar(c){
 /* ---------------- Hauptmenü (v69): der gewählte Gott gross in seinem eigenen Reich ----------------
    Donar im Auge des Sturms, Ulfr im brennenden Wald, Skadi unter dem Nordlicht, Hel im Giftsumpf vor dem Totenschädel. Wer den Gott wechselt, wechselt das ganze Bild. */
 const gcol = (id,a=1) => `rgba(${GODC[id].rgb},${a})`;
-let MCUR="ov-title", MT=0, mSky=null, mFig={}, mBite=0, mRoar=0, mIntro=1, mFlash=0, mPx=0, mPy=0, mTx=0, mTy=0;
+let MCUR="ov-title", MT=0, mSky=null, mBite=0, mRoar=0, mIntro=1, mFlash=0, mPx=0, mPy=0, mTx=0, mTy=0;
 function menuBite(){ mBite=1; mAtt=.45; ui("crash"); }   // «Kämpfen»: der Gott schlägt zu, das Bild springt in die Weltenwahl
 const mCam={ x:0, y:0, z:1, dim:0 }, mTeil=Array.from({length:90},()=>({ x:Math.random(), y:Math.random(), v:rnd(.04,.12), s:rnd(1,2.8), ph:Math.random()*TAU }));
 const mReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3282,13 +3283,14 @@ const mRand = s => { let a=s; return ()=>{ a=(a*16807)%2147483647; return a/2147
 const mPath=(g,p,close)=>{ g.beginPath(); p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); if(close) g.closePath(); };
 /* Licht für gemalte Bilder (v67), gleiche Idee wie bei den Figuren der 3D-Welt: aus Umriss und Helligkeit entsteht eine Wölbung, die Mond, Glut und Himmel annimmt.
    L: Lichter [x,y,z,r,g,b,Reichweite]; mit Reichweite ist x,y ein Ort im Bild (0 bis 1), sonst eine Richtung. S: Schattenfarbe */
-function beleuchte(cv,L,S,o={}){ const n=o.n||200, w=Math.max(8,Math.round(cv.width>=cv.height?n:n*cv.width/cv.height)), h=Math.max(8,Math.round(cv.height>=cv.width?n:n*cv.height/cv.width)), k=mk(w,h,g=>g.drawImage(cv,0,0,w,h)), D=k.getContext("2d").getImageData(0,0,w,h).data, H0=new Float32Array(w*h);
+function lichtKarten(cv,L,S,o={}){ const n=o.n||200, w=Math.max(8,Math.round(cv.width>=cv.height?n:n*cv.width/cv.height)), h=Math.max(8,Math.round(cv.height>=cv.width?n:n*cv.height/cv.width)), k=mk(w,h,g=>g.drawImage(cv,0,0,w,h)), D=k.getContext("2d").getImageData(0,0,w,h).data, H0=new Float32Array(w*h);
   for(let i=0;i<w*h;i++){ const a=D[i*4+3]/255; H0[i]=a*.7+(D[i*4]+D[i*4+1]+D[i*4+2])/765*a*.9; }
   const blur=(A,q)=>{ let B=A; for(let z=0;z<2;z++) for(const [dx,dy] of [[1,0],[0,1]]){ const C=new Float32Array(w*h); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ let m=0; for(let e=-q;e<=q;e++){ const X=x+e*dx, Y=y+e*dy; if(X>=0&&Y>=0&&X<w&&Y<h) m+=B[Y*w+X]; } C[y*w+x]=m/(2*q+1); } B=C; } return B; }, A=blur(H0,Math.max(2,Math.round(n*.035))), B=blur(H0,1), M=new ImageData(w,h), P=new ImageData(w,h), v=(F,x,y)=>F[Math.min(h-1,Math.max(0,y))*w+Math.min(w-1,Math.max(0,x))];
   for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=(y*w+x)*4, gx=(v(A,x-2,y)-v(A,x+2,y))*2.6+(v(B,x-1,y)-v(B,x+1,y))*1.1, gy=(v(A,x,y-2)-v(A,x,y+2))*2.6+(v(B,x,y-1)-v(B,x,y+1))*1.1, l=Math.hypot(gx,gy,.62); let R=S[0], G=S[1], U=S[2], hr=0, hg=0, hb=0;
     for(const q of L){ let lx=q[0], ly=q[1], lz=q[2], f=1; if(q[6]){ lx-=x/w; ly-=y/h; const d=Math.hypot(lx,ly); f=Math.max(0,1-d/q[6]); f*=f; lx/=q[6]*.5; ly/=q[6]*.5; } const e=Math.hypot(lx,ly,lz), d=Math.max(0,(gx*lx+gy*ly+.62*lz)/l/e), z=d*d*(3-2*d)*f; R+=q[3]*z; G+=q[4]*z; U+=q[5]*z; const g=Math.pow(d,7)*f*(o.glanz??.3); hr+=q[3]*g; hg+=q[4]*g; hb+=q[5]*g; }
     M.data[i]=R*255; M.data[i+1]=G*255; M.data[i+2]=U*255; M.data[i+3]=255; P.data[i]=(hr+Math.max(0,R-1)*.35)*255; P.data[i+1]=(hg+Math.max(0,G-1)*.35)*255; P.data[i+2]=(hb+Math.max(0,U-1)*.35)*255; P.data[i+3]=255; }
-  const g=cv.getContext("2d"), t=mk(cv.width,cv.height,()=>{}), T=t.getContext("2d"), vor=mk(cv.width,cv.height,q=>q.drawImage(cv,0,0)); for(const [I,op] of [[M,"multiply"],[P,"lighter"]]){ k.getContext("2d").putImageData(I,0,0); T.globalCompositeOperation="copy"; T.imageSmoothingQuality="high"; T.drawImage(k,0,0,cv.width,cv.height); T.globalCompositeOperation="destination-in"; T.drawImage(vor,0,0); g.save(); g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.globalCompositeOperation=op; g.drawImage(t,0,0); g.restore(); } return cv; }
+  return [M,P].map(I=>mk(w,h,g=>g.putImageData(I,0,0))); }
+function beleuchte(cv,L,S,o={}){ const K=lichtKarten(cv,L,S,o), g=cv.getContext("2d"), t=mk(cv.width,cv.height,()=>{}), T=t.getContext("2d"), vor=mk(cv.width,cv.height,q=>q.drawImage(cv,0,0)); for(const [k,op] of [[K[0],"multiply"],[K[1],"lighter"]]){ T.globalCompositeOperation="copy"; T.imageSmoothingQuality="high"; T.drawImage(k,0,0,cv.width,cv.height); T.globalCompositeOperation="destination-in"; T.drawImage(vor,0,0); g.save(); g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.globalCompositeOperation=op; g.drawImage(t,0,0); g.restore(); } return cv; }
 const titelGott=()=>selGod&&GODS[selGod]?selGod:meta.lastGod&&GODS[meta.lastGod]?meta.lastGod:"donar";
 function sceneBox(){ // Wo der Gott steht: Hochformat zwischen Schriftzug und Namen, Querformat rechts
   const port=VH>VW*1.05, vis=MCUR==="ov-title"&&!$("ov-title").hidden, nm=vis?document.querySelector(".t-god").getBoundingClientRect():null, lg=vis?document.querySelector(".t-logo").getBoundingClientRect():null;
@@ -3307,11 +3309,12 @@ function wolfSchatten(g,x,y,h,s,c){ g.fillStyle=c; g.beginPath(); [[0,0],[.06,-.
 const NT=(()=>{ const r=mRand(4242), a=new Float32Array(65536); for(let i=0;i<65536;i++) a[i]=r(); return a; })();
 const rausch=(x,y)=>{ const i=Math.floor(x), j=Math.floor(y), u=x-i, v=y-j, a=u*u*(3-2*u), b=v*v*(3-2*v), n=(p,q)=>NT[((q&255)<<8)|(p&255)]; return (n(i,j)*(1-a)+n(i+1,j)*a)*(1-b)+(n(i,j+1)*(1-a)+n(i+1,j+1)*a)*b; };
 const fbm=(x,y,k)=>{ let s=0, a=.5; for(let i=0;i<k;i++){ s+=a*rausch(x,y); x=x*2.03+17.3; y=y*2.03+9.1; a*=.5; } return s; };
-function wolken(g,W,H,cx,cy,D,o){ const w=MOBILE?260:460, h=Math.round(w*H/W), k=mk(w,h,()=>{}), I=new ImageData(w,h), A=new Float32Array(w*h), px=W/w/D;
-  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ let X=x*px-cx/D, Y=y*px-cy/D; if(o.dreh){ const l=Math.hypot(X,Y*1.25), a=o.dreh*Math.log(l+.16), c=Math.cos(a), s=Math.sin(a), q=X*c-Y*1.25*s; Y=X*s+Y*1.25*c; X=q; } X=X*o.z/(o.q||1)+40; Y=Y*o.z+40; const u=fbm(X+5.2,Y+1.3,3), v=fbm(X+8.7,Y+2.8,3); A[y*w+x]=fbm(X+u*1.7,Y+v*1.7,5); }
-  for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=y*w+x, X=x*px-cx/D, Y=y*px-cy/D, l=Math.hypot(X,Y)||1, sx=clamp(x-Math.round(X/l*3),0,w-1), sy=clamp(y-Math.round(Y/l*3),0,h-1), m=A[i], e=clamp((m-A[sy*w+sx])*5.5+.46,0,1), nah=Math.exp(-l*(o.fern||1.05)), t=clamp(e*(.34+nah*1.25)+nah*.32*(1-m),0,1), al=clamp((m-(o.d||.36))*7,0,1)*(o.loch?clamp((l-o.loch)*4.5,0,1):1)*(o.unten?clamp((o.unten-Y)*2.6,0,1):1);
+let WSAM=null; const WFERTIG=new Map(); function wolken(g,W,H,cx,cy,D,o){ if(WSAM){ WSAM.push([W,H,cx,cy,D,o]); return; } const s=[W,H,cx,cy,D,JSON.stringify(o)].join(); let k=WFERTIG.get(s); if(!k){ const R=wolkenR(W,H,cx,cy,D,o); let q; do q=R.next(); while(!q.done); k=q.value; } WFERTIG.delete(s); g.imageSmoothingQuality="high"; g.drawImage(k,0,0,W,H); }
+function* wolkenR(W,H,cx,cy,D,o){ const w=MOBILE?260:460, h=Math.round(w*H/W), k=mk(w,h,()=>{}), I=new ImageData(w,h), A=new Float32Array(w*h), px=W/w/D;   // nach jeder Zeile darf unterbrochen werden
+  for(let y=0;y<h;y++,yield) for(let x=0;x<w;x++){ let X=x*px-cx/D, Y=y*px-cy/D; if(o.dreh){ const l=Math.hypot(X,Y*1.25), a=o.dreh*Math.log(l+.16), c=Math.cos(a), s=Math.sin(a), q=X*c-Y*1.25*s; Y=X*s+Y*1.25*c; X=q; } X=X*o.z/(o.q||1)+40; Y=Y*o.z+40; const u=fbm(X+5.2,Y+1.3,3), v=fbm(X+8.7,Y+2.8,3); A[y*w+x]=fbm(X+u*1.7,Y+v*1.7,5); }
+  for(let y=0;y<h;y++,yield) for(let x=0;x<w;x++){ const i=y*w+x, X=x*px-cx/D, Y=y*px-cy/D, l=Math.hypot(X,Y)||1, sx=clamp(x-Math.round(X/l*3),0,w-1), sy=clamp(y-Math.round(Y/l*3),0,h-1), m=A[i], e=clamp((m-A[sy*w+sx])*5.5+.46,0,1), nah=Math.exp(-l*(o.fern||1.05)), t=clamp(e*(.34+nah*1.25)+nah*.32*(1-m),0,1), al=clamp((m-(o.d||.36))*7,0,1)*(o.loch?clamp((l-o.loch)*4.5,0,1):1)*(o.unten?clamp((o.unten-Y)*2.6,0,1):1);
     const z=Math.floor(t*9)/9*.55+t*.45; for(let c=0;c<3;c++) I.data[i*4+c]=z<.5?lf(o.dunkel[c],o.mitte[c],z*2):lf(o.mitte[c],o.hell[c],z*2-1); I.data[i*4+3]=al*255*(o.a||1); }
-  k.getContext("2d").putImageData(I,0,0); g.imageSmoothingQuality="high"; g.drawImage(k,0,0,W,H); }
+  k.getContext("2d").putImageData(I,0,0); return k; }
 /* ---- Die vier Reiche: W, H = Bildgrösse mit Rand, x, y = Füsse des Gottes, D = Grösse des Gottes ---- */
 const REICH={
   donar:{ rgb:"110,190,255", boden:["#aebfe0","#4a5a84","#161c30"], himmel(g,W,H,x,y,D){ const r=mRand(31), cx=x+D*.03, cy=y-D*.5, R=Math.hypot(W,H)*.62;
@@ -3356,37 +3359,48 @@ const REICH={
       for(let i=0;i<26;i++){ const xx=r()*W, yy=h+H*(.0+r()*.07); g.strokeStyle="#0f190e"; g.lineWidth=2; for(let k=0;k<5;k++){ g.beginPath(); g.moveTo(xx+k*4,yy); g.quadraticCurveTo(xx+k*4+(k-2)*3,yy-D*.04,xx+k*4+(k-2)*8,yy-D*(.05+r()*.05)); g.stroke(); } }
     }, vorn(g,x,y,D,H,r){ for(const [u,s,a] of [[-.5,.052,-.16],[-.43,.034,.1],[-.565,.03,-.3],[.54,.058,.14],[.61,.036,.3],[.47,.028,-.1]]){ schein(g,x+D*u,y-D*s*.8,D*s*3.4,"170,255,80",.35); pilz(g,x+D*u,y+D*.05,D*s,a,"150,214,64"); } } } };
 const vgrRoh=(g,x0,x1,a,b)=>{ const q=g.createLinearGradient(x0,0,x1,0); q.addColorStop(0,b); q.addColorStop(.45,a); q.addColorStop(1,b); return q; };
-function reichBau(id){ // teure Teile einmal zeichnen, danach nur noch verschieben
+function reichBau(id){ const R=reichR(id); let q; do q=R.next(); while(!q.done); return mSky.R[id]; }
+function* reichR(id){ // in kleinen Schritten, damit im Titel nichts stockt
   const M=mSky, B=M.B, R=REICH[id], W=VW*1.12, H=VH*1.08, q=Math.min(DPR,1.5,1900/W,1300/H), x=B.fx+VW*.06, y=B.fy+VH*.04, D=B.D, w=Math.round(W*q), h=Math.round(H*q);
+  WSAM=[]; const L=WSAM; try{ mk(8,8,g=>R.himmel(g,W,H,x,y,D)); } finally{ WSAM=null; } for(const a of L){ yield; WFERTIG.set([...a.slice(0,5),JSON.stringify(a[5])].join(),yield* wolkenR(...a)); } yield 1;
   const hint=mk(w,h,g=>{ g.scale(q,q); R.himmel(g,W,H,x,y,D); const l=g.createRadialGradient(x,y-D*.4,D*.35,x,y-D*.4,Math.max(W,H)*.85); l.addColorStop(0,"rgba(4,4,10,0)"); l.addColorStop(1,"rgba(4,4,10,.72)"); g.fillStyle=l; g.fillRect(0,0,W,H); });
-  const vor=mk(w,h,g=>{ g.scale(q,q); const r=mRand(17), [c0,c1,c2]=R.boden, b=D*.68, e=b*.2, top=[], K=26; for(let i=0;i<=K;i++){ const a=i/K*Math.PI, z=1+(r()-.5)*.07; top.push([x+Math.cos(a)*b*z,y+Math.sin(a)*e*z]); } const hinten=[]; for(let i=1;i<K;i++){ const a=Math.PI+i/K*Math.PI, z=1+(r()-.5)*.05; hinten.push([x+Math.cos(a)*b*z,y+Math.sin(a)*e*z]); }
+  yield 1; const vor=mk(w,h,g=>{ g.scale(q,q); const r=mRand(17), [c0,c1,c2]=R.boden, b=D*.68, e=b*.2, top=[], K=26; for(let i=0;i<=K;i++){ const a=i/K*Math.PI, z=1+(r()-.5)*.07; top.push([x+Math.cos(a)*b*z,y+Math.sin(a)*e*z]); } const hinten=[]; for(let i=1;i<K;i++){ const a=Math.PI+i/K*Math.PI, z=1+(r()-.5)*.05; hinten.push([x+Math.cos(a)*b*z,y+Math.sin(a)*e*z]); }
     // Felswand in Facetten, nach unten breiter und dunkler
     const Z=[top]; for(let k=1;k<6;k++) Z.push(top.map(([px,py],i)=>[x+(px-x)*(1+k*.055+(r()-.5)*.05),py+k*k*D*.022+k*D*.035+(r()-.5)*D*.03])); for(let k=0;k<5;k++) for(let i=0;i<K;i++){ const u=i/K, l=clamp(.62-Math.abs(u-.62)*.9+(r()-.5)*.34-k*.12,0,1), f=[Z[k][i],Z[k][i+1],Z[k+1][i+1],Z[k+1][i]]; g.fillStyle=l>.42?c1:c2; mPath(g,f,true); g.fill(); g.fillStyle=l>.42?`rgba(255,255,255,${(l-.42)*.4})`:`rgba(0,0,0,${(.42-l)*.7})`; g.fill(); g.strokeStyle="rgba(0,0,0,.25)"; g.lineWidth=.8; g.stroke(); }
     g.fillStyle=c1; mPath(g,[...top,...hinten],true); g.fill(); g.save(); g.clip(); const o=g.createRadialGradient(x,y-e*.2,b*.05,x,y,b); o.addColorStop(0,c0); o.addColorStop(.7,c1); o.addColorStop(1,c2); g.globalAlpha=.85; g.fillStyle=o; g.fillRect(x-b,y-e*1.2,b*2,e*2.4); g.globalAlpha=1; for(let i=0;i<30;i++){ const a=r()*TAU, d=Math.sqrt(r()); g.strokeStyle=r()<.5?"rgba(0,0,0,.3)":"rgba(255,255,255,.16)"; g.lineWidth=1+r()*1.4; const px=x+Math.cos(a)*b*d, py=y+Math.sin(a)*e*d; g.beginPath(); g.moveTo(px,py); g.lineTo(px+(r()-.5)*b*.22,py+(r()-.5)*e*.3); g.lineTo(px+(r()-.5)*b*.4,py+(r()-.5)*e*.4); g.stroke(); } g.restore();
     g.strokeStyle=`rgba(${R.rgb},.85)`; g.lineWidth=Math.max(1.4,D*.004); mPath(g,top); g.stroke(); R.vorn(g,x,y,D,H,r); g.globalCompositeOperation="source-atop"; const f=g.createLinearGradient(0,y+D*.02,0,Math.max(y+D*.2,H*.97)); f.addColorStop(0,"rgba(4,4,9,0)"); f.addColorStop(.75,"rgba(4,4,9,.8)"); f.addColorStop(1,"rgba(4,4,9,.94)"); g.fillStyle=f; g.fillRect(0,y,W,H); });
   return M.R[id]={ hint, vor }; }
-function menuBuild(){ mSky={ B:sceneBox(), vis:MCUR==="ov-title", k:VW+"x"+VH+"x"+DPR, R:{} }; mFig={}; mVor=0; }
+function menuBuild(){ mSky={ B:sceneBox(), vis:MCUR==="ov-title", k:VW+"x"+VH+"x"+DPR, R:{} }; }
 const MLI=[[-.55,-.6,.55,.82,.84,.92],[.8,.1,.2,.5,.44,.4]];
-/* Bild des Gottes: ruhig in acht Phasen (Fell, Wolken, Gift und Fliegen bewegen sich), Schlag in zehn Stellungen */
-const MRUH=8, mfKey=(id,a,p)=>id+"_"+heroLv(id)+"_"+(a==null?"r"+p:"s"+a);
-function menuFig(id,a,p){ const k=mfKey(id,a,p); if(mFig[k]) return mFig[k]; const D=mSky.B.D, S=Math.round(Math.min(MOBILE?620:940,D*Math.min(DPR,1.5)*1.12)); return mFig[k]=mk(S,S,g=>{ const z=S/116, mal=h=>{ h.translate(S/2,S*.66); h.scale(z,z); h.lineJoin="round"; heroRig(h,id,heroLv(id),{ p:null, t:p/MRUH*TAU, a:a==null?null:.22+a/9*.75, big:true }); }; mal(g); NOH=true; const f=mk(S,S,mal); NOH=false; g.setTransform(1,0,0,1,0,0); g.drawImage(beleuchte(f,MLI,[.62,.6,.74],{ n:MOBILE?120:170, glanz:.22 }),0,0); }); }   // Leuchten hinten, darüber die beleuchtete Figur
-let mVor=0; function menuVorab(){ if(mN%4) return; const id=titelGott(), J=[]; for(let i=0;i<MRUH;i++) J.push([null,i]); for(let i=0;i<10;i++) J.push([i,0]); for(const [a,p] of J) if(!mFig[mfKey(id,a,p)]){ menuFig(id,a,p); return; }
-  for(const o of ["donar","ulfr","skadi","hel"]) if(!mSky.R[o]){ reichBau(o); return; } else if(!mFig[mfKey(o,null,0)]){ menuFig(o,null,0); return; } }   // eines nach dem anderen, damit im Titel nichts stockt
+/* Der Gott wird in jedem Bild frisch gezeichnet, damit er weich atmet. Nur das Licht (Karten M und P) ist je Stellung vorgerechnet, weil es teuer ist. Karte 0: Ruhe, 1 bis 8: Schlag */
+const MLK=new Map(), MKS=8, mTakt=()=>mReduced?0:MT/3.4*TAU, mStell=u=>u<.55?u/.55*.6:Math.min(.97,.6+(u-.55)/.4*.37), mKey=(id,i)=>id+heroLv(id)+"_"+i;
+function mRig(h,id,a,t,S){ const z=S/116; h.save(); h.translate(S/2,S*.66); h.scale(z,z); h.lineJoin="round"; heroRig(h,id,heroLv(id),{ p:null, t:t||.0001, a, big:true }); h.restore(); }
+function mKarte(id,i){ const k=mKey(id,i); let K=MLK.get(k); if(!K){ if(MLK.size>60) MLK.clear(); NOH=true; const f=mk(232,232,h=>mRig(h,id,i?i/MKS*.97:null,0,232)); NOH=false; K=lichtKarten(f,MLI,[.62,.6,.74],{ n:MOBILE?84:i?100:140, glanz:.22 }); MLK.set(k,K); } return K; }
+let mLein=null; function menuGott(id,a,t,n=0){ const D=mSky.B.D, S=Math.round(Math.min(MOBILE?620:940,D*Math.min(DPR,1.5)*1.12)*mStufe); if(!mLein||mLein.S!==S) mLein={ S, L:[0,1,2,3].map(()=>mk(S,S,()=>{}).getContext("2d")) }; const [F,T,O0,O1]=mLein.L, O=n?O1:O0, i=a==null?0:clamp(Math.round(a/.97*MKS),1,MKS), [M,P]=MLK.get(mKey(id,i))||mKarte(id,0);
+  for(const c of [F,O]){ c.setTransform(1,0,0,1,0,0); c.globalAlpha=1; c.globalCompositeOperation="source-over"; c.clearRect(0,0,S,S); } NOH=true; mRig(F,id,a,t,S); NOH=false; mRig(O,id,a,t,S); O.drawImage(F.canvas,0,0);   // unten mit Leuchten, darüber die beleuchtete Figur
+  for(const [I,op] of [[M,"multiply"],[P,"lighter"]]){ T.globalCompositeOperation="copy"; T.imageSmoothingQuality="high"; T.drawImage(I,0,0,S,S); T.globalCompositeOperation="destination-in"; T.drawImage(F.canvas,0,0); O.globalCompositeOperation=op; O.drawImage(T.canvas,0,0); } O.globalCompositeOperation="source-over"; return O.canvas; }
+/* Vorrat: höchstens rund 5 ms je Bild, bis Schlag und alle vier Reiche bereit sind */
+let mBau=null; function menuVorab(){ if(mAtt<1.6&&mIntro>=1||mWe>0) return; const id=titelGott(), t0=performance.now();
+  if(mBau&&mBau.sky===mSky){ do{ const q=mBau.R.next(); if(q.done){ mBau=null; return; } if(q.value) return; } while(performance.now()-t0<5); return; }
+  if(mN%3) return; for(let i=0;i<=MKS;i++) if(!MLK.has(mKey(id,i))){ mKarte(id,i); return; }
+  for(const o of ["donar","ulfr","skadi","hel"]) if(!mSky.R[o]){ mBau={ sky:mSky, R:reichR(o) }; return; } else if(!MLK.has(mKey(o,0))){ mKarte(o,0); return; } }
 const MCAMS={ "ov-title":[0,0,1,0], "ov-koop":[0,.03,1.06,.5], "ov-board":[0,.03,1.06,.5], "ov-worlds":[0,.02,1.5,.6], "ov-heroes":[0,.05,1.2,.62], "ov-shop":[.02,.02,1.15,.72], "ov-lobby":[0,.05,1.2,.62] };
-let mQ=1, mBuf=null, mAcc=0, mN=0, mSlow=0, mLite=false, mDirty=30, mCurLast="", mGott="", mAlt=null, mWe=0, mAtt=9, mNaechst=3.5, mTreffer=false, mBolt=null;
+let mQ=1, mBuf=null, mAcc=0, mN=0, mStufe=1, mZt=[], mPruef=null, mDirty=30, mCurLast="", mGott="", mAlt=null, mWe=0, mAtt=9, mNaechst=3.5, mTreffer=false, mBolt=null;
 const mPt=[]; function mSpark(x,y,n,g,v,s,l=.7,up=0){ for(let i=0;i<n&&mPt.length<200;i++){ const a=Math.random()*TAU, q=v*(.3+Math.random()*.9); mPt.push({ x, y, vx:Math.cos(a)*q, vy:Math.sin(a)*q-up, l, m:l, s:s*(.5+Math.random()), g }); } }
 function forkPts(x0,y0,x1,y1,j){ const p=[[x0,y0]]; for(let i=1;i<9;i++) p.push([x0+(x1-x0)*i/9+rnd(-j,j),y0+(y1-y0)*i/9+rnd(-j,j)*.4]); p.push([x1,y1]); return p; }
 function mBlitz(x,y,j,x0=x+rnd(-VW*.12,VW*.12)){ const p=forkPts(x0,-VH*.1,x,y,j), b=[]; for(let i=0;i<3;i++){ const q=p[2+i*2]; b.push(forkPts(q[0],q[1],q[0]+rnd(-VW*.12,VW*.12),q[1]+VH*rnd(.08,.2),j*.6)); } mBolt={ p, b, t:.34 }; }
+/* Zu langsam: Auflösung senken statt Bilder auslassen. Bringt es nichts (z. B. Bildschirm mit 30 Hz), kommt die Schärfe zurück */
+function menuTempo(dt){ if(MT<1.5||mIntro<1||mBau||mStufe<.5) return; mZt.push(dt); if(mZt.length<50) return; const m=mZt.sort((a,b)=>a-b)[25]; mZt=[]; if(mPruef){ const p=mPruef; mPruef=null; if(m>p.m*.9){ mStufe=p.s; mPruef=0; return; } } if(mPruef!==0&&m>.021&&mStufe>.55){ mPruef={ m, s:mStufe }; mStufe=mStufe>.8?.75:.55; } }
 function renderMenu(dt){ // teure Szene in einen Zwischenspeicher, darüber nur Funken, Regen oder Schnee
   MT+=dt; const c0=ctx, key=VW+"x"+VH+"x"+DPR; if(!mSky||mSky.k!==key||!mSky.vis&&MCUR==="ov-title") menuBuild(); const B=mSky.B, C=MCAMS[MCUR]||[0,.05,1.15,.75], e=1-Math.pow(.0015,dt), id=titelGott();
   mCam.x+=(C[0]*VW-mCam.x)*e; mCam.y+=(C[1]*VH-mCam.y)*e; mCam.z+=(C[2]-mCam.z)*e; mCam.dim+=(C[3]-mCam.dim)*e; mPx+=((MOBILE?Math.sin(MT*.35)*.6:mTx)-mPx)*Math.min(1,dt*3); mPy+=((MOBILE?Math.cos(MT*.27)*.4:mTy)-mPy)*Math.min(1,dt*3);
-  mSlow+=((dt>.024?1:0)-mSlow)*Math.min(1,dt*.9); if(mSlow>.6&&MT>2) mLite=true;   // schwaches Gerät: Szene seltener neu zeichnen
+  menuTempo(dt);
   if(MCUR!==mCurLast){ mCurLast=MCUR; mDirty=2; } mDirty-=dt; mAcc=Math.min(.1,mAcc+dt); mN++;
-  mQ=Math.min(1,(mLite?1:1.6)/DPR); const bw=Math.round(cv.width*mQ), bh=Math.round(cv.height*mQ); if(!mBuf||mBuf.width!==bw||mBuf.height!==bh){ mBuf=mk(bw,bh,()=>{}); mDirty=Math.max(mDirty,.3); mAlt=null; }
-  if(mGott!==id){ if(mGott&&!mReduced){ mAlt=mk(bw,bh,g=>g.drawImage(mBuf,0,0)); mWe=1; mAtt=-.12; mNaechst=5; for(const k in mFig) if(!k.startsWith(id+"_")&&!k.endsWith("_r0")) delete mFig[k]; } mGott=id; mDirty=Math.max(mDirty,1.5); }   // Gott gewechselt: das neue Reich bricht kreisförmig herein
+  mQ=Math.min(1,1.6/DPR)*mStufe; const bw=Math.round(cv.width*mQ), bh=Math.round(cv.height*mQ); if(!mBuf||mBuf.width!==bw||mBuf.height!==bh){ mBuf=mk(bw,bh,()=>{}); mDirty=Math.max(mDirty,.3); mAlt=null; }
+  if(mGott!==id){ if(mGott&&!mReduced){ mAlt=mk(bw,bh,g=>g.drawImage(mBuf,0,0)); mWe=1; mAtt=-.12; mNaechst=5; } mGott=id; mDirty=Math.max(mDirty,1.5); }   // Gott gewechselt: das neue Reich bricht kreisförmig herein
   const move=mDirty>0||mRoar>0||mBite>0||mIntro<1||mAtt<1.4||mWe>0;
-  if(move? (!mLite||mN%2===0) : (MCUR==="ov-title"&&!mReduced&&(!mLite||mN%3===0))) { menuScene(mBuf.getContext("2d"),mAcc,B,id); mAcc=0; }
-  if(MCUR==="ov-title"&&mIntro>=1&&!mReduced) menuVorab();
+  if(move||MCUR==="ov-title"&&!mReduced){ menuScene(mBuf.getContext("2d"),mAcc,B,id); mAcc=0; }   // immer jedes Bild: ausgelassene Bilder sieht man als Ruckeln
+  if(MCUR==="ov-title"&&!mReduced) menuVorab();
   c0.setTransform(1,0,0,1,0,0); if(mWe>0&&mAlt){ mWe=Math.max(0,mWe-dt*1.7); const u=1-mWe, r=Math.hypot(cv.width,cv.height)*u*u*(1.1-.1*u), x=B.fx*DPR, y=(B.fy-B.D*.4)*DPR; c0.drawImage(mAlt,0,0,cv.width,cv.height); c0.save(); c0.beginPath(); c0.arc(x,y,r,0,TAU); c0.clip(); c0.drawImage(mBuf,0,0,cv.width,cv.height); c0.restore(); c0.globalCompositeOperation="lighter"; for(const [w,a] of [[46,.16],[20,.35],[5,.95]]){ c0.strokeStyle=`rgba(${REICH[id].rgb},${a*Math.min(1,mWe*3)})`; c0.lineWidth=w*DPR; c0.beginPath(); c0.arc(x,y,r,0,TAU); c0.stroke(); } c0.globalCompositeOperation="source-over"; if(!mWe) mAlt=null; } else c0.drawImage(mBuf,0,0,cv.width,cv.height);
   c0.setTransform(DPR,0,0,DPR,0,0); menuFront(c0,dt,B); }
 const eO=u=>1-Math.pow(1-clamp(u,0,1),3);
@@ -3417,7 +3431,7 @@ function menuScene(c,dt,B,id){
   if(mAtt>.62&&mAtt<1.62&&id==="skadi") mWirkung(c,id,B,mAtt-.62);
   // Der Gott
   const atem=Math.sin(MT*1.7)*.007, an=mAtt>=0&&mAtt<1, put=(im,al)=>{ c.globalAlpha=al; c.drawImage(im,-D/2*1.115,-D*.854*1.115,D*1.115,D*1.115); }; c.save(); c.translate(B.fx,B.fy); c.scale(1-atem*.5,1+atem);
-  if(an) put(menuFig(id,Math.min(9,Math.floor(mAtt*10)),0),1); else { const f=(mReduced?0:MT/3.4*MRUH)%MRUH, i=Math.floor(f), A=mFig[mfKey(id,null,i)], N=mFig[mfKey(id,null,(i+1)%MRUH)]; if(A&&N){ put(A,1); if(f-i>.02) put(N,f-i); } else put(menuFig(id,null,0),1); } c.globalAlpha=1; c.restore();
+  const ta=mTakt(), zu=clamp((mAtt-1)/.3,0,1); if(an||zu<1&&mAtt>=1) put(menuGott(id,mStell(mAtt),ta),Math.min(1,2-zu*2)); if(!an) put(menuGott(id,null,ta,1),mAtt>=1?Math.min(1,zu*2):1); c.globalAlpha=1; c.restore();
   if(mAtt>.62&&mAtt<1.62&&id!=="skadi") mWirkung(c,id,B,mAtt-.62);
   c.globalCompositeOperation="lighter"; for(let i=mPt.length-1;i>=0;i--){ const p=mPt[i]; p.l-=dt; if(p.l<=0){ mPt[i]=mPt[mPt.length-1]; mPt.pop(); continue; } p.x+=p.vx*dt; p.y+=p.vy*dt; p.vx*=.97; p.vy=p.vy*.97+D*1.1*dt; const s=p.s*(.4+p.l/p.m*.6); c.globalAlpha=p.l/p.m; c.drawImage(p.g,p.x-s,p.y-s,s*2,s*2); } c.globalAlpha=1; c.globalCompositeOperation="source-over"; c.restore(); } c.restore();
   // Ruhige dunkle Flächen, auf denen Schrift steht
@@ -3460,7 +3474,7 @@ function mwLage(P){ const R=el=>{ const q=el&&el.getBoundingClientRect(); return
   return null; }
 function mwBild(dt){ const P=MWS[MCUR]; if(!P||document.hidden||!MW.id&&MCUR==="ov-worlds"&&mBite>.45){ MW.id=""; return false; } if(!d3Start()) return false;
   MT+=dt; if(MW.id!==MCUR){ MW.id=MCUR; MW.t=0; MW.al=1; } const want=wid(selWorld); if(decorWorld!==want){ if(MW.al<1&&!MW.neu){ MW.neu=true; MW.al=1; } else { genDecor(want); MW.neu=false; } }
-  mSlow+=((dt>.03?1:0)-mSlow)*Math.min(1,dt*.7); if(mSlow>.7&&MT>4) mLite=true; MW.t+=dt; if(mSlow>.9&&MW.t>4&&D3.stufe>1&&D3Q!=="1"){ D3.d.setStufe(--D3.stufe); MW.t=1; }   // langsame Grafik: einfacheres Licht
+  mSlow+=((dt>.03?1:0)-mSlow)*Math.min(1,dt*.7); if(mSlow>.7&&MW.t>2&&KN.k>.7&&D3Q!=="1") KN.k=.7; MW.t+=dt; if(mSlow>.9&&MW.t>4&&D3.stufe>1&&D3Q!=="1"){ D3.d.setStufe(--D3.stufe); MW.t=1; }   // langsame Grafik: einfacheres Licht
   MW.dk+=(P.dk+(decorWorld==="eis"?.24:0)-MW.dk)*Math.min(1,dt*6); MW.al=Math.max(0,MW.al-Math.min(dt,.12)*3.2);
   mPx+=((MOBILE?Math.sin(MT*.35)*.6:mTx)-mPx)*Math.min(1,dt*3); mPy+=((MOBILE?Math.cos(MT*.27)*.4:mTy)-mPy)*Math.min(1,dt*3);
   const L=mwLage(P), g=430; MW.fig.length=0; MW.bei.length=0; let Z=(P.z||1)*Math.max(VW,VH)/1000;
@@ -3469,7 +3483,7 @@ function mwBild(dt){ const P=MWS[MCUR]; if(!P||document.hidden||!MW.id&&MCUR==="
     else MW.bei.push({ k:"bowl", x:-g*(P.schmiede?.5:.42), y:-g*.3, s:2 },{ k:"bowl", x:g*(P.schmiede?.5:.42), y:-g*.3, s:2 });
     MW.x=(VW/2-L[0])/Z+mPx*7; MW.y=(VH/2-L[1])/Z/TY+mPy*6; }
   else { const r=WORLD*.42, a=MT*.012+1; MW.x=Math.cos(a)*r+mPx*16; MW.y=Math.sin(a*1.3)*r+mPy*14; }
-  const ox=camX, oy=camY; camX=MW.x; camY=MW.y; let ok=true; if(!mLite||MW.t<.8||MW.n++%2===0) ok=d3Bild(dt,Z,0,0); camX=ox; camY=oy; if(!ok) return false;
+  const ox=camX, oy=camY; camX=MW.x; camY=MW.y; let ok=true; ok=d3Bild(dt,Z,0,0); camX=ox; camY=oy; if(!ok) return false;
   const c=ctx; c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(DPR,0,0,DPR,0,0); mwSchleier(c,P); menuFront(c,dt,mSky?mSky.B:sceneBox()); return true; }
 let mwSl=null; function mwSchleier(c,P){ const k=VW+"x"+VH; if(!mwSl||mwSl.k!==k){ const o=c.createLinearGradient(0,0,0,VH); o.addColorStop(0,"rgba(7,6,10,.86)"); o.addColorStop(.17,"rgba(7,6,10,.3)"); o.addColorStop(.4,"rgba(7,6,10,0)"); o.addColorStop(.85,"rgba(7,6,10,0)"); o.addColorStop(1,"rgba(7,6,10,.35)"); const m=Math.hypot(VW,VH)/2, r=c.createRadialGradient(VW/2,VH/2,m*.5,VW/2,VH/2,m); r.addColorStop(0,"rgba(7,6,10,0)"); r.addColorStop(1,"rgba(7,6,10,.55)"); const h=VW>VH?c.createLinearGradient(VW*.42,0,VW*.56,0):c.createLinearGradient(0,VH*.48,0,VH*.6); h.addColorStop(0,"rgba(9,7,12,0)"); h.addColorStop(1,"rgba(9,7,12,.8)"); mwSl={ k, o, r, h }; }
   c.fillStyle=mwSl.o; c.fillRect(0,0,VW,VH); c.fillStyle=mwSl.r; c.fillRect(0,0,VW,VH); if(P.held){ c.fillStyle=mwSl.h; c.fillRect(0,0,VW,VH); } if(P.zieh){ c.fillStyle="rgba(7,6,10,.22)"; c.fillRect(0,0,VW,VH); } if(MW.al>0){ c.fillStyle=`rgba(7,6,10,${Math.min(1,MW.al*1.1)})`; c.fillRect(0,0,VW,VH); } }
@@ -3541,7 +3555,7 @@ function renderWorlds(){
 }
 function openWorlds(){ renderWorlds(); only("ov-worlds"); }
 function openHeroes(){ if(!NET.guest && !worldOpen(selWorld)) selWorld="mittgard"; koopStep=0; blockGod=null; renderGods(); $("heroes-title").textContent = WORLDS[selWorld].name + (koop?", Koop":""); heroSub(); only("ov-heroes"); }
-let koop=false, koopNet=false, koopStep=0, koopGod1=null, blockGod=null;   // Koop-Menü: erst Spieler 1, dann Spieler 2 wählt
+let koop=false, koopNet=false, koopBots=false, koopStep=0, koopGod1=null, blockGod=null;   // Koop-Menü: erst Spieler 1, dann Spieler 2 wählt
 function heroSub(){ const touch=!$("keys-touch").hidden;
   if(!koop){ $("heroes-sub").textContent="Wähle deinen Gott"; $("btn-start").textContent="Kampf starten"; return; }
   $("heroes-sub").textContent = koopStep===0 ? `Spieler 1 (${touch?"linke Bildhälfte":"W A S D"}): wähle deinen Gott` : `Spieler 2 (${touch?"rechte Bildhälfte":"Pfeiltasten"}): wähle deinen Gott. Spieler 1 spielt ${GODS[koopGod1].name}`;
@@ -3551,10 +3565,11 @@ function pickStart(id){ if(id===blockGod) return;
 $("btn-solo").addEventListener("click", ()=>{ audioInit(); menuBite(); koop=false; koopNet=false; openWorlds(); });
 $("btn-koop").addEventListener("click", ()=>{ audioInit(); only("ov-koop"); });
 $("btn-koop-local").addEventListener("click", ()=>{ koop=true; koopNet=false; openWorlds(); });
-$("btn-koop-net").addEventListener("click", ()=>{ koop=true; koopNet=true; openWorlds(); });
+$("btn-koop-net").addEventListener("click", ()=>{ koop=true; koopNet=true; koopBots=false; openWorlds(); });
+$("btn-koop-bots").addEventListener("click", ()=>{ koop=true; koopNet=true; koopBots=true; openWorlds(); });
 $("btn-koop-back").addEventListener("click", toTitle);
 $("btn-worldsback").addEventListener("click", toTitle);
-$("worlds").addEventListener("click", e=>{ const b=e.target.closest("[data-world]"); if(!b||b.disabled) return; selWorld=b.dataset.world; meta.lastWorld=selWorld; saveMeta(); if(koopNet){ audioInit(); netHost(); } else openHeroes(); });
+$("worlds").addEventListener("click", e=>{ const b=e.target.closest("[data-world]"); if(!b||b.disabled) return; selWorld=b.dataset.world; meta.lastWorld=selWorld; saveMeta(); if(koopNet){ audioInit(); netHost(koopBots); } else openHeroes(); });
 $("gods").addEventListener("click", e=>{ const b=e.target.closest("[data-god]"); if(!b||b.disabled) return; const id=b.dataset.god;
   godPick(id); });
 function shop3Txt(){ const b=$("btn-shop3"); b.disabled=!selGod; b.firstChild.textContent = "Stärken "; }
@@ -3628,7 +3643,7 @@ $("btn-run-box").addEventListener("click", ()=>{ resumeRun(runRead()); });
 addEventListener("pagehide", saveRun);
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden) saveRun(); });
 let lastGod="donar", lastGod2=null;
-function pause(by){ if(NET.guest){ if(state==="play" && NET.conn) NET.conn.send({t:"pause"}); return; } if(state!=="play") return; state="pause"; NET.by=by|0; renderSlots(); const net=NET.host&&NET.inRound; $("pause-by").textContent=net?`${by?pName(by)+" hat":"Du hast"} pausiert. Das Spiel ist für alle angehalten.`:""; $("btn-take2").hidden=!runSoloOk(); show("ov-pause"); if(net) sendSlow(); saveRun(); }
+function pause(by){ if(NET.guest){ if(state==="play" && NET.conn) NET.conn.send({t:"pause"}); return; } if(state!=="play") return; state="pause"; NET.by=by|0; renderSlots(); const net=NET.host&&NET.inRound&&fernda(); $("pause-by").textContent=net?`${by?pName(by)+" hat":"Du hast"} pausiert. Das Spiel ist für alle angehalten.`:""; $("btn-take2").hidden=!runSoloOk(); show("ov-pause"); if(net) sendSlow(); saveRun(); }
 function resume(by){ if(NET.guest){ NET.conn&&NET.conn.send({t:"resume"}); return; } if(state!=="pause") return; hide("ov-pause"); hide("ov-take"); state="play"; lastT=performance.now(); if(NET.host&&NET.inRound){ sendSlow(); if(by) feed(`${pName(by)} macht weiter`,by); } }
 $("pausebtn").addEventListener("click", ()=>pause()); $("btn-resume").addEventListener("click", ()=>resume());
 $("btn-quit").addEventListener("click", ()=>{ if(state!=="pause") return; hide("ov-pause"); state="play"; gameOver(); });
@@ -3681,14 +3696,14 @@ function heroInfo(){ const id=selGod, g=GODS[id], el=$("hero-info"); if(!g){ el.
   el.style.setProperty("--c",gcol(id)); el.innerHTML=`<h3>${g.name}</h3><div class="ti">${g.title}, ${l?`Heldengrad ${l} (${lookName(id,l)})`:"noch sterblich"}</div><p>${g.desc}</p><div class="hst">${HSTAT.map(([k,n,m])=>`<span>${n} <b>${k==="dmg"?Math.round(g.dmg*100)+" %":g[k]}</b><i style="--w:${Math.round(clamp(g[k]/m,0,1)*100)}%"></i></span>`).join("")}</div><div class="pv">${g.passive}</div>`; }
 $("btn-hero-prev").addEventListener("click", ()=>godStep(-1)); $("btn-hero-next").addEventListener("click", ()=>godStep(1));
 { const el=$("hero-stage"); let sx=null; el.addEventListener("pointerdown", e=>{ sx=e.clientX; }); addEventListener("pointerup", e=>{ if(sx==null) return; const d=e.clientX-sx; sx=null; if(Math.abs(d)>36) godStep(d<0?1:-1); else hsT=0; }); addEventListener("pointercancel", ()=>{ sx=null; }); }
-function fitCv(cv){ const q=Math.min(devicePixelRatio||1,mLite?1.25:2), w=cv.clientWidth, h=cv.clientHeight, W=Math.round(w*q), H=Math.round(h*q); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const g=cv.getContext("2d"); g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
+function fitCv(cv){ const q=Math.min(devicePixelRatio||1,mSlow>.7?1.25:2), w=cv.clientWidth, h=cv.clientHeight, W=Math.round(w*q), H=Math.round(h*q); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const g=cv.getContext("2d"); g.setTransform(q,0,0,q,0,0); g.clearRect(0,0,w,h); return [g,w,h]; }
 function heroBig(g,id,x,y,z,t){ // Figur mit Atem und Schlag: x,y = Füsse, z = Massstab
   const k=t/.75, a=k<1? .22+k*.74 : null, st=heroLv(id), b=Math.sin(MT*1.9)*.012; g.save(); g.translate(x,y);
   if(a!=null){ g.scale(z*(1-b*.4),z*(1+b)); g.translate(0,-22.5); g.lineJoin="round"; heroRig(g,id,st,{ p:null, a, big:true }); }
   else { const q=g.getTransform().a, S=Math.ceil(z*104*q), k=id+"_"+st+"_"+S; if(hbKey!==k){ hbKey=k; hbImg=mk(S,S,h=>{ const s=S/104; h.scale(s,s); h.translate(52,68); h.lineJoin="round"; heroRig(h,id,st,{ p:null, a:null, big:true }); }); } g.scale(1-b*.4,1+b); g.drawImage(hbImg,-52*z,-90.5*z,104*z,104*z); }   // ruhig stehend: fertiges Bild
   g.restore(); }
-let hbKey="", hbImg=null, hrKey="", hrImg=null, stN=0, stAcc=0;
-function menuStages(dt){ stAcc+=dt; if(mLite&&++stN%2) return; dt=stAcc; stAcc=0; if(MCUR==="ov-heroes") heroStageDraw(dt); else if(MCUR==="ov-shop") forgeDraw(dt); }
+let hbKey="", hbImg=null, hrKey="", hrImg=null;
+function menuStages(dt){ if(MCUR==="ov-heroes") heroStageDraw(dt); else if(MCUR==="ov-shop") forgeDraw(dt); }
 function heroStageDraw(dt){ const [g,w,h]=fitCv($("hero-stage")), id=selGod||"donar"; if(!w||!h) return; if(hsId!==id){ hsId=id; hsT=0; } hsT+=dt; if(D3.an) return; const c=gcol(id), z=Math.min(w/98,h/78), x=w/2-z*4, y=Math.min(h*.94,h*.5+z*36), inn=1-Math.pow(1-clamp(hsT/.3,0,1),3), glow=GLOW[GODC[id].glow];
   g.globalCompositeOperation="lighter"; g.globalAlpha=.55; g.drawImage(glow,x-z*52,y-z*66,z*104,z*92); g.globalAlpha=1; g.globalCompositeOperation="source-over";
   { const q=g.getTransform().a, S=Math.ceil(z*82*q), k=id+S; if(hrKey!==k){ hrKey=k; hrImg=mk(S,S,h=>{ h.scale(S/82,S/82); h.translate(41,41); h.strokeStyle=h.fillStyle=c; h.lineWidth=.4; for(const r of [32,39]){ h.beginPath(); h.arc(0,0,r,0,TAU); h.stroke(); } h.font="5.4px 'Noto Sans Runic','Segoe UI Historic',serif"; h.textAlign="center"; h.textBaseline="middle"; for(const r of "ᚷᛟᛏᛏᛖᚱᚹᚨᚲᚺᛏ"+HRUNE[id]+HRUNE[id]+HRUNE[id]){ h.rotate(TAU/14); h.fillText(r,0,-35.5); } }); }
@@ -3997,7 +4012,7 @@ async function initShared(){
      der verlorene Pakete überspringt, statt alles aufzuhalten. Der Gast zeigt es leicht verzögert und fliessend an.
    - Einmaliges (Effekte, Beute, Meldungen, Karten, Abstimmungen) kommt über den sicheren Kanal.
    Verbindung: PeerJS (WebRTC, Gerät zu Gerät). Mit ?netz=lokal läuft es über BroadcastChannel (Tests). */
-const NET = { on:false, host:false, guest:false, me:0, conn:null, peer:null, code:"", world:null, slots:[], rs:[], names:[], round:0, inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, buf:[], seen:0, lob_t:0 };
+const NET = { on:false, host:false, guest:false, bots:false, me:0, conn:null, peer:null, code:"", world:null, slots:[], rs:[], names:[], round:0, inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, buf:[], seen:0, lob_t:0 };
 const PEER_JS = "https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js";
 const URLP = new URLSearchParams(location.search), NET_LOCAL = URLP.get("netz")==="lokal";
 const GLOWN = new Map(Object.entries(GLOW).map(([k,v])=>[v,k]));
@@ -4028,7 +4043,7 @@ const nTo=(s,o)=>{ if(s&&s.w) s.w.send(o); }, nAll=o=>{ for(const s of NET.slots
 function showWait(title, msg, resumable){ $("wait-title").textContent=title; $("wait-msg").textContent=msg; $("btn-wait-resume").hidden=!resumable; show("ov-wait"); }
 function netReset(){ if(NET.host) for(const s of NET.slots) if(s.w){ s.w.onClose=null; s.w.send({t:"end"}); s.w.close(); } if(NET.conn){ NET.conn.onClose=null; NET.conn.close(); }
   try{ NET.hub&&NET.hub.close(); }catch(e){} { const p=NET.peer; if(p) setTimeout(()=>{ try{ p.destroy(); }catch(e){} }, NET.host?400:0); }
-  Object.assign(NET,{ on:false, host:false, guest:false, me:0, conn:null, peer:null, hub:null, slots:[], rs:[], names:[], inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], buf:[], far:null }); liveClose(); $("btn-again").disabled=false; $("btn-again").textContent="Nochmals"; $("btn-tolobby").hidden=true; $("btn-menu").textContent="Heldenauswahl"; $("feed").innerHTML="";
+  Object.assign(NET,{ on:false, host:false, guest:false, bots:false, me:0, conn:null, peer:null, hub:null, slots:[], rs:[], names:[], inRound:false, lob:null, live:[null,null,null], q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], buf:[], far:null }); liveClose(); $("btn-again").disabled=false; $("btn-again").textContent="Nochmals"; $("btn-tolobby").hidden=true; $("btn-menu").textContent="Heldenauswahl"; $("feed").innerHTML="";
   if(URLP.get("koop")) try{ history.replaceState(null,"",location.pathname+(NET_LOCAL?"?netz=lokal":"")); }catch(e){} }
 function lobbyNote(title, msg){ only("ov-lobby"); $("btn-reload").hidden=true; $("lobby-title").textContent=title; $("lobby-msg").textContent=msg; $("lobby-main").hidden=true; $("btn-lobby-start").hidden=true; $("btn-lobby-ready").hidden=true; $("btn-lobby-shop").hidden=true; $("btn-lobby-leave").textContent="Abbrechen"; }
 function netFail(msg){ netReset(); G=null; state="title"; $("hud").hidden=true; $("bossbar").hidden=true; setMusic("title"); lobbyNote("Online-Koop", msg); $("btn-lobby-leave").textContent="Hauptmenü"; }
@@ -4044,35 +4059,41 @@ function netLeave(){ netReset(); koop=false; koopNet=false; toTitle(); }
 const cleanGuest = m => { const up={}; for(const k in META) up[k]=clamp(Math.floor(Number(m&&m.up&&m.up[k])||0),0,META[k].max+(META[k].ext||0)); return { god:m.god, up, heroLv:cleanHeroes(m&&m.heroLv) }; };
 
 /* ---- Lobby ---- */
-function godFree(id, k){ return !NET.slots.some(s=>s.k!==k && s.god===id); }
+function godFree(id, k){ return !NET.slots.some(s=>s.k!==k && !s.bot && s.god===id); }   // Bots machen Platz
+const menschen=()=>NET.slots.filter(s=>!s.bot), fernda=()=>NET.rs.some(s=>s.w);
+function botOrdnen(){ const da=new Set(menschen().map(s=>s.god)); for(const s of NET.slots) if(s.bot){ if(!s.god||da.has(s.god)) s.god=Object.keys(GODS).find(g=>!da.has(g)&&!NET.slots.some(x=>x!==s&&x.god===g)); da.add(s.god); s.name=GODS[s.god].name+" (Bot)"; s.ready=true; const h=NET.slots[0]; s.up=h.up; s.heroLv={ [s.god]:(h.heroLv&&h.heroLv[h.god])|0 }; } }   // Bots sind gleich stark ausgebaut wie der Gastgeber
+function botWeg(){ while(NET.slots.length>MAXP_NET){ const i=NET.slots.map(s=>!!s.bot).lastIndexOf(true); if(i<0) break; NET.slots.splice(i,1); } reSlot(); }   // für einen Menschen macht ein Bot Platz
+function botDazu(){ if(!NET.host||NET.inRound||NET.slots.length>=MAXP_NET) return; NET.slots.push({ k:NET.slots.length, bot:true, god:null, ready:true }); lobSend(); }
+function botNeu(k,weg){ const s=NET.slots[k]; if(!s||!s.bot||NET.inRound) return; if(weg){ NET.slots.splice(k,1); reSlot(); } else { const I=Object.keys(GODS), i=I.indexOf(s.god); for(let j=1;j<I.length;j++){ const g=I[(i+j)%I.length]; if(!NET.slots.some(x=>x!==s&&x.god===g)){ s.god=g; break; } } } lobSend(); }
 function lobView(){ if(NET.guest) return NET.lob; return { me:0, world:NET.world, run:NET.inRound, slots:NET.slots.map(slotView) }; }
-const slotView = s => ({ k:s.k, name:s.name, god:s.god, ready:s.k===0||s.ready, ping:s.ping==null?null:Math.round(s.ping), via:s.via||"", hl:(s.heroLv&&s.god?s.heroLv[s.god]:0)|0, lost:!!s.lost, on:!!s.playing });
-function lobSend(){ if(!NET.host) return; const slots=NET.slots.map(slotView); for(const s of NET.slots) nTo(s,{ t:"lob", v:GAME_VERSION, me:s.k, world:NET.world, run:NET.inRound&&!s.playing, slots }); lobbyRender(); }
+const slotView = s => ({ k:s.k, name:s.name, god:s.god, ready:s.k===0||s.ready, ping:s.ping==null?null:Math.round(s.ping), via:s.via||"", hl:(s.heroLv&&s.god?s.heroLv[s.god]:0)|0, lost:!!s.lost, on:!!s.playing, bot:!!s.bot });
+function lobSend(){ if(!NET.host) return; botOrdnen(); const slots=NET.slots.map(slotView); for(const s of NET.slots) nTo(s,{ t:"lob", v:GAME_VERSION, me:s.k, world:NET.world, run:NET.inRound&&!s.playing, slots }); lobbyRender(); }
 const slotName = s => s.name || "Spieler "+(s.k+1);
 function lobbyRender(){ const V=lobView(); if(!V || $("ov-lobby").hidden || !NET.on) return;
-  const mine=V.slots.find(s=>s.k===V.me)||{}, others=V.slots.filter(s=>s.k!==0), n=V.slots.length, all=others.every(s=>s.ready&&!s.lost), wait=others.filter(s=>!s.ready);
+  const mine=V.slots.find(s=>s.k===V.me)||{}, others=V.slots.filter(s=>s.k!==0), n=Math.min(MAXP_NET,V.slots.length), nurB=others.length>0&&others.every(s=>s.bot), all=others.every(s=>s.ready&&!s.lost), wait=others.filter(s=>!s.ready);
   $("lobby-main").hidden=false; $("lobby-title").textContent="Lobby"; $("btn-lobby-leave").textContent="Verlassen"; $("btn-lobby-shop").hidden=!mine.god; $("lobby-linkrow").hidden=!NET.linkOk&&NET.host;
   $("lobby-link").value=netLink(NET.code); $("btn-lobby-share").hidden=!navigator.share;
-  $("lobby-msg").textContent = V.run ? "Eine Runde läuft gerade. Du bist bei der nächsten dabei." : NET.host ? (n<2? "Schick den Link deinen Mitspielern. Sie erscheinen hier, sobald sie ihn öffnen." : all? "Alle sind bereit." : `Noch nicht bereit: ${wait.map(slotName).join(", ")}`) : mine.ready? "Du bist bereit. Der Gastgeber startet die Runde." : "Wähle deinen Gott und tippe auf «Bereit».";
+  $("lobby-msg").textContent = V.run ? "Eine Runde läuft gerade. Du bist bei der nächsten dabei." : NET.host ? (NET.bots? (nurB?"Bots kämpfen neben dir, weichen aus und beleben dich wieder. Sie sind gleich stark ausgebaut wie du.":"Hol dir mindestens einen Bot dazu.") : n<2? "Schick den Link deinen Mitspielern. Sie erscheinen hier, sobald sie ihn öffnen." : nurB? "Du kannst mit Bots starten oder noch auf Mitspieler warten." : all? "Alle sind bereit." : `Noch nicht bereit: ${wait.map(slotName).join(", ")}`) : mine.ready? "Du bist bereit. Der Gastgeber startet die Runde." : "Wähle deinen Gott und tippe auf «Bereit».";
   $("lobby-world").textContent=`${WORLDS[V.world].name}, ${n} von ${MAXP_NET} Spielern. ${n<2?"Mit mehr Spielern kommen mehr und stärkere Gegner.":`Gegner: ${Math.round((COOP[n].cap-1)*100)} % mehr, mit ${Math.round((COOP[n].hp-1)*100)} % mehr Leben.`}`;
   const sig=JSON.stringify([V.slots.map(s=>({...s,ping:0})),V.me,V.run]); 
   if(sig!==NET.lobSig){ NET.lobSig=sig;
-    $("lobby-slots").innerHTML=Array.from({length:MAXP_NET},(_,k)=>{ const s=V.slots.find(x=>x.k===k); if(!s) return `<div class="lslot empty"><div class="lwait">ᛟ</div><div><h4>Freier Platz</h4><p>wartet auf einen Spieler …</p></div></div>`;
-      const g=GODS[s.god]; return `<div class="lslot${s.ready?" ok":""}" style="--c:${PCOLS[k]}"><canvas width="168" height="168" data-lg="${s.god||""}" data-st="${s.hl|0}"></canvas><div><h4>${esc(slotName(s))}${k===V.me?" <small>(du)</small>":""}</h4><p>${g?`${g.name}, Heldengrad ${s.hl}`:"wählt einen Gott …"}</p><span class="lst">${k===0?"★ Gastgeber":s.lost?"getrennt":s.ready?"✔ Bereit":"noch nicht bereit"}</span> <span class="lping" data-ping="${k}"></span></div></div>`; }).join("");
+    $("lobby-slots").innerHTML=Array.from({length:MAXP_NET},(_,k)=>{ const s=V.slots.find(x=>x.k===k); if(!s) return `<div class="lslot empty"><div class="lwait">ᛟ</div><div><h4>Freier Platz</h4><p>${NET.host&&NET.bots?"Hier hat noch ein Bot Platz":"wartet auf einen Spieler …"}</p>${NET.host&&!V.run?`<button class="btn small" type="button" data-botplus>Bot dazu</button>`:""}</div></div>`;
+      const g=GODS[s.god]; return `<div class="lslot${s.ready?" ok":""}" style="--c:${PCOLS[k]}"><canvas width="168" height="168" data-lg="${s.god||""}" data-st="${s.hl|0}"></canvas><div><h4>${esc(slotName(s))}${k===V.me?" <small>(du)</small>":""}</h4><p>${g?`${g.name}, Heldengrad ${s.hl}`:"wählt einen Gott …"}</p><span class="lst">${s.bot?"spielt der Computer":k===0?(NET.bots?"★ Du":"★ Gastgeber"):s.lost?"getrennt":s.ready?"✔ Bereit":"noch nicht bereit"}</span> <span class="lping" data-ping="${k}"></span>${s.bot&&NET.host&&!V.run?`<span class="lbot"><button class="btn small" type="button" data-botgott="${k}">Anderer Gott</button><button class="btn small" type="button" data-botweg="${k}" aria-label="${esc(slotName(s))} entfernen">Entfernen</button></span>`:""}</div></div>`; }).join("");
     $("lobby-slots").querySelectorAll("canvas").forEach(cv2=>{ if(cv2.dataset.lg) cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,+cv2.dataset.st).img,0,0,168,168); });
-    $("lobby-gods").innerHTML=Object.entries(GODS).map(([id,g])=>{ const by=V.slots.find(s=>s.god===id&&s.k!==V.me); return `<button class="lgod${mine.god===id?" sel":""}" type="button" data-lgod="${id}" style="--c:${gcol(id)}" ${by?"disabled":""}><canvas width="96" height="96" data-lg="${id}"></canvas><b>${g.name}</b><small>${by?esc(slotName(by)):g.title}</small></button>`; }).join("");
+    $("lobby-gods").innerHTML=Object.entries(GODS).map(([id,g])=>{ const by=V.slots.find(s=>s.god===id&&s.k!==V.me&&!s.bot); return `<button class="lgod${mine.god===id?" sel":""}" type="button" data-lgod="${id}" style="--c:${gcol(id)}" ${by?"disabled":""}><canvas width="96" height="96" data-lg="${id}"></canvas><b>${g.name}</b><small>${by?esc(slotName(by)):g.title}</small></button>`; }).join("");
     $("lobby-gods").querySelectorAll("canvas").forEach(cv2=>cv2.getContext("2d").drawImage(heroSpr(cv2.dataset.lg,heroLv(cv2.dataset.lg)).img,0,0,96,96)); }
   for(const s of V.slots){ const el=$("lobby-slots").querySelector(`[data-ping="${s.k}"]`); if(el) el.textContent=s.k&&s.ping!=null?`${s.ping} ms${s.via==="u"?", Umweg-Server":s.via==="d"?", direkt":""}`:""; }
-  const st=$("btn-lobby-start"), rd=$("btn-lobby-ready"); st.hidden=!NET.host; st.disabled=!(n>1&&all); st.textContent=n<2?"Warte auf Mitspieler":all?"Kampf starten":"Warte, bis alle bereit sind"; rd.hidden=NET.host; rd.textContent=mine.ready?"Doch nicht bereit":"Bereit"; rd.classList.toggle("gold",!mine.ready); rd.disabled=!mine.god; }
+  const st=$("btn-lobby-start"), rd=$("btn-lobby-ready"); st.hidden=!NET.host; st.disabled=!(n>1&&all); st.textContent=n<2?(NET.bots?"Hol einen Bot dazu":"Warte auf Mitspieler"):all?"Kampf starten":"Warte, bis alle bereit sind"; rd.hidden=NET.host; rd.textContent=mine.ready?"Doch nicht bereit":"Bereit"; rd.classList.toggle("gold",!mine.ready); rd.disabled=!mine.god; }
 function lobbyOpen(){ NET.lobSig=""; only("ov-lobby"); $("btn-reload").hidden=true; const i=$("lobby-name"); if(document.activeElement!==i) i.value=myNick(); lobbyRender(); }
 function lobbyPick(id){ if(!GODS[id]) return; meta.lastGod=id; linkForge(id); saveMeta(); selGod=id;
   if(NET.guest){ NET.conn&&NET.conn.send({ t:"pick", god:id, up:meta.up, heroLv:meta.heroLv }); return; } const s=NET.slots[0]; if(!s||!godFree(id,0)) return; s.god=id; s.up=meta.up; s.heroLv=cleanHeroes(meta.heroLv); lobSend(); }
 $("lobby-gods").addEventListener("click", e=>{ const b=e.target.closest("[data-lgod]"); if(b&&!b.disabled) lobbyPick(b.dataset.lgod); });
+$("lobby-slots").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b||!NET.host) return; if("botplus" in b.dataset) botDazu(); else if(b.dataset.botgott) botNeu(+b.dataset.botgott); else if(b.dataset.botweg) botNeu(+b.dataset.botweg,true); });
 $("lobby-name").addEventListener("input", e=>{ meta.nick=cleanNick(e.target.value); saveMeta(); if(NET.host){ NET.slots[0].name=meta.nick; lobSend(); } else if(NET.conn) NET.conn.send({t:"name",n:meta.nick}); });
 $("btn-lobby-ready").addEventListener("click", ()=>{ const V=NET.lob; if(!V||!NET.conn) return; unlockAudio(); const m=V.slots.find(s=>s.k===V.me); NET.conn.send({t:"ready",v:!(m&&m.ready)}); });
 $("btn-lobby-shop").addEventListener("click", ()=>{ const V=lobView(), m=V.slots.find(s=>s.k===V.me); if(!m||!m.god) return; selGod=m.god; linkForge(m.god); forgeOpen("ov-lobby"); });
 function lobbyBack(){ const V=lobView(), m=V&&V.slots.find(s=>s.k===V.me); lobbyOpen(); if(m&&m.god) lobbyPick(m.god); }   // aus der Runenschmiede zurück: neue Stufen melden
-function toLobby(){ G=null; state="title"; setMusic("title"); $("hud").hidden=true; $("bossbar").hidden=true; if(NET.host){ NET.slots=NET.slots.filter(s=>!s.lost); reSlot(); for(const s of NET.slots) s.ready=false; nAll({t:"tolob"}); lobSend(); } lobbyOpen(); }
+function toLobby(){ G=null; state="title"; setMusic("title"); $("hud").hidden=true; $("bossbar").hidden=true; if(NET.host){ NET.slots=NET.slots.filter(s=>!s.lost); reSlot(); botWeg(); for(const s of NET.slots) s.ready=!!s.bot; nAll({t:"tolob"}); lobSend(); } lobbyOpen(); }
 function reSlot(){ NET.slots.forEach((s,k)=>{ s.k=k; }); }
 
 /* ---- Verbinden ---- */
@@ -4083,10 +4104,11 @@ const NO_DIRECT = "Der Gastgeber ist gefunden, aber die Verbindung kommt nicht z
 function netRejoin(peer){ if(!peer || peer.destroyed || NET.peer!==peer || !peer.disconnected || peer._rj) return; peer._rj=true;
   setTimeout(()=>{ peer._rj=false; try{ if(NET.peer===peer && peer.disconnected && !peer.destroyed) peer.reconnect(); }catch(e){} }, 1500); }
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && NET.peer) netRejoin(NET.peer); });
-async function netHost(){
-  netReset(); Object.assign(NET,{ on:true, host:true, world:selWorld, linkOk:false, lobSig:"" });
+async function netHost(bots){
+  netReset(); Object.assign(NET,{ on:true, host:true, world:selWorld, linkOk:false, lobSig:"", bots:!!bots });
   const god=GODS[meta.lastGod]?meta.lastGod:"donar"; linkForge(god); NET.slots=[{ k:0, name:myNick(), god, up:meta.up, heroLv:cleanHeroes(meta.heroLv), ready:true }];
   const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; NET.code=Array.from({length:6},()=>A[Math.floor(Math.random()*A.length)]).join("");
+  if(bots){ NET.slots.push({ k:1, bot:true },{ k:2, bot:true }); lobbyOpen(); lobSend(); return; }   // nur Bots: keine Verbindung nötig
   lobbyOpen(); const ready=()=>{ NET.linkOk=true; lobbyRender(); };
   if(NET_LOCAL){ NET.hub=hubBC(NET.code,"h",null,hostNew); ready(); return; }
   $("lobby-msg").textContent="Einladung wird erstellt …";
@@ -4099,6 +4121,7 @@ async function netHost(){
   peer.on("disconnected", ()=>netRejoin(peer));   // z. B. Handy kurz in einer anderen App: Vermittler neu verbinden, Einladung bleibt gültig
   peer.on("error", e=>{ if(NET.peer!==peer) return;
     if(["network","disconnected","socket-error","socket-closed","server-error","peer-unavailable","webrtc"].includes(e.type) || (peer._opened && e.type==="unavailable-id")){ netRejoin(peer); return; }
+    if(NET.slots.length>1&&!NET.slots.some(s=>s.w)){ $("lobby-msg").textContent="Online geht gerade nicht. Mit Bots kannst du trotzdem starten."; return; }
     if(NET.slots.length<2) netFail(`Online-Koop geht hier nicht (${e.type}). Öffne das Spiel unter reckemonti.github.io/goetterwacht und versuch es nochmals.`); });
 }
 async function netJoin(code){
@@ -4135,7 +4158,7 @@ function hostMsg(w,m){
     if(s){ lobSend(); return; }
     const cid=String(m.cid||"").slice(0,20); let q=NET.slots.find(x=>x.k && x.cid===cid) || (NET.inRound? NET.slots.find(x=>x.lost) : null);
     if(q){ if(q.w && q.w!==w){ q.w.onClose=null; q.w.onData=null; q.w.onFast=null; q.w.close(); } }   // gleicher Spieler kommt zurück
-    else { if(NET.slots.length>=MAXP_NET){ w.send({t:"full"}); return; } q={ k:NET.slots.length, cid, god:null, ready:false }; NET.slots.push(q); }
+    else { if(menschen().length>=MAXP_NET){ w.send({t:"full"}); return; } q={ k:NET.slots.length, cid, god:null, ready:false }; NET.slots.push(q); if(!NET.inRound) botWeg(); }
     q.w=w; w.slot=q; q.cid=cid; q.lost=false; q.in=null; q.seen=performance.now(); q.last=null; q.name=cleanNick(m.name)||q.name||"";
     if(NET.inRound && q.playing) slotBack(q); else if(NET.inRound) feed(`${slotName(q)} wartet in der Lobby`, q.k);
     lobSend(); return; }
@@ -4162,12 +4185,12 @@ function slotBack(s){ // zurück in der laufenden Runde: gleicher Gott, Stand bl
   sendStart(s,true); banner(`${pName(s.pid)} ist zurück`,"Weiter geht's gemeinsam"); feed(`${pName(s.pid)} ist wieder dabei`, s.pid); renderSlots(); }
 function sendStart(s,re){ s.last=null; s.fresh=true; nTo(s,{ t:"start", re:re?1:0, round:NET.round, me:s.pid, world:G.world, names:NET.names, gods:PLS().map(p=>({god:p.god,hl:p.hl})), seed:SEEDM });
   if(re){ nTo(s,{ t:"ev", T:performance.now(), r:NET.round, fx:[["p",pools],["c",craters],["t",teles]].flatMap(([c,a])=>a.map(o=>[c,plainFx(o)])) }); if(state==="fate") nTo(s,{t:"fate",v:NET.fateV,ok:1}); if(state==="coin") nTo(s,{t:"coin",votes:NET.votes,left:NET.voteT}); } }
-function netStart(){ if(!NET.host) return; NET.slots=NET.slots.filter(s=>!s.k || s.w); reSlot(); const P=NET.slots.filter(s=>s.k===0||s.god); if(P.length<2){ toLobby(); return; }
+function netStart(){ if(!NET.host) return; NET.slots=NET.slots.filter(s=>!s.k || s.w || s.bot); botOrdnen(); reSlot(); const P=NET.slots.filter(s=>s.k===0||s.god); if(P.length<2){ toLobby(); return; }
   selWorld=NET.world; koop=true; koopNet=true; NET.round=(NET.round+1)&0xffff; NET.inRound=true; NET.live=[null,null,null]; liveClose(); $("feed").innerHTML="";
   { const u=NET.slots[0]; linkForge(u.god); u.up=meta.up; u.heroLv=cleanHeroes(meta.heroLv); }
   P.forEach((s,i)=>{ s.pid=i; s.playing=true; s.in=null; }); NET.rs=P; NET.names=P.map(slotName); Object.assign(NET,{ q:[], fq:[], snd:[], est:[], tx:[], txs:[], bu:[], fx:[], t:0, slowT:0, farT:0, by:0, gm:null });
   startGame(P[0].god, P.slice(1).map(s=>({ god:s.god, up:s.up, heroLv:s.heroLv }))); G.lvq=[0,0,0]; NET.fx.length=0; for(const s of P) if(s.pid) sendStart(s); lobSend(); }
-function roundEnd(o){ NET.inRound=false; nRound(o); for(const s of NET.slots){ s.playing=false; s.ready=false; } NET.rs=[]; NET.slots=NET.slots.filter(s=>!s.lost); reSlot(); lobSend(); }
+function roundEnd(o){ NET.inRound=false; nRound(o); for(const s of NET.slots){ s.playing=false; s.ready=!!s.bot; } NET.rs=[]; NET.slots=NET.slots.filter(s=>!s.lost); botWeg(); lobSend(); }
 function hostIn(s,b){ if(!(b instanceof ArrayBuffer)) b=ArrayBuffer.isView(b)? b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength) : null; if(!b || b.byteLength<43) return; const d=new DataView(b); if(d.getUint8(0)!==2 || !s.playing || d.getUint16(1,true)!==NET.round) return;
   const q=d.getUint32(3,true); if(s.in && q<=s.in.q) return; const now=performance.now(); s.seen=now;
   const x=d.getFloat32(7,true), y=d.getFloat32(11,true), ax=d.getFloat32(21,true), ay=d.getFloat32(25,true); if(![x,y,ax,ay].every(Number.isFinite)) return;
@@ -4211,6 +4234,7 @@ function packFast(s,seq,now){ // Bewegtes im Blickfeld dieses Mitspielers
   const js=pets.some(q=>Object.keys(q).length)? WE.encode(JSON.stringify(pets)) : new Uint8Array(0); u16(js.length); new Uint8Array(WB,o,js.length).set(js); o+=js.length;
   return WB.slice(0,o); }
 function hostFlush(){ // ein Netz-Takt für alle Mitspieler
+  if(!fernda()){ for(const k of ["fx","q","fq","snd","txs","tx","bu"]) NET[k].length=0; return; }   // nur Bots: nichts zu senden
   const now=lastT-acc*1000, seq=NET.seq=(NET.seq||0)+1, full=NET.rs.some(s=>s.fresh&&s.w), [gd,ga]=gemDiff(full);
   const FX=NET.fx.splice(0), Q=NET.q.splice(0), FQ=NET.fq.splice(0), SN=NET.snd.splice(0), TS=NET.txs.splice(0), pf=[]; for(const [c,o] of FX) if(c!=="e"||pf.length<24) pf.push([c,plainFx(o)]);
   for(const s of NET.rs){ if(!s.w||!s.pid) continue; const me=PLk(s.pid), hw=(s.in?s.in.hw:900)+300, hh=(s.in?s.in.hh:700)+300;
@@ -4226,7 +4250,7 @@ function netTick(dt){
     if(!NET.inRound || !G || state==="over" || state==="title") return;
     NET.t-=dt; if(NET.t<=0){ NET.t=Math.max(-NET_DT,NET.t)+(state==="play"?NET_DT:.2); if(G.pid) toP(0); hostFlush(); }
     NET.slowT-=dt; if(NET.slowT<=0 || state!==NET.stSent){ NET.slowT=.2; NET.stSent=state; sendSlow(); }
-    NET.farT-=dt; if(NET.farT<=0){ NET.farT=.7; const a=[]; for(let i=0;i<MAXE;i+=2){ const e=E[i]; if(e.on) a.push(clamp(Math.round(e.x/15),-127,127),clamp(Math.round(e.y/15),-127,127)); } nRound({t:"far",d:new Int8Array(a).buffer}); }
+    NET.farT-=dt; if(NET.farT<=0&&fernda()){ NET.farT=.7; const a=[]; for(let i=0;i<MAXE;i+=2){ const e=E[i]; if(e.on) a.push(clamp(Math.round(e.x/15),-127,127),clamp(Math.round(e.y/15),-127,127)); } nRound({t:"far",d:new Int8Array(a).buffer}); }
     voteTick(dt); return; }
   if(NET.guest && NET.conn && now-NET.seen>25000) guestClosed();
 }
@@ -4380,10 +4404,10 @@ function liveUpdate(dt){
   if(G.pendingLv>0){ for(let k=0;k<n;k++) if(!PLk(k).gone) G.lvq[k]+=G.pendingLv; G.pendingLv=0; G.chest=false; }   // jede Stufe gibt allen eine Karte
   for(let k=0;k<n;k++){ const P=PLk(k), L=NET.live[k], s=NET.rs[k];
     if(k && P.gone){ NET.live[k]=null; G.lvq[k]=0; continue; }
-    if(k && s && !s.in && G.time<15) P.inv=Math.max(P.inv,.12);                                                    // Gast geschützt, bis seine Steuerung ankommt
+    if(k && s && !s.in && !s.bot && G.time<15) P.inv=Math.max(P.inv,.12);                                                    // Gast geschützt, bis seine Steuerung ankommt
     if(L){ if(L.open){ L.t-=dt; P.inv=Math.max(P.inv,.12); if(k===0) $("level-bar").firstChild.style.width=Math.max(0,L.t/LIVE_T*100)+"%"; if(L.t<=0) livePick(k,Math.max(0,L.o.indexOf(asP(k,()=>botPick(L.o))))); } }
     else if(G.lvq[k]>0 && !P.down){ G.lvq[k]--;
-      if(k? s&&s.auto : cardMode()==="auto"){ const o=asP(k,()=>botPick(buildOffers())); liveTake(k,o); if(k===0){ ui("level"); floatTxt("✦ "+asP(0,()=>cardName(o))); } else NET.txs.push([P.x,P.y-44,"✦ "+asP(k,()=>cardName(o)),2]); continue; }
+      if(k? s&&(s.auto||s.bot) : cardMode()==="auto"){ const o=asP(k,()=>botPick(buildOffers())); liveTake(k,o); if(k===0){ ui("level"); floatTxt("✦ "+asP(0,()=>cardName(o))); } else NET.txs.push([P.x,P.y-44,"✦ "+asP(k,()=>cardName(o)),2]); continue; }
       asP(k,()=>{ NET.live[k]={ o:buildOffers(), t:LIVE_T, open:false }; }); liveShow(k); } }
   liveBadge(NET.live[0]? 1+G.lvq[0] : 0);
 }
@@ -4435,7 +4459,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 69;
+const GAME_VERSION = 70;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio
@@ -4463,11 +4487,13 @@ requestAnimationFrame(t=>{ lastT=t; requestAnimationFrame(frame); });
 initShared();
 // test hook (used for automated performance checks)
 const BOT={on:false,k:0,mx:0,my:0,wx:0,wy:0,dmg:{}};
+function botLauf(){ // Mitspieler-Bot: denkt 15-mal pro Sekunde und schwenkt weich ein, damit er nicht zittert
+  if(--G.bk<=0){ G.bk=4; botThink(); G.bzx=BOT.mx; G.bzy=BOT.my; } const k=.16; G.bmx+=((G.bzx||0)-G.bmx)*k; G.bmy+=((G.bzy||0)-G.bmy)*k; }
 function botThink(){
   let fx=0, fy=0; const px=G.x, py=G.y;
   const melee = G.god!=="skadi", keep = melee? 46 : 120;
   const push=(dx,dy,w)=>{ const d=Math.hypot(dx,dy)||1; fx+=dx/d*w; fy+=dy/d*w; };
-  if(G.coop) for(const o of G.oth) if(o.down){ push(o.x-px,o.y-py,8); break; }   // Koop-Bot: Partner wiederbeleben
+  if(G.coop) for(const o of G.oth) if(o.down&&!o.gone){ const d=Math.hypot(o.x-px,o.y-py); if(d>REV_R*.5) push(o.x-px,o.y-py,8); break; }   // Koop-Bot: Partner wiederbeleben
   let near=null, nd=1e9, cx=0, cy=0, cn=0;
   const n=query(px,py,300);
   for(let q=0;q<n;q++){ const e=E[QR[q]], dx=px-e.x, dy=py-e.y, d=Math.hypot(dx,dy);
@@ -4489,6 +4515,7 @@ function botThink(){
   const tgt = (G.boss&&G.boss.on) ? G.boss : near;
   if(tgt){ const d=Math.hypot(tgt.x-px,tgt.y-py), want = melee? (tgt.boss? tgt.r+40 : 70) : 160; if(d>want) push(tgt.x-px,tgt.y-py, tgt.boss?1.4:.6); }
   if(cn>18){ push(px-cx/cn,py-cy/cn,1.2); }
+  if(!BOT.on&&G.coop&&G.pid){ let b=null, bd2=1e9; for(const o of G.oth){ if(o.down||NET.rs[o.pid]&&NET.rs[o.pid].bot) continue; const d=Math.hypot(o.x-px,o.y-py); if(d<bd2){ bd2=d; b=o; } } if(b&&bd2>230) push(b.x-px,b.y-py,Math.min(6,(bd2-230)/110)); }   // Mitspieler-Bot: beim nächsten Menschen bleiben
   // walls
   if(wallD(px,py)<46){ const gx=wallD(px+20,py)-wallD(px-20,py), gy=wallD(px,py+20)-wallD(px,py-20); push(gx,gy,(46-wallD(px,py))/11); }
   for(const t of TERR){ if(t.k==="trap"||t.k==="pit"){ const d=Math.hypot(px-t.x,(py-t.y)*(t.rx/t.ry)); if(d<t.rx+26) push(px-t.x,py-t.y,(t.rx+26-d)/12); } }
@@ -4524,7 +4551,7 @@ function simRun(god, opt={}){
 function powerSetup(m){ // Ausbau, der ungefähr zur Machtstufe m passt (nur zum Messen)
   const f=Math.min(1,m/80), g=clamp((m-80)/61,0,1), forge={}; for(const k in META){ const x=META[k].ext||0, b=META[k].max+Math.min(10,x); forge[k]=Math.floor(b*f+Math.max(0,x-10)*g); }
   const n=Math.round(10*f+28*g), ice={}; ICE_SKILLS.slice(0,n).forEach(k=>{ ice[k.id]=true; }); return { forge, hero:Math.round(10*f+10*g), ice }; }
-window.__gw = { update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { hitPlayer, PLS, PLk, E, update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Start (v69): vier Runen flammen im Dunkeln auf, dann bricht das Reich des Gottes herein; Einladungslinks überspringen es ----
 (function introFenrir(){
   const el=$("intro"), tt=$("ov-title"); let done=false, go=false; const t0=performance.now(), DUR=2700;

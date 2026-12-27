@@ -1,0 +1,20 @@
+/* Koop mit Bots: Lobby, Start, Laufen, Kämpfen, Wiederbeleben, Ende. node werkzeuge/bots.js [bilderordner] */
+const {chromium}=require('playwright'),path=require('path'),AUS=process.argv[2]; let bad=0; const ok=(n,c,x='')=>{ if(!c) bad++; console.log(c?'OK  ':'FAIL',n,x); };
+(async()=>{ const b=await chromium.launch(), p=await b.newPage({viewport:{width:1280,height:720}}), err=[]; p.on('pageerror',e=>err.push(e.message)); const bild=n=>AUS&&p.screenshot({path:AUS+'/'+n+'.png'}), W=ms=>p.waitForTimeout(ms);
+await p.goto('file://'+path.resolve(__dirname,'../index.html')+'?3d=0'); await W(2600); await p.click('#btn-koop'); await W(900); await bild('bot_wahl'); await p.click('#btn-koop-bots'); await W(500); await p.click('[data-world=mittgard]'); await W(1200); await bild('bot_lobby');
+const L=()=>p.evaluate(()=>__gw.NET.slots.map(s=>[s.god,!!s.bot]));
+let l=await L(); ok('zwei Bots in der Lobby',l.length===3&&l[1][1]&&l[2][1]&&new Set(l.map(x=>x[0])).size===3,JSON.stringify(l));
+await p.click(`[data-lgod=${l[1][0]}]`); l=await L(); ok('Bot macht dem eigenen Gott Platz',new Set(l.map(x=>x[0])).size===3,JSON.stringify(l)); const g1=l[1][0];
+await p.click('[data-botgott="1"]'); l=await L(); ok('anderer Gott für den Bot',l[1][0]!==g1&&new Set(l.map(x=>x[0])).size===3);
+await p.click('[data-botweg="2"]'); ok('Bot entfernen',(await L()).length===2); await p.click('[data-botplus]'); ok('Bot dazu',(await L()).length===3);
+await p.click('#btn-lobby-start'); await W(500); ok('Runde läuft zu dritt',await p.evaluate(()=>__gw.state==='play'&&__gw.G.np===3));
+const P=()=>p.evaluate(()=>__gw.PLS().map(q=>({x:q.x,y:q.y,hp:q.hp,down:q.down,w:Object.values(q.weapons).reduce((s,w)=>s+w.lvl,0)+Object.values(q.passives).reduce((a,c)=>a+c,0)})));
+const a=await P(); let weg=[0,0],vor=a,fern=0; for(let i=0;i<40;i++){ await W(250); const n=await P(); for(const k of [1,2]){ weg[k-1]+=Math.hypot(n[k].x-vor[k].x,n[k].y-vor[k].y); if(!n[k].down) fern=Math.max(fern,Math.hypot(n[k].x-n[0].x,n[k].y-n[0].y)); } vor=n; await p.evaluate(()=>{ __gw.PLk(0).inv=9; }); }
+await bild('bot_kampf'); ok('beide Bots laufen',weg.every(w=>w>200),weg.map(Math.round).join()); ok('Bots bleiben in der Nähe',fern<900,Math.round(fern));
+await p.evaluate(()=>{ const G=__gw.G; G.pendingLv+=3; }); await W(900); const c=await P(); ok('Bots nehmen Gaben von selbst',c[1].w>=a[1].w+2&&c[2].w>=a[2].w+2,[a[1].w,c[1].w,a[2].w,c[2].w].join());
+await p.evaluate(()=>{ __gw.PLk(1).inv=__gw.PLk(2).inv=60; __gw.PLk(0).inv=0; const q=__gw.PLk(0); q.revives=0; q.x+=350; q.hp=1; }); await p.evaluate(()=>{ const q=__gw.PLk(0); q.down=true; q.hp=0; q.revT=0; }); await W(300); await bild('bot_gefallen'); let t=0; while((await P())[0].down&&t<24){ await W(500); t+=.5; } ok('Bot belebt mich wieder',!(await P())[0].down,t+' s');
+await p.evaluate(()=>{ __gw.PLk(0).inv=60; __gw.G.pendingFate=1; }); await W(700); const st=await p.evaluate(()=>__gw.state); if(st==='fate'){ await p.waitForSelector('#btn-fate:visible',{timeout:9000}); await p.click('#btn-fate'); await W(400); ok('Schicksal wartet nicht auf Bots',await p.evaluate(()=>__gw.state==='play')); } else ok('Schicksal erscheint',false,st);
+await p.keyboard.press('Escape'); await W(300); ok('Pause',await p.evaluate(()=>__gw.state==='pause')); await p.keyboard.press('Escape');
+await p.evaluate(()=>{ for(let k=0;k<3;k++){ const q=__gw.PLk(k); q.revives=0; q.inv=0; if(k){ q.down=true; q.hp=0; } } const G=__gw.G; G.hp=1; G.ice={}; G.shield=false; G.sk={}; G.passives={}; __gw.hitPlayer(9999,'test'); }); await W(400);
+ok('Alle gefallen: Runde zu Ende',await p.evaluate(()=>__gw.state)==='over'); await W(900); await bild('bot_ende'); if(await p.evaluate(()=>__gw.state)==='over'){ await p.click('#btn-again'); await W(600); ok('Nochmals mit den gleichen Bots',await p.evaluate(()=>__gw.state==='play'&&__gw.G.np===3)); }
+ok('keine Seitenfehler',!err.length,err.slice(0,3).join(' | ')); console.log(bad?bad+' Fehler':'alles gut'); await b.close(); process.exit(bad?1:0); })();
