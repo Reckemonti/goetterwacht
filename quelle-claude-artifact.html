@@ -348,7 +348,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
     <div class="t-gap"></div>
     <div class="t-act"><button class="btn gold big battle" id="btn-solo" type="button">Kämpfen <small>allein</small></button><button class="btn big battle two" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät">Gemeinsam <small>Koop bis 3 Spieler</small></button></div>
     <div class="t-nav"><button class="stonebtn" id="btn-shop" type="button"><i aria-hidden="true">ᚦ</i><b>Götterschmiede</b><small><span id="runes-title"></span>, <span id="souls-title"></span></small></button><button class="stonebtn" id="btn-ach" type="button"><i aria-hidden="true">ᛏ</i><b>Ruhm</b><small><span id="ach-count"></span> Erfolge</small></button></div>
-    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 67</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
+    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 68</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
   </div>
 </div>
 
@@ -1117,7 +1117,7 @@ const ICE_SKILLS = [
   { id:"frostklinge", br:"Eis", tier:1, need:[], cost:300, name:"Frostklinge", rune:"ᛁ", d:"+15 % Schaden und +8 % kritische Treffer." },
   { id:"splitter", br:"Eis", tier:2, need:["frostklinge"], cost:650, name:"Splitterhagel", rune:"ᛇ", d:"Besiegte Gegner zerspringen mit 15 % Chance in drei Eissplitter." },
   { id:"ymir", br:"Eis", tier:3, need:["splitter"], cost:1100, name:"Ymirs Atem", rune:"ᛃ", d:"Alle 25 s friert eine Eiswelle alle Gegner um dich ein." },
-  { id:"schuh", br:"Wandel", tier:1, need:[], cost:300, name:"Schneeschuhe", rune:"ᛖ", d:"+12 % Tempo und +20 % Sammelradius." },
+  { id:"schuh", br:"Wandel", tier:1, need:[], cost:300, name:"Schneeschuhe", rune:"ᛖ", d:"+8 % Tempo und +20 % Sammelradius." },
   { id:"nordlicht", br:"Wandel", tier:2, need:["schuh"], cost:650, name:"Nordlicht", rune:"ᛜ", d:"Im Schneesturm siehst du weiter. Funken geben +25 % Erfahrung." },
   { id:"rudel", br:"Wandel", tier:3, need:["nordlicht"], cost:1100, name:"Schneewolf-Rudel", rune:"ᚹ", d:"Zwei Schneewölfe kämpfen an deiner Seite." },
   { id:"krone", br:"Krone", tier:4, need:["funke","ymir","rudel"], cost:1800, name:"Krone des Winters", rune:"ᛟ", d:"+2 Rüstung. Wirst du getroffen, friert eine Frostnova alle Gegner um dich ein (alle 6 s)." },
@@ -1135,9 +1135,9 @@ P("muspel",[["Asche",[["aschehaut","Aschehaut","ᛃ","30 % weniger Schaden durch
   ["feuerkrone","Flammenkrone","ᛟ","Alle 15 s schützt dich ein Feuerschild 3 s lang vor jedem Schaden."],[1200,2500,5000]);
 P("helheim",[["Tod",[["totenblick","Totenblick","ᛈ","+10 % kritische Treffer."],["fluchmal","Fluchmal","ᚾ","Deine Treffer verfluchen Gegner oft: 4 s lang +20 % Schaden."]]],
   ["Seelen",[["seelentrank","Seelentrank","ᛚ","Je 20 besiegte Gegner heilen dich um 3 % Leben."],["seelenkette","Seelenkette","ᛜ","Alle 7 s springt eine Kette aus Seelen über 14 Gegner."]]],
-  ["Schatten",[["schattenlauf","Schattenlauf","ᛖ","+10 % Tempo. Hände und Frost halten dich nur halb so lange."],["totenwache","Totenwache","ᛗ","Alle 35 s kämpfen zwei Geisterkrieger 15 s lang für dich."]]]],
+  ["Schatten",[["schattenlauf","Schattenlauf","ᛖ","+6 % Tempo. Hände und Frost halten dich nur halb so lange."],["totenwache","Totenwache","ᛗ","Alle 35 s kämpfen zwei Geisterkrieger 15 s lang für dich."]]]],
   ["urteil","Hels Urteil","ᛟ","Gewöhnliche Gegner unter 20 % Leben sterben sofort."],[2000,4000,8000]);
-P("ragnarok",[["Odin",[["odinsauge","Odins Auge","ᚨ","Starte mit zwei zusätzlichen Gaben."],["bifroest","Bifröst","ᛒ","+12 % Tempo und +30 % Sammelradius."]]],
+P("ragnarok",[["Odin",[["odinsauge","Odins Auge","ᚨ","Starte mit zwei zusätzlichen Gaben."],["bifroest","Bifröst","ᛒ","+8 % Tempo und +30 % Sammelradius."]]],
   ["Thor",[["walhall","Waffen Walhallas","ᛏ","+25 % Schaden."],["mjoelnir","Mjölnirs Zorn","ᚦ","Alle 5 s trifft ein gewaltiger Blitz den stärksten Gegner in deiner Nähe."]]],
   ["Fenrir",[["wolfsblut","Wolfsblut","ᚢ","+20 % Leben und +3 Leben pro Sekunde."],["fenrisbiss","Fenrirs Biss","ᚠ","Bosse unter 35 % Leben nehmen doppelten Schaden."]]]],
   ["daemmerung","Götterdämmerung","ᛟ","Alle 30 s verbrennt Licht alle Gegner im Bild."],[3500,7000,15000]); }
@@ -1148,7 +1148,7 @@ const META = {
   hp:{ ext:30, grp:"Körper", name:"Lebenskraft", rune:"ᛒ", max:20, d:"+4 Leben", tot:l=>`+${l*4} Leben`, cost:l=>40+l*20 },
   armor:{ ext:30, grp:"Körper", name:"Eisenhaut", rune:"ᛉ", max:10, d:"+0.4 Rüstung", tot:l=>`+${(l*.4).toFixed(1)} Rüstung`, cost:l=>75+l*45 },
   regen:{ ext:30, grp:"Körper", name:"Lebensquell", rune:"ᛃ", max:10, d:"+0.12 Leben pro Sekunde", tot:l=>`+${(l*.12).toFixed(2)} Leben/s`, cost:l=>60+l*40 },
-  spd:{ ext:10, grp:"Körper", name:"Flinkheit", rune:"ᛖ", max:15, d:"+2 % Tempo", tot:l=>`+${l*2} % Tempo`, cost:l=>45+l*25 },
+  spd:{ ext:10, grp:"Körper", name:"Flinkheit", rune:"ᛖ", max:15, d:"+1 % Tempo", tot:l=>`+${l} % Tempo`, cost:l=>45+l*25 },
   dmg:{ ext:30, grp:"Kampf", name:"Stärke", rune:"ᚢ", max:20, d:"+2 % Schaden", tot:l=>`+${l*2} % Schaden`, cost:l=>50+l*30 },
   cd:{ ext:10, grp:"Kampf", name:"Rastlosigkeit", rune:"ᚱ", max:15, d:"−1.5 % Abklingzeit", tot:l=>`−${(l*1.5).toFixed(1)} % Abklingzeit`, cost:l=>75+l*40 },
   area:{ ext:10, grp:"Kampf", name:"Weite", rune:"ᛞ", max:10, d:"+2 % Wirkungsbereich", tot:l=>`+${l*2} % Bereich`, cost:l=>60+l*35 },
@@ -1186,10 +1186,10 @@ const metaMax = id => { const x=META[id].ext||0; let n=worldOpen("eis")?Math.min
 // Heldenhalle (GW-6): jeder Gott einzeln bis Stufe 10, bezahlt mit Seelen aus den Runden; sichtbar mächtiger bei Stufe 1, 4, 7 und 10
 const HERO_MAX = 20, heroMax = () => worldOpen("jotun")? HERO_MAX : 10;   // Heldengrad 11 bis 20 ab Jötunheim
 const HERO = {
-  donar:{ hp:.06, dmg:.04, spd:.01, sp:"Donnergrollen öfter, ab Heldengrad 4 und 7 je ein Blitz mehr" },
-  ulfr:{ hp:.05, dmg:.08, spd:.02, sp:"Kills heilen mehr, grösserer Kriegsschrei" },
-  skadi:{ hp:.05, dmg:.07, spd:.015, sp:"Frostbiss +3 % pro Heldengrad" },
-  hel:{ hp:.05, dmg:.065, spd:.012, sp:"Gefallene stehen öfter auf, ab Heldengrad 3, 6 und 9 je ein Skelett mehr" },
+  donar:{ hp:.06, dmg:.04, spd:.005, sp:"Donnergrollen öfter, ab Heldengrad 4 und 7 je ein Blitz mehr" },
+  ulfr:{ hp:.05, dmg:.08, spd:.01, sp:"Kills heilen mehr, grösserer Kriegsschrei" },
+  skadi:{ hp:.05, dmg:.07, spd:.007, sp:"Frostbiss +3 % pro Heldengrad" },
+  hel:{ hp:.05, dmg:.065, spd:.006, sp:"Gefallene stehen öfter auf, ab Heldengrad 3, 6 und 9 je ein Skelett mehr" },
 };
 const HERO_STAGE = ["Sterblich","Erwählt","Gerüstet","Runengezeichnet","Göttlich"];
 const heroStage = l => l>=10?4 : l>=7?3 : l>=4?2 : l>=1?1 : 0;
@@ -1604,12 +1604,12 @@ function applyPassives(id){
   const F=G.fate;
   G.dmgMul = god.dmg*(1+(G.hl||0)*HERO[G.god].dmg)*(1+u.dmg*.02)*(1+PE(p.macht||0)*.12)*F.dmg;
   G.cdMul = Math.pow(.93, PE(p.eile||0))*F.cd*(1-u.cd*.015);
-  G.speed = god.speed*(1+(G.hl||0)*HERO[G.god].spd)*(1+u.spd*.02)*(1+PE(p.tempo||0)*.08)*F.spd;
+  G.speed = god.speed*(1+(G.hl||0)*HERO[G.god].spd)*(1+u.spd*.01)*(1+PE(p.tempo||0)*.08)*F.spd;
   G.magnet = 90*(1+PE(p.magnet||0)*.35)*F.magnet*(1+u.magnet*.06);
   G.armor = Math.max(0, god.armor + PE(p.ruestung||0) + F.armor + u.armor*.4);
   G.area = (1+PE(p.weite||0)*.1)*F.area*(1+u.area*.02);
   G.regen = PE(p.herz||0)*.6 + u.regen*.12;
-  { const I=G.ice||{}; if(G.god==="skadi"&&G.world==="eis") G.dmgMul*=1.15; if(I.frostklinge) G.dmgMul*=1.15; if(I.klingenglut) G.dmgMul*=1.2; if(I.walhall) G.dmgMul*=1.25; if(I.schuh){ G.speed*=1.12; G.magnet*=1.2; } if(I.schattenlauf) G.speed*=1.1; if(I.bifroest){ G.speed*=1.12; G.magnet*=1.3; }
+  { const I=G.ice||{}; if(G.god==="skadi"&&G.world==="eis") G.dmgMul*=1.15; if(I.frostklinge) G.dmgMul*=1.15; if(I.klingenglut) G.dmgMul*=1.2; if(I.walhall) G.dmgMul*=1.25; if(I.schuh){ G.speed*=1.08; G.magnet*=1.2; } if(I.schattenlauf) G.speed*=1.06; if(I.bifroest){ G.speed*=1.08; G.magnet*=1.3; }
     if(I.krone) G.armor+=2; if(I.steinhaut) G.armor+=3; if(I.glut) G.regen+=1.5; if(I.wolfsblut) G.regen+=3; const hm=1+(I.bergherz?.15:0)+(I.wolfsblut?.2:0); if((G.hpM||1)!==hm){ const q=hm/(G.hpM||1); G.maxHp=Math.round(G.maxHp*q); G.hp*=q; G.hpM=hm; } }
   if(id==="ausdauer"){ G.maxHp+=25; G.hp=Math.min(G.maxHp,G.hp+25); }
   if(G.weapons.valk) syncValk();
@@ -2820,7 +2820,7 @@ const DL=[], PLD=[0,1,2].map(pid=>({ pid, dk:2, dy:0 })), byDepth=(a,b)=>a.dy-b.
 const D3={ d:null, an:false, tot:"", stufe:3, lt:0, gt:0, sum:0, n:0 };
 const D3Q=new URLSearchParams(location.search).get("3d");
 const d3Pref=()=>{ try{ return localStorage.getItem("gw_3d")||"auto"; }catch(e){ return "auto"; } };
-function d3Geist(){ return { MOBILE, zwang:D3Q==="1"||d3Pref()==="hoch", WORLD, SDF, DN, DC, HILLH, PAL, ATKL, E, nz:nzS, T:()=>G?T:MT+400, G:()=>G, menue:()=>!G, beiwerk:()=>G?LEER:MW.bei, ver:()=>mapVer, welt:()=>decorWorld, terr:()=>TERR, decor:()=>DECOR, falle:()=>G?WG().trap:"", ziel:()=>MV.on&&MV.g===G?MV:null, krater:()=>craters, becken:()=>pools, teles:()=>teles, gefallen:()=>ghosts, schreine:()=>G&&G.shrines||LEER, gottRgb:id=>(GODC[id]||GODC.donar).rgb,
+function d3Geist(){ return { MOBILE, funkenN:MAXPT, funkenF:PCOL, funken:()=>G?pt:null, zwang:D3Q==="1"||d3Pref()==="hoch", WORLD, SDF, DN, DC, HILLH, PAL, ATKL, E, nz:nzS, T:()=>G?T:MT+400, G:()=>G, menue:()=>!G, beiwerk:()=>G?LEER:MW.bei, ver:()=>mapVer, welt:()=>decorWorld, terr:()=>TERR, decor:()=>DECOR, falle:()=>G?WG().trap:"", ziel:()=>MV.on&&MV.g===G?MV:null, krater:()=>craters, becken:()=>pools, teles:()=>teles, gefallen:()=>ghosts, schreine:()=>G&&G.shrines||LEER, gottRgb:id=>(GODC[id]||GODC.donar).rgb,
   spieler:()=>{ D3P.length=0; if(G) for(let k=0;k<(G.coop?G.np:1);k++){ const p=G.coop?PLk(k):G; if(!p.gone) D3P.push(p); } return D3P; }, alleSpieler(){ return this.spieler(); }, look:(id,l)=>LOOK[id]&&l>0?LOOK[id][Math.min(20,l)]:null, figuren:(...a)=>(G?d3Figuren:mwFiguren)(...a), wirkung:(...a)=>(G?d3Wirkung:mwWirkung)(...a), dunkel:()=>!G?MW.dk:Math.min(.62,Math.max(0,(G.ultiDim||0)*.6,(D3.dk||0)*.5)), leben:lebenQ, lebenR, fuss:lebenF,
   ladung:p=>{ let k=0; for(const id of BASEW) if(p.weapons[id]) k=Math.max(k,p.weapons[id].c||0); return k; },
   ringe:(p,f)=>{ for(const id of BASEW){ const w=p.weapons[id]; if(!w) continue; f(L(WEAP[id].rad,w.lvl)*p.area,w.c||0,w.lvl>=6?VT[Math.min(5,w.lvl-4)].trail:id==="scythe"?"110,255,190":id==="cleave"?"255,190,70":id==="smash"?"150,215,255":"190,240,255"); } } }; }
@@ -2933,10 +2933,20 @@ function lebensBalken(c,Z,kx,ky){ const m=VW<620?.8:1;
     c.fillStyle="rgba(4,6,10,.9)"; c.fillRect(x-2,y-2,b+4,h+4); c.strokeStyle="#8a6a30"; c.lineWidth=1; c.strokeRect(x-2.5,y-2.5,b+5,h+5); const g=c.createLinearGradient(0,y,0,y+h); if(eig){ g.addColorStop(0,"#7df07a"); g.addColorStop(.5,"#35b83c"); g.addColorStop(1,"#1c7a26"); } else { g.addColorStop(0,"#8fd0ff"); g.addColorStop(.5,"#3f8fe0"); g.addColorStop(1,"#1f58a0"); } c.fillStyle=g; c.fillRect(x,y,Math.round(b*q),h);
     c.fillStyle="rgba(0,0,0,.55)"; const st=p.maxHp>1000?200:p.maxHp>400?100:50; for(let v=st;v<p.maxHp;v+=st) c.fillRect(Math.round(x+b*v/p.maxHp),y,1,v%(st*4)===0?h:Math.round(h*.6));
     c.font=`700 ${Math.round(13*m)}px "Barlow Condensed",sans-serif`; c.lineWidth=3; c.strokeStyle="rgba(0,0,0,.8)"; const t=G.coop?pName(p.pid):GODS[p.god].name; c.strokeText(t,x+b/2,y-6); c.fillStyle=G.coop&&!eig?PCOLS[p.pid]:"#ffe9b8"; c.fillText(t,x+b/2,y-6); } }
-function d3Bild(dt,Z,sx,sy){ if(!d3Start()) return false; D3.dt=dt; try{ const neu=!D3.d.bereit(); D3.d.bild({ camX, camY, Z, sx, sy, VW, VH, dpr:DPR, dt }); d3Zeigen(true);
+/* Gleitende Auflösung: wird ein Bild zu langsam, rechnet die 3D-Welt sofort mit weniger Bildpunkten und kehrt danach langsam zurück. Bringt es nichts (Bildschirm mit 30 Hz, Prozessor am Anschlag), bleibt sie scharf */
+const KN={ k:1, m:1/60, t:0, gut:0, warte:2, vor:0, aus:0 };
+function knapp(dt){ const K=KN; if(D3Q==="1"||document.hidden||!(dt>0)||dt>.2||state!=="play") return K.k; K.m+=(dt-K.m)*.18; K.t+=dt; if(K.aus>0){ K.aus-=dt; return K.k; }
+  if(K.m>1/47){ K.gut=0; if(K.t>.22){ if(K.k===1) K.vor=K.m; if(K.k<=.56){ if(K.t>1.5&&K.m>K.vor*.92){ K.k=1; K.aus=20; } } else { if(K.k<1&&K.auf){ K.warte=Math.min(16,K.warte*2); K.auf=0; } K.k=Math.max(.55,K.k*(K.m>1/36?.78:.88)); K.t=0; } } }
+  else if(K.m<1/56&&K.k<1){ K.gut+=dt; if(K.gut>K.warte){ K.k=Math.min(1,K.k+.09); K.gut=0; K.auf=1; K.t=0; } } return K.k; }
+/* Bilder nacheinander in die Grafikkarte laden, bevor sie gebraucht werden: je Bild höchstens eines */
+const D3VOR=[]; function d3Vorrat(){ D3VOR.length=0; D3VOR.push(...["axe","barrel","raven","wisp","spear","arrow","hammer"].map(k=>()=>SPR[k]),...GEM.map(g=>()=>g),...VSPR.filter(Boolean).map(g=>()=>g),d3Puff,d3Hand,d3Zapfen,()=>d3Fels(true),()=>d3Fels(false)); const eig=[...new Set((G.coop?PLS():[G]).map(p=>p.god))]; for(const id of [...eig,...Object.keys(GODS).filter(g=>!eig.includes(g))]) D3VOR.push(()=>d3Gott(id)); }
+function d3Bild(dt,Z,sx,sy){ if(!d3Start()) return false; D3.dt=dt; try{ const neu=!D3.d.bereit(); if(!neu&&!ANIMQ.length&&D3VOR.length&&!BOT.on){ const A=D3VOR.shift()(); if(A) D3.d.vor(A); } D3.d.bild({ camX, camY, Z, sx, sy, VW, VH, dpr:DPR, dt, kn:neu?1:knapp(dt) }); d3Zeigen(true);
     // Tempo beobachten: dauerhaft unter 38 Bildern je Sekunde → eine Stufe tiefer, zuletzt zurück auf 2D
     if(neu||document.hidden||D3Q==="1"){ D3.gt=0; D3.sum=D3.n=0; } else if(dt>0&&state==="play"){ D3.gt+=dt; if(D3.gt>3){ D3.sum+=dt; D3.n++; if(D3.sum>4||D3.sum>1.5&&D3.n<18){ const f=D3.n/D3.sum; D3.sum=D3.n=0; if(f<38){ if(D3.stufe>1){ D3.d.setStufe(--D3.stufe); D3.gt=0; } else if(f<24&&d3Pref()==="auto") d3Aus("zu langsam"); if(f<12&&d3Pref()==="auto") d3Aus("zu langsam"); } } } }
     return D3.an; }catch(e){ console.error("3D:",e); d3Aus(String(e&&e.message||e)); return false; } }
+/* Schadenszahlen aus vorgezeichneten Ziffern: Schrift mit Rand jedes Mal neu zu setzen, bremst bei 90 Zahlen spürbar */
+const ZIF={}; function zahl(c,v,col,big){ if(!(v>=0)||v%1||v>1e9) return false; const id=(col||0)+(big?"g":"k"); let Z=ZIF[id]; if(!Z){ if(!document.fonts||!document.fonts.check("700 12px 'Barlow Condensed'")) return false; const k=3, px=big?18:12, font=`${big?800:700} ${px}px 'Barlow Condensed', sans-serif`, w=px+4, h=px+8; Z=ZIF[id]={ w, h, k, b:[], cv:mk(w*10*k,h*k,g=>{ g.scale(k,k); g.font=font; g.textAlign="center"; g.textBaseline="middle"; g.lineWidth=2.5; g.strokeStyle="rgba(0,0,0,.7)"; g.fillStyle=TXCOL[col]||"#fff"; for(let i=0;i<10;i++){ g.strokeText(i,(i+.5)*w,h/2); g.fillText(i,(i+.5)*w,h/2); } }) }; const g=Z.cv.getContext("2d"); g.font=font; for(let i=0;i<10;i++) Z.b.push(g.measureText(i).width); }
+  let n=0; const s=String(v); for(let i=0;i<s.length;i++) n+=Z.b[s.charCodeAt(i)-48]; let x=-n/2; for(let i=0;i<s.length;i++){ const d=s.charCodeAt(i)-48, b=Z.b[d]; c.drawImage(Z.cv,d*Z.w*Z.k,0,Z.w*Z.k,Z.h*Z.k,x+b/2-Z.w/2,-Z.h/2,Z.w,Z.h); x+=b; } return true; }
 function render(dt){
   const c=ctx; c.setTransform(DPR,0,0,DPR,0,0);
   if(MCUR) menuStages(dt); if(!G){ if(mwBild(dt)) return; d3Zeigen(false); renderMenu(dt); return; }
@@ -2947,7 +2957,7 @@ function render(dt){
   kick*=Math.pow(.02,dt); const Z=ZOOM*CZ*(1+kick*.06);
   const hw=VW/2/Z, hh=VH/2/Z/TY, x0=camX-hw-80, x1=camX+hw+80, y0=camY-hh-80, y1=camY+hh+80;
   const KZ=DPR*Z, KX=DPR*(VW/2 + sx - camX*Z), KY=DPR*(VH/2 + sy - camY*Z*TY); c.setTransform(KZ,0,0,KZ*TY,KX,KY);
-  if(ANIMQ.length && !BOT.on){ const q=ANIMQ.shift(); q.length>3? heroAnim(q[0],q[1],q[2]) : anim(q[0],q[1],q[2]); }
+  if(ANIMQ.length && !BOT.on){ const q=ANIMQ.shift(); const A=q.length>3? heroAnim(q[0],q[1],q[2]) : anim(q[0],q[1],q[2]); if(D3.d&&D3.d.bereit()&&A) D3.d.vor(A); }
   const D3a=d3Bild(dt,Z,sx,sy); if(D3a){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(KZ,0,0,KZ*TY,KX,KY); } else {
   drawGround(c,Math.max(x0+70,-WORLD-460),Math.max(y0+70,-WORLD-460),Math.min(x1-70,WORLD+460),Math.min(y1-70,WORLD+460)); drawTraps(c,x0,y0,x1,y1); mvDraw(c);
   // craters
@@ -3076,12 +3086,12 @@ function render(dt){
   c.globalCompositeOperation="source-over"; if(!D3a) drawGodsAfter(c); c.globalCompositeOperation="lighter";
   // particles
   let lastC=-1; const soft=QUAL>.65;
-  for(let i=0;i<MAXPT;i++){ const l=pt.l[i]; if(l<=0) continue; const x=pt.x[i], y=pt.y[i]; if(x<x0||x>x1||y<y0||y>y1) continue;
+  if(!D3a) for(let i=0;i<MAXPT;i++){ const l=pt.l[i]; if(l<=0) continue; const x=pt.x[i], y=pt.y[i]; if(x<x0||x>x1||y<y0||y>y1) continue;
     const ci=pt.c[i]; if(ci!==lastC){ c.fillStyle=PCOL[ci]; lastC=ci; } const k=l/pt.m[i], s=pt.s[i]*(.4+.6*k); c.globalAlpha=k; if(soft){ const d=s*2.6; c.drawImage(PSPR[ci],x-d/2,y-d/2,d,d); } else c.fillRect(x-s/2,y-s/2,s,s); }
   c.globalAlpha=1; c.globalCompositeOperation="source-over";
   // damage numbers
   c.font="700 12px 'Barlow Condensed', sans-serif"; c.textAlign="center"; c.textBaseline="middle"; c.lineWidth=2.5; c.strokeStyle="rgba(0,0,0,.7)";
-  for(const t of TX){ if(!t.on) continue; const big=t.c===2; c.globalAlpha=Math.min(big?1:.78,t.l*3); if(big) c.font="800 18px 'Barlow Condensed', sans-serif"; c.setTransform(KZ,0,0,KZ,KX+KZ*t.x,KY+KZ*(TY*t.y-22)); c.strokeText(t.v,0,0); c.fillStyle=TXCOL[t.c]||"#fff"; c.fillText(t.v,0,0); if(big) c.font="700 12px 'Barlow Condensed', sans-serif"; }
+  for(const t of TX){ if(!t.on) continue; const big=t.c===2; c.globalAlpha=Math.min(big?1:.78,t.l*3); if(big) c.font="800 18px 'Barlow Condensed', sans-serif"; c.setTransform(KZ,0,0,KZ,KX+KZ*t.x,KY+KZ*(TY*t.y-22)); if(typeof t.v==="number"&&zahl(c,t.v,t.c,big)) continue; c.strokeText(t.v,0,0); c.fillStyle=TXCOL[t.c]||"#fff"; c.fillText(t.v,0,0); if(big) c.font="700 12px 'Barlow Condensed', sans-serif"; }
   c.globalAlpha=1;
   c.setTransform(KZ,0,0,KZ*TY,KX,KY); drawClouds(c,x0,y0,x1,y1); if(QUAL>.55) up(c,camX,camY,()=>drawFlock(c,dt));
   // ---- screen space ----
@@ -3512,7 +3522,7 @@ $("btn-heroes-worlds").addEventListener("click", openWorlds);
 $("btn-heroes-menu").addEventListener("click", ()=>{ toTitle(); });
 $("btn-shop3").addEventListener("click", ()=>{ if(!selGod) return; linkForge(selGod); forgeOpen("ov-heroes"); });
 function startGame(god, god2, m2){ unlockAudio(); setMusic("battle"); lastGod=god; lastGod2=god2||null; CZ=1; NET.fx.length=0; newRun(god, selWorld, god2||null, m2||null); only(null); $("hud").hidden=false; state="play"; lastT=performance.now(); acc=0; warmGods(); renderSlots(); hud(); }
-function warmGods(){ ANIMQ.length=0; for(const p of G.coop?PLS():[G]){ heroAnim(p.god,p.hl||0,G.world==="eis"); if(p.god==="hel") ANIMQ.push(["skelett",0,false]); } animWarm(1,WG().lv>0); if(G.ice&&G.ice.rudel) ANIMQ.push(["wolf",0,"eis"]); }
+function warmGods(){ ANIMQ.length=0; d3Vorrat(); for(const p of G.coop?PLS():[G]){ heroAnim(p.god,p.hl||0,G.world==="eis"); if(p.god==="hel") ANIMQ.push(["skelett",0,false]); } animWarm(1,WG().lv>0); if(G.ice&&G.ice.rudel) ANIMQ.push(["wolf",0,"eis"]); }
 /* ---------------- Laufende Runde speichern (nur Solo) ----------------
    Ein Eintrag pro Spielstand-Platz. Gegner und Geschosse auf dem Feld werden nicht gespeichert:
    die Runde geht mit frischen Gegnern in der gleichen Welle weiter (ein Bosskampf beginnt von vorn). */
@@ -4384,7 +4394,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 67;
+const GAME_VERSION = 68;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio
@@ -4473,7 +4483,7 @@ function simRun(god, opt={}){
 function powerSetup(m){ // Ausbau, der ungefähr zur Machtstufe m passt (nur zum Messen)
   const f=Math.min(1,m/80), g=clamp((m-80)/61,0,1), forge={}; for(const k in META){ const x=META[k].ext||0, b=META[k].max+Math.min(10,x); forge[k]=Math.floor(b*f+Math.max(0,x-10)*g); }
   const n=Math.round(10*f+28*g), ice={}; ICE_SKILLS.slice(0,n).forEach(k=>{ ice[k.id]=true; }); return { forge, hero:Math.round(10*f+10*g), ice }; }
-window.__gw = { storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { update, KN, knapp, storms, allies, D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Start (v57): zwei Sekunden Dunkelheit mit Fenrirs Auge, dann Gebrüll und Titel; Einladungslinks überspringen es ----
 (function introFenrir(){
   const el=$("intro"), tt=$("ov-title"); let done=false, go=false; const t0=performance.now(), DUR=2700;

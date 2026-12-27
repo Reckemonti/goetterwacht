@@ -1,8 +1,14 @@
 # Status
 
-Stand: 27.12.2026, Version 67 (live)
+Stand: 27.12.2026, Version 68 (fertig auf dem Arbeitszweig, wartet auf OK von Nico; live ist Version 67)
 
 ## Zuletzt geändert
+- Version 68 (Claude, Wunsch Nico): **Kein Ruckeln bei vielen Fähigkeiten, weniger Lauftempo bei Vollausbau.**
+  - Ursache: bis 84 Lagen Leuchtflächen übereinander, Shader und Götterbilder luden erst beim ersten Einsatz mitten im Kampf.
+  - Grosse Lichtflecken sammelt eine kleine Lichtkarte (`schein.js`), Ringe und Wellen malen nur ihren Streifen (`marken.js`), das Relief der Figuren wird einmal je Bildstreifen vorgerechnet (`bilder.js`), Funken laufen in einem Aufruf (`funken.js`), Schadenszahlen aus fertigen Ziffern.
+  - Alle Shader werden vor dem Kampf aufgewärmt (`aufwaermen`), Bilder einzeln vorgeladen (`d3Vorrat`). Gleitende Auflösung (`knapp`) greift in weniger als einer halben Sekunde.
+  - Lauftempo: Heldengrad, Flinkheit und die drei Welt-Fähigkeiten geben rund halb so viel, bei Vollausbau 24 bis 36 % langsamer. Gaben im Kampf unverändert.
+  - Test `werkzeuge/last.js`.
 - Version 67 (Claude, Wunsch Nico): **Titel und Nebenseiten neu.**
   - Nebenseiten stehen in der echten 3D-Welt der gewählten Welt (`MW`, `MWS`, `mwBild`): Götter gross auf Runenkreis zwischen Feuerschalen, Texte auf dunklen Tafeln. Der Kampf startet auf der Karte aus der Heldenwahl (`DFRISCH`).
   - **Jeder Torbogen hat einen eigenen Rahmen** (`TOR`, `gateDraw`): Flechtholz, Eis, Felsblöcke, Lavastein, Gruft, Kristallstein.

@@ -1,11 +1,15 @@
 /* Zeichen am Boden: Warnkreise, Kegel, Runenringe, Krater, Fallen, Gebetskreise. Ein einziger Zeichenaufruf, die Form entsteht im Shader. */
 import * as THREE from "three";
 export const M_GLUEH=0, M_WARN=1, M_RING=2, M_BOGEN=3, M_KEGEL=4, M_BALKEN=5, M_RUNE=6, M_KRATER=7, M_ZIEL=8, M_FALLE=9, M_SOG=10, M_SCHEIBE=11, M_WELLE=12, M_HIEB=13, M_LEBEN=14;
-const NMAX=1600;
+const NMAX=1200;
+/* Ein Satz Zeichen: Viereck oder Reifen. Ringe, Wellen und Hiebe malen nur ihren Streifen, nicht die leere Mitte: das spart der Grafikkarte die meiste Arbeit. */
+class Satz { constructor(sz,m,q,ord){ const g=new THREE.InstancedBufferGeometry(); g.setAttribute("position",q.attributes.position); g.setIndex(q.index); this.F=["iA","iB","iC","iD"].map(k=>{ const a=new THREE.InstancedBufferAttribute(new Float32Array(NMAX*4),4); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k,a); return a; }); this.e=new THREE.InstancedBufferAttribute(new Float32Array(NMAX*2),2); this.e.setUsage(THREE.DynamicDrawUsage); g.setAttribute("iE",this.e); this.F.push(this.e); this.g=g; this.n=0; this.me=new THREE.Mesh(g,m); this.me.frustumCulled=false; this.me.renderOrder=ord; sz.add(this.me); }
+  zu(){ this.g.instanceCount=this.n; this.me.visible=this.n>0; if(this.n) for(const a of this.F){ a.clearUpdateRanges(); a.addUpdateRange(0,this.n*a.itemSize); a.needsUpdate=true; } } }
+const reifen=()=>{ const n=44, p=[], ix=[]; for(let i=0;i<=n;i++) for(let k=0;k<2;k++) p.push(Math.cos(i/n*Math.PI*2),Math.sin(i/n*Math.PI*2),k); for(let i=0;i<n;i++){ const a=i*2; ix.push(a,a+1,a+3,a,a+3,a+2); } const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); g.setIndex(ix); return g; };
 export class Marken {
-  constructor(sz,welt){ this.w=welt; const g=new THREE.InstancedBufferGeometry(), q=new THREE.PlaneGeometry(2,2); g.setAttribute("position",q.attributes.position); g.setIndex(q.index); const mk=n=>{ const a=new THREE.InstancedBufferAttribute(new Float32Array(NMAX*n),n); a.setUsage(THREE.DynamicDrawUsage); return a; }; this.a=mk(4); this.b=mk(4); this.c=mk(4); this.d=mk(4); g.setAttribute("iA",this.a); g.setAttribute("iB",this.b); g.setAttribute("iC",this.c); g.setAttribute("iD",this.d); this.g=g; this.n=0;
-    const m=new THREE.ShaderMaterial({ side:THREE.DoubleSide, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneMinusSrcAlphaFactor, uniforms:{ zeit:welt.u.zeit }, vertexShader:`attribute vec4 iA,iB,iC,iD; varying vec2 vP; varying vec2 vS; varying vec4 vC,vD;
-void main(){ vP=position.xy*1.12; vS=iB.xy; vC=iC; vD=iD; vec2 p=position.xy*1.12*iB.xy; float c=cos(iB.z), s=sin(iB.z); vec3 w=vec3(iA.x+p.x*c-p.y*s, iA.y+3.+iB.w, iA.z+p.x*s+p.y*c); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); gl_Position.z-=iA.w*gl_Position.w; }`,
+  constructor(sz,welt,schein){ this.w=welt; this.schein=schein;
+    const m=new THREE.ShaderMaterial({ side:THREE.DoubleSide, depthWrite:false, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneMinusSrcAlphaFactor, uniforms:{ zeit:welt.u.zeit }, vertexShader:`attribute vec4 iA,iB,iC,iD; attribute vec2 iE; varying vec2 vP; varying vec2 vS; varying vec4 vC,vD;
+void main(){ vP=iE.y>0.?position.xy*(position.z>.5?iE.y*1.004:iE.x):position.xy*1.12; vS=iB.xy; vC=iC; vD=iD; vec2 p=vP*iB.xy; float c=cos(iB.z), s=sin(iB.z); vec3 w=vec3(iA.x+p.x*c-p.y*s, iA.y+3.+iB.w, iA.z+p.x*s+p.y*c); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); gl_Position.z-=iA.w*gl_Position.w; }`,
     fragmentShader:`uniform float zeit; varying vec2 vP,vS; varying vec4 vC,vD;
 float ring(float r,float m,float b,float aa){ return 1.-smoothstep(b-aa,b+aa,abs(r-m)); }
 void main(){ int t=int(vD.x+.5); vec2 p=vP; float r=length(p), an=atan(p.y,p.x), aa=max(fwidth(r),.002)*1.2, px=1./max(vS.x,1.), a=0., add=.6; vec3 c=vC.rgb; float k=vD.y, k2=vD.z;
@@ -29,7 +33,7 @@ void main(){ int t=int(vD.x+.5); vec2 p=vP; float r=length(p), an=atan(p.y,p.x),
 #include <colorspace_fragment>
    return; }
  else if(t==10){ float s=sin(an*3.+r*9.+zeit*7.); a=smoothstep(1.,.75,r)*(.55+.45*smoothstep(.2,.9,s)*r); c=mix(vec3(.0),vC.rgb*1.4,smoothstep(.3,1.,r)*(.35+.65*smoothstep(.2,.9,s))); add=.1; }
- else if(t==12){ float q=k+.022*sin(an*9.+k2)+.014*sin(an*23.-k2*2.)-r, st=.72+.28*sin(an*41.+k2*3.); a=smoothstep(-.012,.004,q)*(exp(-max(q,0.)*24.)*1.15+exp(-max(q,0.)*5.5)*.34*st); c*=1.+1.6*exp(-abs(q)*42.); add=.72; }
+ else if(t==12){ float q=k+.022*sin(an*9.+k2)+.014*sin(an*23.-k2*2.)-r, st=.72+.28*sin(an*41.+k2*3.); a=smoothstep(-.012,.004,q)*(exp(-max(q,0.)*24.)*1.15+exp(-max(q,0.)*5.5)*.34*st*smoothstep(.40,.22,q)); c*=1.+1.6*exp(-abs(q)*42.); add=.72; }
  else if(t==13){ float w=abs(vD.w), d=mod((k-an)*sign(vD.w),6.28319), h=clamp(1.-d/k2,0.,1.)*step(d,k2), in0=.97-w*pow(h,.6), b=smoothstep(in0,.97,r)*smoothstep(.99,.965,r); a=b*b*pow(h,1.2)*(.8+.2*sin(r*70.+an*2.)); float ke=exp(-abs(.95-r)*34.)*h*h*step(r,.985); a+=ke*.7; c=mix(c,vec3(1.),ke*.55)*(1.+1.8*ke); add=.7; }
  else if(t==14){ // Lebensring: roter Bogen schrumpft nach vorne zusammen und wird dunkler, darunter Schatten und dunkle Rille
    float w=abs(atan(p.x,p.y))/3.14159, d=5.2*px, rr=1.-d, rille=ring(r,rr,d*.5+1.3*px,aa), an2=ring(r,rr,d*.5,aa)*smoothstep(k+.012,k-.004,w)*step(.002,k); a=max(.5*smoothstep(1.05,.2,r),rille*.8); c=vec3(0.); float gold=k2*ring(r,1.02,1.1*px,aa); c=mix(c,vC.rgb*(.45+.95*k),an2); a=max(a,an2*.97); c=mix(c,vec3(1.5,.85,.12),gold); a=max(a,gold); add=0.; }
@@ -38,9 +42,12 @@ void main(){ int t=int(vD.x+.5); vec2 p=vP; float r=length(p), an=atan(p.y,p.x),
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` });
-    this.me=new THREE.Mesh(g,m); this.me.frustumCulled=false; this.me.renderOrder=2; sz.add(this.me); }
-  auf(){ this.n=0; }
+    this.flach=new Satz(sz,m,new THREE.PlaneGeometry(2,2),2); this.rund=new Satz(sz,m,reifen(),2.05); }
+  get n(){ return this.flach.n+this.rund.n; }
+  auf(){ this.flach.n=this.rund.n=0; this.schein.auf(); }
   /* t Form, x/y Ort, rx/ry Halbmesser, dr Drehung, rgb 0..1, a Deckkraft, k/k2/k3 Formwerte */
-  setze(t,x,y,rx,ry,dr,r,g,b,a,k=0,k2=0,k3=1,vor=.012,hoch=0){ const i=this.n; if(i>=NMAX||a<=.004) return; this.n++; const j=i*4, A=this.a.array,B=this.b.array,C=this.c.array,D=this.d.array; A[j]=x; A[j+1]=this.w.hoehe(x,y); if(A[j+1]<0) A[j+1]=0; A[j+2]=y; A[j+3]=vor; B[j]=rx; B[j+1]=ry; B[j+2]=dr; B[j+3]=hoch; C[j]=r*r; C[j+1]=g*g; C[j+2]=b*b; C[j+3]=a; D[j]=t; D[j+1]=k; D[j+2]=k2; D[j+3]=k3; }
-  zu(){ this.g.instanceCount=this.n; this.me.visible=this.n>0; for(const a of [this.a,this.b,this.c,this.d]){ a.clearUpdateRanges(); a.addUpdateRange(0,this.n*4); a.needsUpdate=true; } }
+  setze(t,x,y,rx,ry,dr,r,g,b,a,k=0,k2=0,k3=1,vor=.012,hoch=0){ if(a<=.004) return; if(t===M_GLUEH&&rx*ry>900){ this.schein.setze(x,y,rx,ry,r,g,b,a); return; }
+    let in0=0, aus=0; const px=1/Math.max(rx,1); if(t===M_WELLE){ in0=k-.42; aus=k+.055; } else if(t===M_HIEB){ in0=.96-Math.max(Math.abs(k3),.15); aus=1; } else if(t===M_RING||t===M_BOGEN){ const q=t===M_RING?k:k2; in0=.97-9*q*px; aus=1.03+7.5*q*px; }
+    const S=aus>0?this.rund:this.flach, i=S.n; if(i>=NMAX) return; S.n++; const j=i*4, A=S.F[0].array,B=S.F[1].array,C=S.F[2].array,D=S.F[3].array,E=S.e.array; A[j]=x; A[j+1]=Math.max(0,this.w.hoehe(x,y)); A[j+2]=y; A[j+3]=vor; B[j]=rx; B[j+1]=ry; B[j+2]=dr; B[j+3]=hoch; C[j]=r*r; C[j+1]=g*g; C[j+2]=b*b; C[j+3]=a; D[j]=t; D[j+1]=k; D[j+2]=k2; D[j+3]=k3; E[i*2]=Math.max(0,in0); E[i*2+1]=aus; }
+  zu(){ this.flach.zu(); this.rund.zu(); }
 }
