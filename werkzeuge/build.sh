@@ -6,4 +6,5 @@ cd "$(dirname "$0")/.." || exit 1
   printf '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">\n<link rel="apple-touch-icon" href="icon-180.png">\n'
   printf '<meta name="theme-color" content="#070b12">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Götterwacht">\n'
   printf '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%%}[hidden]{display:none!important}</style>\n</head>\n<body>\n'
+  printf '<script src="gw3d.js?v=%s"></script>\n' "$(cksum < gw3d.js | cut -d' ' -f1)"
   cat quelle-claude-artifact.html; printf '\n</body>\n</html>\n'; } > index.neu && mv index.neu index.html

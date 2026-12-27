@@ -14,6 +14,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
+<script src="gw3d.js?v=1256108736"></script>
 <title>Götterwacht</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +37,7 @@ body{background:var(--night);color:var(--ink);font:16px/1.4 var(--font-ui);overf
   padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
   -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 canvas#game{position:fixed;inset:0;width:100%;height:100%;display:block;background:var(--night)}
+canvas#game3d{position:fixed;inset:0;width:100%;height:100%;display:block}canvas#game.an3d{background:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .coin-token{width:58px;height:58px;margin:12px auto;border:2px solid #c89a35;border-radius:50%;display:grid;place-items:center;color:#f2c14e;background:radial-gradient(circle at 35% 30%,#fff1b0,#b8860b 70%);font:700 27px serif;text-shadow:0 1px 2px #533d06;box-shadow:0 0 22px rgba(242,193,78,.28)}
@@ -320,6 +322,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
 #intro{background:none}#intro .skip{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font:600 15px var(--font-ui);color:#a99f99}
 </style>
 
+<canvas id="game3d" aria-hidden="true" hidden></canvas>
 <canvas id="game" aria-label="Spielfeld"></canvas>
 
 <div id="hud" hidden>
@@ -504,7 +507,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    GÖTTERWACHT  —  wave survival, canvas 2D, pooled entities
    ================================================================ */
 const $ = id => document.getElementById(id);
-const cv = $("game"), ctx = cv.getContext("2d", { alpha:false });
+const cv = $("game"), ctx = cv.getContext("2d", { alpha:true });
 const TAU = Math.PI*2, rnd = (a,b)=>a+Math.random()*(b-a), ri = (a,b)=>Math.floor(rnd(a,b+1)), clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const pick = arr => arr[Math.floor(Math.random()*arr.length)];
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
@@ -2751,15 +2754,15 @@ function heroFrame(){ const W=G.weapons; let r=0; if(G.atkT>0) r=4+clamp(Math.fl
 const BASEW=["smash","cleave","thrust","scythe"], HERO_D=112*HK;
 function drawPlayer(c){
   if(G.down){ drawDown(c); return; }
-  const FX=GODFX[G.god], A=heroAnim(G.god,G.hl||0,G.world==="eis"), [hf,hr]=heroFrame(), pb=G.moving?0:Math.sin(T*3)*.8, D=HERO_D;
-  drawMins(c);
+  const FX=GODFX[G.god], A=D3.an?null:heroAnim(G.god,G.hl||0,G.world==="eis"), [hf,hr]=heroFrame(), pb=G.moving?0:Math.sin(T*3)*.8, D=HERO_D;
+  if(!D3.an){ drawMins(c);
   c.globalCompositeOperation="lighter"; c.globalAlpha=.3; c.drawImage(GLOW[FX.glow],G.x-50,G.y-46,100,100); c.globalAlpha=1; c.globalCompositeOperation="source-over";
   { const blink=G.inv>0 && Math.floor(T*20)%2, hit=G.hurtT>0; c.save(); c.translate(G.x,G.y-zAt(G.x,G.y)/TY); c.scale(1,1/TY); c.translate(0,-pb); if(G.facing<0) c.scale(-1,1); if(G.atkT>.18){ const q=(G.atkT-.18)/.12; c.scale(1+.1*q,1-.06*q); } if(blink) c.globalAlpha=.45;
-    blit(c,A,A.img,hf,hr,D); if(hit){ c.globalAlpha=Math.min(.75,G.hurtT*4); blit(c,A,A.flash,hf,hr,D); } c.restore(); c.globalAlpha=1; }
+    blit(c,A,A.img,hf,hr,D); if(hit){ c.globalAlpha=Math.min(.75,G.hurtT*4); blit(c,A,A.flash,hf,hr,D); } c.restore(); c.globalAlpha=1; } }
   if((G.hl||0)>=10){ c.globalCompositeOperation="lighter"; for(let k=0;k<5;k++){ const a=T*1.6+k/5*TAU, r=26+3*Math.sin(T*3+k), sx=G.x+Math.cos(a)*r, sy=G.y-4+Math.sin(a)*r*.45-pb; c.globalAlpha=.55+.35*Math.sin(T*6+k); c.drawImage(GLOW.gold,sx-7,sy-7,14,14); } c.globalAlpha=1; c.globalCompositeOperation="source-over"; }   // Heldenstufe 10: goldene Funken
   const W=G.weapons;
   // charge indicators of the base attacks
-  for(const id of BASEW){ const w=W[id]; if(!w) continue; const k=w.c||0, D=WEAP[id], col= w.lvl>=6 ? VT[Math.min(5,w.lvl-4)].trail : id==="scythe"?"110,255,190":id==="cleave"?"255,190,70":id==="smash"?"150,215,255":"190,240,255";
+  if(!D3.an) for(const id of BASEW){ const w=W[id]; if(!w) continue; const k=w.c||0, D=WEAP[id], col= w.lvl>=6 ? VT[Math.min(5,w.lvl-4)].trail : id==="scythe"?"110,255,190":id==="cleave"?"255,190,70":id==="smash"?"150,215,255":"190,240,255";
     { const R=L(D.rad,w.lvl)*G.area; c.strokeStyle=`rgba(${col},.3)`; c.lineWidth=1.5; c.beginPath(); c.arc(G.x,G.y,R,0,TAU); c.stroke();
       c.strokeStyle=`rgba(${col},${.5+k*.4})`; c.lineWidth=3; c.beginPath(); c.arc(G.x,G.y,R,-Math.PI/2,-Math.PI/2+k*TAU); c.stroke();
       if(k>.75){ c.fillStyle=`rgba(${col},${(k-.75)*.5})`; c.beginPath(); c.arc(G.x,G.y,R,0,TAU); c.fill(); } } }
@@ -2768,8 +2771,8 @@ function drawPlayer(c){
   if(G.shield){ c.strokeStyle=`rgba(255,215,120,${.5+.2*Math.sin(T*5)})`; c.lineWidth=2.5; c.beginPath(); c.arc(G.x,G.y,30,0,TAU); c.stroke(); c.globalCompositeOperation="lighter"; c.globalAlpha=.25; c.drawImage(GLOW.gold,G.x-36,G.y-36,72,72); c.globalAlpha=1; c.globalCompositeOperation="source-over"; }
   if(G.bearT>0){ c.globalCompositeOperation="lighter"; c.globalAlpha=.4; c.drawImage(GLOW.fire,G.x-50,G.y-50,100,100); c.globalAlpha=1; c.globalCompositeOperation="source-over"; }
   if(G.sk&&G.sk.raben) for(const r of G.ravens){ c.save(); c.translate(r.x,r.y-60); c.scale(1,1/TY); c.rotate(r.dive>0?Math.atan2(r.ty-r.sy,r.tx-r.sx)+Math.PI/2:r.a+Math.PI); const fl=1+.15*Math.sin(T*20); c.scale(fl,1); c.drawImage(SPR.raven,-16,-16,32,32); c.restore(); }
-  if(G.einh) for(const h of G.einh){ c.globalCompositeOperation="lighter"; c.globalAlpha=.5; c.drawImage(GLOW.frost,h.x-40,h.y-40,80,80); c.globalAlpha=.75; c.save(); c.translate(h.x,h.y); c.scale(1,1/TY); if(h.face<0) c.scale(-1,1); { const A=heroAnim("ulfr",0), f=Math.floor(T*12)%AW, r=1+Math.floor(T*14)%8; c.drawImage(A.flash.rows[r],f*A.S,0,A.S,A.S,-46*HK,-50*HK,92*HK,92*HK); } c.restore(); c.globalAlpha=1; c.globalCompositeOperation="source-over"; }
-  { for(const p of G.pack||[]){ const A=anim("wolf",0,"eis"), f=Math.floor(((p.bob%TAU)+TAU)%TAU/TAU*AW)%AW, s=72; c.globalCompositeOperation="lighter"; c.globalAlpha=.4; c.drawImage(GLOW.frost,p.x-36,p.y-36,72,72); c.globalCompositeOperation="source-over"; c.globalAlpha=1;
+  if(G.einh&&!D3.an) for(const h of G.einh){ c.globalCompositeOperation="lighter"; c.globalAlpha=.5; c.drawImage(GLOW.frost,h.x-40,h.y-40,80,80); c.globalAlpha=.75; c.save(); c.translate(h.x,h.y); c.scale(1,1/TY); if(h.face<0) c.scale(-1,1); { const A=heroAnim("ulfr",0), f=Math.floor(T*12)%AW, r=1+Math.floor(T*14)%8; c.drawImage(A.flash.rows[r],f*A.S,0,A.S,A.S,-46*HK,-50*HK,92*HK,92*HK); } c.restore(); c.globalAlpha=1; c.globalCompositeOperation="source-over"; }
+  { if(!D3.an) for(const p of G.pack||[]){ const A=anim("wolf",0,"eis"), f=Math.floor(((p.bob%TAU)+TAU)%TAU/TAU*AW)%AW, s=72; c.globalCompositeOperation="lighter"; c.globalAlpha=.4; c.drawImage(GLOW.frost,p.x-36,p.y-36,72,72); c.globalCompositeOperation="source-over"; c.globalAlpha=1;
       c.save(); c.translate(p.x,p.y); c.scale(1,1/TY); if(p.face<0) c.scale(-1,1); c.drawImage(A.img,f*A.S,0,A.S,A.S,-s/2,-s*.54,s,s); c.restore(); c.globalAlpha=1; }
     if(G.chillT>0){ c.strokeStyle=`rgba(170,230,255,${.35+.4*Math.min(1,G.chillT)})`; c.lineWidth=2; c.beginPath(); for(let i=0;i<6;i++){ const a=i/6*TAU+T; c.moveTo(G.x+Math.cos(a)*20,G.y+Math.sin(a)*20); c.lineTo(G.x+Math.cos(a)*30,G.y+Math.sin(a)*30); } c.stroke(); } }
   if(G.vidar&&G.vidar.st!=="away") up(c,G.vidar.x,G.vidar.y,()=>drawVidar(c));
@@ -2804,17 +2807,41 @@ function drawPlayer(c){
   if(G.coop) up(c,G.x,G.y,()=>{ c.font="bold 13px system-ui, sans-serif"; c.textAlign="center"; c.textBaseline="alphabetic"; { const tg=PTAG(G.pid); c.lineWidth=3; c.strokeStyle="rgba(0,0,0,.65)"; c.strokeText(tg,G.x,G.y-46); c.fillStyle=PCOLS[G.pid]; c.fillText(tg,G.x,G.y-46); if(netCoop() && G.pid!==localPid()){ const w=44; c.fillStyle="rgba(0,0,0,.6)"; c.fillRect(G.x-w/2-1,G.y-42,w+2,5); c.fillStyle=G.hp<G.maxHp*.35?"#ff5a48":"#59e39a"; c.fillRect(G.x-w/2,G.y-41,w*clamp(G.hp/G.maxHp,0,1),3); } } });
 }
 function drawDown(c){ // Koop: gefallener Spieler liegt am Boden, der Ring zeigt das Wiederbeleben
-  const A=heroAnim(G.god,G.hl||0,G.world==="eis"), D=HERO_D, k=Math.min(1,(G.revT||0)/REV_T); drawMins(c);
-  c.save(); c.globalAlpha=.5; c.translate(G.x,G.y+10); c.scale(1,1/TY); c.rotate(-Math.PI/2); c.drawImage(A.img.rows[0],AW*A.S,0,A.S,A.S,-D/2,-D*.54,D,D); c.restore(); c.globalAlpha=1;
+  const k=Math.min(1,(G.revT||0)/REV_T);
+  if(!D3.an){ const A=heroAnim(G.god,G.hl||0,G.world==="eis"), D=HERO_D; drawMins(c); c.save(); c.globalAlpha=.5; c.translate(G.x,G.y+10); c.scale(1,1/TY); c.rotate(-Math.PI/2); c.drawImage(A.img.rows[0],AW*A.S,0,A.S,A.S,-D/2,-D*.54,D,D); c.restore(); c.globalAlpha=1; }
   c.strokeStyle=`rgba(255,255,255,${.2+.1*Math.sin(T*4)})`; c.lineWidth=3; c.beginPath(); c.arc(G.x,G.y,REV_R,0,TAU); c.stroke();
   if(k>0){ c.strokeStyle="rgba(242,193,78,.95)"; c.lineWidth=5; c.beginPath(); c.arc(G.x,G.y,REV_R,-Math.PI/2,-Math.PI/2+k*TAU); c.stroke(); }
   c.font="bold 13px system-ui, sans-serif"; c.textAlign="center"; c.textBaseline="alphabetic"; c.fillStyle=PCOLS[G.pid]; up(c,G.x,G.y-REV_R,()=>c.fillText(`${PTAG(G.pid)} ✚ wiederbeleben`, G.x, G.y-REV_R-8));
 }
 const PZ=14, scrA=(x,y)=>Math.atan2(y*TY,x);   // Geschosse fliegen auf Brusthöhe
 const DL=[], PLD=[0,1,2].map(pid=>({ pid, dk:2, dy:0 })), byDepth=(a,b)=>a.dy-b.dy;
+/* ---------------- Echte 3D-Ansicht (v62) ----------------
+   gw3d.js (Quelle: quelle-3d/) zeichnet Gelände, Kulissen, Zeichen am Boden und alle Figuren mit der Grafikkarte unter diese Fläche. Hier darüber bleiben Geschosse, Blitze, Zahlen und Anzeigen.
+   Fehlt die Datei oder die Grafikkarte, zeichnet das Spiel wie bisher in 2D. Zu langsam: erst weniger Schatten und Gras, dann 2D. */
+const D3={ d:null, an:false, tot:"", stufe:3, lt:0, gt:0, sum:0, n:0 };
+const D3Q=new URLSearchParams(location.search).get("3d");
+const d3Pref=()=>{ try{ return localStorage.getItem("gw_3d")||"auto"; }catch(e){ return "auto"; } };
+function d3Geist(){ return { MOBILE, zwang:D3Q==="1"||d3Pref()==="hoch", WORLD, SDF, DN, DC, HILLH, PAL, ATKL, E, nz:nzS, T:()=>T, G:()=>G, ver:()=>mapVer, welt:()=>decorWorld, terr:()=>TERR, decor:()=>DECOR, falle:()=>WG().trap, ziel:()=>MV.on&&MV.g===G?MV:null, krater:()=>craters, becken:()=>pools, teles:()=>teles, gefallen:()=>ghosts, schreine:()=>G.shrines||[], gottRgb:id=>(GODC[id]||GODC.donar).rgb,
+  spieler:()=>{ D3P.length=0; for(let k=0;k<(G.coop?G.np:1);k++){ const p=G.coop?PLk(k):G; if(!p.gone) D3P.push(p); } return D3P; }, alleSpieler(){ return this.spieler(); }, look:(id,l)=>LOOK[id]&&l>0?LOOK[id][Math.min(20,l)]:null, tint:()=>D3TINT[G.world]||null,
+  ladung:p=>{ let k=0; for(const id of BASEW) if(p.weapons[id]) k=Math.max(k,p.weapons[id].c||0); return k; },
+  ringe:(p,f)=>{ for(const id of BASEW){ const w=p.weapons[id]; if(!w) continue; f(L(WEAP[id].rad,w.lvl)*p.area,w.c||0,w.lvl>=6?VT[Math.min(5,w.lvl-4)].trail:id==="scythe"?"110,255,190":id==="cleave"?"255,190,70":id==="smash"?"150,215,255":"190,240,255"); } } }; }
+const D3P=[], D3TINT={ eis:[.5,.78,1,.3], jotun:[.68,.62,.38,.22], muspel:[1,.4,.12,.3], helheim:[.2,.9,.6,.26], ragnarok:[.66,.3,1,.28] };
+function d3Start(){ if(D3.d||D3.tot) return D3.d; const w=d3Pref(); if(D3Q==="0"||(w==="aus"&&D3Q!=="1")){ D3.tot="aus"; return null; } if(!window.GW3D){ D3.tot="Datei fehlt"; return null; }
+  try{ D3.d=window.GW3D.start($("game3d"),d3Geist()); if(w==="mittel"){ D3.d.setStufe(2); } D3.stufe=D3.d.stufe; $("game3d").addEventListener("webglcontextlost",e=>{ e.preventDefault(); d3Aus("Grafikkarte weg"); }); }catch(e){ D3.tot=String(e&&e.message||e); D3.d=null; } return D3.d; }
+function d3Aus(grund){ D3.tot=grund||"aus"; D3.an=false; D3.d=null; $("game3d").hidden=true; cv.classList.remove("an3d"); }
+function d3Zeigen(an){ if(D3.an===an) return; D3.an=an; $("game3d").hidden=!an; cv.classList.toggle("an3d",an); }
+function d3Oben(c,x0,y0,x1,y1){ // was in 3D über den Figuren in der 2D-Fläche bleibt
+  for(const h of G.shrines){ if(h.x<x0-60||h.x>x1+60||h.y<y0-60||h.y>y1+120) continue; c.globalAlpha=Math.min(1,h.life/3); up(c,h.x,h.y,()=>{ c.fillStyle=h.col; c.font="bold 26px 'Noto Sans Runic', serif"; c.textAlign="center"; c.textBaseline="middle"; c.strokeStyle="rgba(0,0,0,.6)"; c.lineWidth=4; c.strokeText(h.rune,h.x,h.y-86+Math.sin(T*3)*4); c.fillText(h.rune,h.x,h.y-86+Math.sin(T*3)*4); }); c.globalAlpha=1; }
+  if(WG().trap==="schlot"&&Math.random()<.5) for(const t of TERR) if(t.k==="trap"&&!(t.cd>0)&&t.x>x0&&t.x<x1&&t.y>y0&&t.y<y1&&Math.random()<.12) particle(t.x+rnd(-12,12),t.y,rnd(-10,10),-rnd(40,100),.8,3,PIDX.fire);
+  for(const e of E){ if(!e.on||!(e.frozen>0)||e.x<x0||e.x>x1||e.y<y0||e.y>y1) continue; const s=e.scale*42; c.globalCompositeOperation="lighter"; c.globalAlpha=.35; c.drawImage(GLOW.frost,e.x-s*.6,e.y-s*.75,s*1.2,s*1.2); } c.globalAlpha=1; c.globalCompositeOperation="source-over";
+  for(let k=0;k<(G.coop?G.np:1);k++){ const p=G.coop?PLk(k):G; if(p.gone) continue; if(G.coop){ const was=G.pid; toP(k); drawPlayer(c); toP(was); } else drawPlayer(c); } }
+function d3Bild(dt,Z,sx,sy){ if(!d3Start()) return false; try{ const neu=!D3.d.bereit(); D3.d.bild({ camX, camY, Z, sx, sy, VW, VH, dpr:DPR, dt }); d3Zeigen(true);
+    // Tempo beobachten: dauerhaft unter 38 Bildern je Sekunde → eine Stufe tiefer, zuletzt zurück auf 2D
+    if(neu||document.hidden||D3Q==="1"){ D3.gt=0; D3.sum=D3.n=0; } else if(dt>0&&state==="play"){ D3.gt+=dt; if(D3.gt>3){ D3.sum+=dt; D3.n++; if(D3.sum>4){ const f=D3.n/D3.sum; D3.sum=D3.n=0; if(f<38){ if(D3.stufe>1){ D3.d.setStufe(--D3.stufe); D3.gt=0; } else if(f<24&&d3Pref()==="auto") d3Aus("zu langsam"); } } } }
+    return D3.an; }catch(e){ console.error("3D:",e); d3Aus(String(e&&e.message||e)); return false; } }
 function render(dt){
   const c=ctx; c.setTransform(DPR,0,0,DPR,0,0);
-  if(MCUR) menuStages(dt); if(!G){ renderMenu(dt); return; }
+  if(MCUR) menuStages(dt); if(!G){ d3Zeigen(false); renderMenu(dt); return; }
   const OWN = G.coop&&netCoop()? meP() : G, CC = netCoop()? OWN : ctr();
   if(G.coop && !netCoop()){ const o=G.p2, need=Math.max(1, Math.abs(G.x-o.x)/Math.max(200,VW/ZOOM-200), Math.abs(G.y-o.y)/Math.max(200,VH/ZOOM/TY-240)); CZ+=(clamp(1/need,CZMIN,1)-CZ)*Math.min(1,dt*4); } else CZ=1;
   camX += (CC.x-camX)*Math.min(1,dt*9); camY += (CC.y-camY)*Math.min(1,dt*9);
@@ -2822,7 +2849,8 @@ function render(dt){
   kick*=Math.pow(.02,dt); const Z=ZOOM*CZ*(1+kick*.06);
   const hw=VW/2/Z, hh=VH/2/Z/TY, x0=camX-hw-80, x1=camX+hw+80, y0=camY-hh-80, y1=camY+hh+80;
   const KZ=DPR*Z, KX=DPR*(VW/2 + sx - camX*Z), KY=DPR*(VH/2 + sy - camY*Z*TY); c.setTransform(KZ,0,0,KZ*TY,KX,KY);
-  if(ANIMQ.length && !BOT.on){ const q=ANIMQ.shift(); q.length>3? heroAnim(q[0],q[1],q[2]) : anim(q[0],q[1],q[2]); }
+  if(ANIMQ.length && !BOT.on && !D3.an){ const q=ANIMQ.shift(); q.length>3? heroAnim(q[0],q[1],q[2]) : anim(q[0],q[1],q[2]); }
+  const D3a=d3Bild(dt,Z,sx,sy); if(D3a){ c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cv.width,cv.height); c.setTransform(KZ,0,0,KZ*TY,KX,KY); } else {
   drawGround(c,Math.max(x0+70,-WORLD-460),Math.max(y0+70,-WORLD-460),Math.min(x1-70,WORLD+460),Math.min(y1-70,WORLD+460)); drawTraps(c,x0,y0,x1,y1); mvDraw(c);
   // craters
   for(const k of craters){ if(k.x<x0-k.r||k.x>x1+k.r||k.y<y0-k.r||k.y>y1+k.r) continue; const a=Math.min(1,k.t/2); c.globalAlpha=a; c.drawImage(CRATER,k.x-k.r*1.3,k.y-k.r*1.3,k.r*2.6,k.r*2.6);
@@ -2850,6 +2878,7 @@ function render(dt){
   for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on||(e.st!=="melee"&&e.st!=="aim")||e.x<x0||e.x>x1||e.y<y0||e.y>y1) continue;
     if(e.st==="melee"){ const k=1-e.stT/e.stM; disc(c,e.mx,e.my,e.mr,"255,60,40",.35+k*.6); }
     else { const k=1-e.stT/.7; c.save(); c.translate(e.x,e.y); c.rotate(e.aimA); c.fillStyle=`rgba(255,60,40,${.15+k*.35})`; c.fillRect(0,-2,420,4); c.restore(); } }
+  }
   // pickups
   const bob=Math.sin(T*5)*2;
   for(const g of GM){ if(!g.on||g.x<x0||g.x>x1||g.y<y0||g.y>y1) continue;
@@ -2859,16 +2888,18 @@ function render(dt){
     else { const img = g.k==="chest"?SPR.chest: g.k==="meat"?SPR.meat: null;
       c.globalCompositeOperation="lighter"; c.drawImage(g.k==="chest"?GLOW.gold:g.k==="magnet"?GLOW.violet:GLOW.red,g.x-30,g.y-30,60,60); c.globalCompositeOperation="source-over";
       if(img) c.drawImage(img,g.x-img.width/2,g.y-img.height/2+bob); else { c.fillStyle="#c08bff"; c.font="bold 22px 'Noto Sans Runic', serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText("ᚷ",g.x,g.y+bob); } } },8); }
+  let moved=false; const base=()=>{ if(moved){ c.setTransform(KZ,0,0,KZ*TY,KX,KY); moved=false; } }; const ox=OWN.x, oy=OWN.y;
+  if(D3a) d3Oben(c,x0,y0,x1,y1); else {
   // Gefallene: kippen um und zerfallen
   for(const h of ghosts){ if(h.x<x0||h.x>x1||h.y<y0||h.y>y1) continue; const A=anim(h.kind,h.tier,h.ice), q=1-h.t/h.m, D=h.s*47.6*1.72, fl=1-(1-q)*(1-q);
     c.save(); c.translate(h.x,h.y+6*fl); c.scale(1,1/TY); if(h.face<0) c.scale(-1,1); c.rotate(-fl*1.25); c.scale(1,1-.25*q); c.globalAlpha=Math.min(1,(1-q)*1.6); blit(c,A,A.img,h.fr,0,D); if(q<.35){ c.globalAlpha=(1-q/.35)*.9; blit(c,A,A.flash,h.fr,0,D); } c.restore(); } c.globalAlpha=1;
   // Schatten, dann alles Aufrechte nach Tiefe: Bäume, Gegner, Schreine und Spieler verdecken sich richtig
-  let moved=false; const base=()=>{ if(moved){ c.setTransform(KZ,0,0,KZ*TY,KX,KY); moved=false; } }; DL.length=0;
+  DL.length=0;
   for(let i=0;i<MAXE;i++){ const e=E[i]; if(!e.on||e.x<x0||e.x>x1||e.y<y0||e.y>y1+60) continue; DL.push(e); e.dk=1; e.dy=e.y; const w=e.scale*(e.boss?52:46); c.globalAlpha=e.kind==="geist"?.35:.8; c.drawImage(SHW,e.x-w*.42,e.y+e.scale*9,w,w*.5); } c.globalAlpha=1;
   { let a=0, b=DECOR.length; while(a<b){ const m=(a+b)>>1; if(DECOR[m].y<y0) a=m+1; else b=m; } for(;a<DECOR.length&&DECOR[a].y<y1+170;a++){ const d=DECOR[a]; if(d.x<x0-10||d.x>x1+10) continue; d.dk=0; d.dy=d.y; DL.push(d); } }
   for(const h of G.shrines){ if(h.x<x0-60||h.x>x1+60||h.y<y0-60||h.y>y1+120) continue; h.dk=3; h.dy=h.y; DL.push(h); }
   for(let k=0;k<(G.coop?G.np:1);k++){ const p=G.coop?PLk(k):G; if(p.gone) continue; const w=66; c.globalAlpha=.85; c.drawImage(SHW,p.x-w*.42,p.y+14,w,w*.5); c.globalAlpha=1; PLD[k].dk=2; PLD[k].dy=p.y+2; DL.push(PLD[k]); }
-  DL.sort(byDepth); const ox=OWN.x, oy=OWN.y;
+  DL.sort(byDepth);
   for(const e of DL){ if(e.dk===0){ base(); if(e.y>oy+6&&e.y<oy+215&&Math.abs(e.x-ox)<62&&SPR3[e.k].h>70) c.globalAlpha=.36; drawDecor(c,e); c.globalAlpha=1; continue; }
     if(e.dk===3){ base(); const h=e; c.globalAlpha=Math.min(1,h.life/3); up(c,h.x,h.y,()=>{ const S=SPR3.runepillar; c.drawImage(S.cv,h.x-S.w*.42,h.y-S.h*.78,S.w*.84,S.h*.84); c.fillStyle=h.col; c.font="bold 24px 'Noto Sans Runic', serif"; c.textAlign="center"; c.textBaseline="middle"; c.fillText(h.rune,h.x,h.y-100+Math.sin(T*3)*4); }); c.globalAlpha=1; continue; }
     if(e.dk===2){ base(); if(G.coop){ const was=G.pid; toP(e.pid); drawPlayer(c); toP(was); } else drawPlayer(c); continue; }
@@ -2881,7 +2912,7 @@ function render(dt){
     if(e.kind==="geist") c.globalCompositeOperation="source-over";
     if(e.slow>0 && !e.big){ base(); c.fillStyle="rgba(140,220,255,.25)"; c.beginPath(); c.arc(e.x,e.y,e.r+3,0,TAU); c.fill(); }
     if(e.elite){ base(); c.strokeStyle="rgba(242,193,78,.85)"; c.lineWidth=2; c.beginPath(); c.arc(e.x,e.y+e.r*.6,e.r*1.1,0,TAU); c.stroke(); }
-  } base();
+  } base(); }
   // valkyries
   for(const f of allies){ const px=-f.dy, py=f.dx, ang=Math.atan2(f.dy,f.dx);
     c.globalCompositeOperation="lighter";
@@ -3016,7 +3047,7 @@ function drawHand(c,x,y,ang,s,k){ c.save(); c.translate(x,y); c.rotate(ang); c.s
 function drawVidar(c){
   const V=G.vidar; if(!V||V.st==="away") return;
   if(V.st==="fight"){ c.globalCompositeOperation="lighter"; c.globalAlpha=.45; c.drawImage(GLOW.fire,V.x-60,V.y-60,120,120); c.globalAlpha=1; c.globalCompositeOperation="source-over";
-    c.save(); c.translate(V.x,V.y-Math.abs(Math.sin(T*9))*3); if(V.face<0) c.scale(-1,1); { const A=heroAnim("vidar",0), f=Math.floor(T*11)%AW, r=1+(3+clamp(Math.floor((1-V.hit/.32)*8),0,7))%8; blit(c,A,A.img,f,r,138*HK); if(V.fl>0){ c.globalAlpha=.6; blit(c,A,A.flash,f,r,138*HK); c.globalAlpha=1; } } c.restore();
+    c.save(); c.translate(V.x,V.y-Math.abs(Math.sin(T*9))*3); if(V.face<0) c.scale(-1,1); { if(!D3.an){ const A=heroAnim("vidar",0), f=Math.floor(T*11)%AW, r=1+(3+clamp(Math.floor((1-V.hit/.32)*8),0,7))%8; blit(c,A,A.img,f,r,138*HK); if(V.fl>0){ c.globalAlpha=.6; blit(c,A,A.flash,f,r,138*HK); c.globalAlpha=1; } } } c.restore();
     const bw=60, f=clamp(V.hp/V.max,0,1); c.fillStyle="rgba(0,0,0,.6)"; c.fillRect(V.x-bw/2,V.y-52,bw,6); c.fillStyle=f>.35?"#ff9a3c":"#ff4d3d"; c.fillRect(V.x-bw/2,V.y-52,bw*f,6);
     c.font="600 11px 'Barlow Condensed', sans-serif"; c.textAlign="center"; c.fillStyle="#ffd7a0"; c.fillText(`Vidar ${Math.ceil(V.t)} s`,V.x,V.y-58); return; }
   // leaving: hell portal opens, two hands drag him down
@@ -3024,7 +3055,7 @@ function drawVidar(c){
   if(pr>1){ const gr=c.createRadialGradient(V.x,V.y,0,V.x,V.y,pr); gr.addColorStop(0,"rgba(0,0,0,.95)"); gr.addColorStop(.6,"rgba(60,0,0,.9)"); gr.addColorStop(1,"rgba(255,90,20,.0)");
     c.fillStyle=gr; c.beginPath(); c.ellipse(V.x,V.y+10,pr,pr*.45,0,0,TAU); c.fill(); c.strokeStyle=`rgba(255,120,40,${.8*(1-close)})`; c.lineWidth=3; c.beginPath(); c.ellipse(V.x,V.y+10,pr,pr*.45,0,0,TAU); c.stroke();
     if(Math.random()<.7) particle(V.x+rnd(-pr,pr)*.8,V.y+10,rnd(-20,20),-rnd(60,160),.6,4,Math.random()<.5?PIDX.fire:PIDX.red); }
-  if(pull<1){ const sink=pull*46, sc=1-pull*.5; c.save(); c.beginPath(); c.rect(V.x-80,V.y-120,160,130); c.clip(); c.globalAlpha=1-pull*.6; { const A=heroAnim("vidar",0); c.translate(V.x,V.y+sink); blit(c,A,A.img,AW,0,138*HK*sc); } c.restore(); c.globalAlpha=1; }
+  if(pull<1&&!D3.an){ const sink=pull*46, sc=1-pull*.5; c.save(); c.beginPath(); c.rect(V.x-80,V.y-120,160,130); c.clip(); c.globalAlpha=1-pull*.6; { const A=heroAnim("vidar",0); c.translate(V.x,V.y+sink); blit(c,A,A.img,AW,0,138*HK*sc); } c.restore(); c.globalAlpha=1; }
   if(grab>0 && close<1){ const k=grab*(1-pull*.7); drawHand(c,V.x-34,V.y+16,-.5,1,k); drawHand(c,V.x+34,V.y+16,.5,1,k); }
 }
 // ---- Menü-Bühne (v57): Fenrir verschlingt den Mond, die vier Götter stehen ihm auf der Klippe gegenüber ----
@@ -4243,7 +4274,7 @@ function simRun(god, opt={}){
 function powerSetup(m){ // Ausbau, der ungefähr zur Machtstufe m passt (nur zum Messen)
   const f=Math.min(1,m/80), g=clamp((m-80)/61,0,1), forge={}; for(const k in META){ const x=META[k].ext||0, b=META[k].max+Math.min(10,x); forge[k]=Math.floor(b*f+Math.max(0,x-10)*g); }
   const n=Math.round(10*f+28*g), ice={}; ICE_SKILLS.slice(0,n).forEach(k=>{ ice[k.id]=true; }); return { forge, hero:Math.round(10*f+10*g), ice }; }
-window.__gw = { MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
+window.__gw = { D3, d3Pref, spawnEnemy, MV, openPart, heroRig, lookName, mini:()=>miniMap(), setWorld:w=>{ selWorld=w; }, wallD, freePos, render, seed:()=>SEEDM, genDecor, powerSetup, machtOf, macht, machtMax, terr:()=>TERR, worldStrike, cam:()=>[camX,camY], heroSpr, sim:simRun, mus:MUS, SFXD, sting, setMusic, ui, MUS, lastSfx, audioLim:()=>LIM, get voices(){return voices;}, THEMES, wavs:()=>[Object.keys(WAVD).length,!!WRK], renderAudio, ac:()=>AC, master:()=>master, hurt:(e,d)=>hurt(e,d), get G(){return G;}, get state(){return state;}, get version(){return GAME_VERSION;}, get fps(){return fps;}, isCoinOfferWave, waveEvent, worldOpen, metaMax, WORLDS, buyHero, heroLv, heroCost, ICE_SKILLS, buyIce, cleanIce, readAny, saveJSON, takeLink, parseSave, enterIce, get meta(){return meta;}, upgradeCoinSkills, hasCoinSkillUpgrade, coinBurnDamageForWave, tickCoinBurn, resolveCoinFlip, start:startGame, E, keys, choose:i=>offers[i]&&choose(offers[i]), PL1, PL2, COOP, swapP, joy, joy2, get koop(){return koop;}, NET, get code(){return NET.code;}, down:k=>asP(k,playerDown), PLk, asP, toP, GODS, PR, EP, GM, effects, pools, teles, openFate, openCoinOffer, castVote, pause, resume, get qual(){return QUAL;}, alive:()=>E.reduce((n,e)=>n+(e.on?1:0),0) };
 // ---- Start (v57): zwei Sekunden Dunkelheit mit Fenrirs Auge, dann Gebrüll und Titel; Einladungslinks überspringen es ----
 (function introFenrir(){
   const el=$("intro"), tt=$("ov-title"); let done=false, go=false; const t0=performance.now(), DUR=2700;
