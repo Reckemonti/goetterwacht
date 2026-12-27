@@ -1,8 +1,15 @@
 # Status
 
-Stand: 27.12.2026, Version 61 (fertig auf dem Arbeitszweig, live ist Version 60)
+Stand: 27.12.2026, Version 62 (fertig auf dem Arbeitszweig, live ist Version 60)
 
 ## Zuletzt geändert
+- Version 62 (Claude, Wunsch Nico: Niveau wie League of Legends, fertige 3D-Figuren mit Seele):
+  - **Echte 3D-Ansicht** mit three.js: Quelltext in `quelle-3d/`, gebaut mit `werkzeuge/build3d.sh` zu `gw3d.js` (muss neben `index.html` liegen). Alle Modelle und Oberflächen entstehen im Code.
+  - **Figuren:** 4 Götter mit 21 Stufen, Vidar und 17 Gegnerarten; Schritte ohne Rutschen (`gang.mjs`), eigene Haltung, Atem und Blick je Gott, Gesichter auch unter dem Helm sichtbar.
+  - **Karte:** weiche Erde mit Pflasterinseln, Ruinenmauern mit Fackeln, Blumen, Farne, Kiesel, Schatten, Leuchten.
+  - **Anzeige:** Lebensbalken über allen Figuren, unten eine Leiste mit Porträt, Fähigkeiten und Leben, gerahmte Karte.
+  - **Grafik-Knopf** (Titel und Pause): Auto, Hoch, Mittel, 2D. Ohne Grafikkarte oder bei zu wenig Tempo wechselt «Auto» selbst auf 2D. Zum Testen: `?3d=1` erzwingt, `?3d=0` schaltet aus.
+  - Netzformat geändert (Leben der Gegner): Version 62 nur mit Version 62 online spielen. Neue Prüfung `werkzeuge/d3.js`.
 - Version 61 (Claude, Wunsch Nico: Look je Stufe, laufen wie in League of Legends, echter Waffenschwung):
   - **21 Looks je Gott:** jeder Heldengrad 0 bis 20 hat eigenen Namen, Farben und Ausrüstung (`LOOK`, `LPART`). Die Figur bleibt gleich gross.
   - **Laufen am PC mit Rechtsklick** (gedrückt halten: folgt dem Zeiger) und **Wegpunkt auf der kleinen Karte** (Links- oder Rechtsklick). Der Held findet den Weg um Mauern und Abgründe (`MV`, `mvSet`, `mvDir`). Tasten brechen ab. Solo und online; nicht zu zweit an einem Gerät für Spieler 2.

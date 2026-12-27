@@ -36,20 +36,23 @@ export class Welt {
       const ge=new THREE.BufferGeometry(); ge.setAttribute("position",new THREE.BufferAttribute(p,3)); ge.setAttribute("normal",new THREE.BufferAttribute(no,3)); ge.setAttribute("aQ",new THREE.BufferAttribute(q,4)); ge.setAttribute("color",new THREE.BufferAttribute(f,3)); ge.setIndex(new THREE.BufferAttribute(ix,1)); ge.computeBoundingSphere();
       const m=new THREE.Mesh(ge,mat); m.receiveShadow=true; m.castShadow=true; m.matrixAutoUpdate=false; m.renderOrder=0; grp.add(m); }
     this.wasser(terr,art,P); this.sz.add(grp); }
+  /* Abstand zur Felskante (negativ = in der Wand) */
+  rand(x,y){ const i=Math.min(this.N-1,Math.max(0,Math.round((x-this.O)/this.ST))), j=Math.min(this.N-1,Math.max(0,Math.round((y-this.O)/this.ST))); return this.D[j*this.N+i]; }
   hoehe(x,y){ const {H,N,O,ST}=this, u=Math.min(N-1.01,Math.max(0,(x-O)/ST)), v=Math.min(N-1.01,Math.max(0,(y-O)/ST)), i=u|0, j=v|0, f=u-i, g=v-j, k=j*N+i; return (H[k]*(1-f)+H[k+1]*f)*(1-g)+(H[k+N]*(1-f)+H[k+N+1]*f)*g; }
   stoff(art){ const m=new THREE.MeshStandardMaterial({ vertexColors:true, roughness:1, metalness:0 }), t=this.tex, u=this.u, eis=art==="eis"?1:0;
     m.onBeforeCompile=s=>{ s.uniforms.tF={value:t.farbe.texture}; s.uniforms.tN={value:t.norm.texture}; s.uniforms.zeit=u.zeit; s.uniforms.glutF={value:new THREE.Color(art==="ragnarok"?0xa040ff:0xff5a10)}; 
       s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nattribute vec4 aQ; varying vec4 vQ; varying vec3 vW, vWN;").replace("#include <begin_vertex>","#include <begin_vertex>\nvQ=aQ; vW=position; vWN=normal;");
       s.fragmentShader=s.fragmentShader.replace("#include <common>",`#include <common>
-precision highp sampler2DArray; uniform sampler2DArray tF, tN; uniform float zeit; uniform vec3 glutF; varying vec4 vQ; varying vec3 vW, vWN; vec4 gC, gN; vec3 gW;
+precision highp sampler2DArray; float ih(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float iw(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(ih(i),ih(i+vec2(1,0)),f.x),mix(ih(i+vec2(0,1)),ih(i+vec2(1,1)),f.x),f.y); } uniform sampler2DArray tF, tN; uniform float zeit; uniform vec3 glutF; varying vec4 vQ; varying vec3 vW, vWN; vec4 gC, gN; vec3 gW;
 void lage(vec2 uv,float l,float w,inout vec4 c,inout vec4 n){ vec4 a=texture(tF,vec3(uv,l)); c+=vec4(a.rgb*a.rgb,a.a)*w; n+=texture(tN,vec3(uv,l))*w; }`)
       .replace("#include <map_fragment>",`
 { vec3 wn=normalize(vWN); float steil=smoothstep(.80,.58,wn.y), auf=smoothstep(.55,.95,vQ.y)*(1.-steil); vec2 p=vW.xz;
-  vec4 c0=vec4(0.),n0=vec4(0.),c1=vec4(0.),n1=vec4(0.),cu=vec4(0.),nu=vec4(0.);
-  if(auf<.99){ float gr=smoothstep(.35,.65,.5+.5*sin(p.x*.0061+sin(p.y*.0047)*2.)); lage(p/250.,0.,1.-gr*.5,c0,n0); lage(vec2(p.y,-p.x)/391.+.37,0.,gr*.5,c0,n0); lage(p/${art==="helheim"?"330.":"265."},1.,1.,c1,n1); }
+  float wegM=.5; vec4 c0=vec4(0.),n0=vec4(0.),c1=vec4(0.),n1=vec4(0.),cu=vec4(0.),nu=vec4(0.);
+  if(auf<.99){ float gr=smoothstep(.35,.65,.5+.5*sin(p.x*.0061+sin(p.y*.0047)*2.)); lage(p/250.,0.,1.-gr*.5,c0,n0); lage(vec2(p.y,-p.x)/391.+.37,0.,gr*.5,c0,n0); lage(p/${art==="helheim"?"330.":art==="mittgard"||art==="ragnarok"?"190.":"265."},1.,1.,c1,n1);
+    vec4 ce=vec4(0.),ne=vec4(0.); lage(p/310.+.21,4.,1.,ce,ne); float g1=iw(p*.0105), g2=iw(p*.034+7.), insel=smoothstep(.0,.16,g1*.7+g2*.3-${({mittgard:".56",eis:".47",jotun:".62",muspel:".5",helheim:".36",ragnarok:".5"})[art]}+(c1.a-.5)*.22); c1=mix(ce,c1,insel); n1=mix(ne,n1,insel); wegM=g2; }
   if(auf>.01){ lage(p/290.+.13,3.,1.,cu,nu); }
   // Höhenmischung: die höheren Steine schauen zuerst aus dem Gras
-  float w=clamp((vQ.x*1.5-.25+(c1.a-c0.a)*.9-.2)/.35,0.,1.); vec4 cg=mix(c0,c1,w), ng=mix(n0,n1,w); cg=mix(cg,cu,auf); ng=mix(ng,nu,auf);
+  float w=clamp((vQ.x*1.5-.25+(c1.a-c0.a)*.8-.2-(wegM-.42)*.95*(1.-smoothstep(.8,1.,vQ.x)*.55))/.5,0.,1.); vec4 cg=mix(c0,c1,w), ng=mix(n0,n1,w); cg=mix(cg,cu,auf); ng=mix(ng,nu,auf);
   vec2 nx=ng.xy*2.-1.; gW=normalize(vec3(wn.x+nx.x*1.1,wn.y,wn.z+nx.y*1.1));
   if(steil>.01){ vec3 b=pow(abs(wn),vec3(3.)); b.y=0.; b/=b.x+b.z+1e-4; vec4 cr=vec4(0.),nr=vec4(0.),t; if(b.z>.02){ t=vec4(0.); lage(vec2(vW.x,-vW.y*1.1)/170.,2.,b.z,cr,t); nr+=t; vec2 q=(t.xy/b.z*2.-1.)*b.z*steil; gW+=vec3(q.x,-q.y,0.)*1.0; } if(b.x>.02){ t=vec4(0.); lage(vec2(vW.z,-vW.y*1.1)/170.+.4,2.,b.x,cr,t); nr+=t; vec2 q=(t.xy/b.x*2.-1.)*b.x*steil; gW+=vec3(0.,-q.y,q.x)*1.0; } cg=mix(cg,cr,steil); ng=mix(ng,nr,steil); gW=normalize(gW); }
   float nass=vQ.w*(1.-vQ.y); cg.rgb*=mix(1.,.5,nass); ng.z=mix(ng.z,.25,nass*.8);

@@ -44,10 +44,10 @@ ok('two HP bars', !(await p.isHidden('#mates')) && (await p.textContent('#mates'
 ok('two weapon rows', (await p.$$('#weapons .pltag')).length===2);
 await p.evaluate(()=>{ __gw.PL1().inv=99; __gw.PL2().inv=99; });
 const x0=await p.evaluate(()=>[__gw.PL1().x,__gw.PL2().x]);
-await p.evaluate(()=>{ const cv=document.querySelector('canvas'), W=innerWidth; const ev=(t,x,y)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:x,clientY:y,bubbles:true})); ev('pointerdown',W*.75,400); ev('pointermove',W*.75+60,400); });
+await p.evaluate(()=>{ const cv=document.querySelector('#game'), W=innerWidth; const ev=(t,x,y)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:x,clientY:y,bubbles:true})); ev('pointerdown',W*.75,400); ev('pointermove',W*.75+60,400); });
 ok('right half steers player 2', await p.evaluate(()=>__gw.joy2.on && !__gw.joy.on)); await p.waitForTimeout(600);
 const x1=await p.evaluate(()=>[__gw.PL1().x,__gw.PL2().x]); ok('player 2 walks, player 1 stays', x1[1]-x0[1]>40 && Math.abs(x1[0]-x0[0])<5);
-await p.evaluate(()=>{ document.querySelector('canvas').dispatchEvent(new PointerEvent('pointerup',{pointerId:7,bubbles:true})); }); ok('joystick released', await p.evaluate(()=>!__gw.joy2.on));
+await p.evaluate(()=>{ document.querySelector('#game').dispatchEvent(new PointerEvent('pointerup',{pointerId:7,bubbles:true})); }); ok('joystick released', await p.evaluate(()=>!__gw.joy2.on));
 await p.screenshot({path:'qa_koop.png'});
 await p.evaluate(()=>{ __gw.G.pendingLv=1; }); await p.waitForTimeout(400); ok('cards player 1', (await p.textContent('#level-title')).includes('Spieler 1')); await p.tap('#cards .card'); await p.waitForTimeout(400);
 ok('cards player 2', (await p.textContent('#level-title')).includes('Spieler 2')); await p.tap('#cards .card'); await p.waitForTimeout(300);

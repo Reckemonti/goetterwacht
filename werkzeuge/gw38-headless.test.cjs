@@ -14,6 +14,7 @@ function block(start, open = '{', close = '}') {
   for (let i = o; i < script.length; i++) {
     const ch = script[i];
     if (quote) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === quote) quote = ''; continue; }
+    if (ch === '/' && script[i + 1] === '/' && script[i - 1] !== ':') { i = script.indexOf('\n', i); continue; }   // Kommentar überspringen
     if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
     if (ch === open) depth++;
     if (ch === close && --depth === 0) return script.slice(s, i + 1) + ';';

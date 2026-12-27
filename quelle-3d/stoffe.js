@@ -45,17 +45,17 @@ const FARBE = KOPF + `void main(){ vec3 c; float h,R,E; stoff(vUv,c,h,R,E); gl_F
 const NORM = KOPF + `uniform float hub; void main(){ vec3 c; float h,a,b,R,E,x,y; stoff(vUv,c,h,R,E); stoff(fract(vUv+vec2(px,0.)),c,a,x,y); stoff(fract(vUv+vec2(0.,px)),c,b,x,y); vec2 n=vec2(h-a,h-b)*hub; n/=sqrt(1.+dot(n,n)); gl_FragColor=vec4(n*.5+.5,R,E); }`;
 
 const lin = c => new THREE.Color().setRGB(c[0]/255,c[1]/255,c[2]/255,THREE.SRGBColorSpace);
-/* vier Lagen je Welt: 0 Wiese, 1 Weg, 2 Felswand, 3 Oberseite der Wände */
+/* fünf Lagen je Welt: 0 Wiese, 1 Pflaster/Weg, 2 Felswand, 3 Oberseite der Wände, 4 Erde zwischen den Pflasterinseln */
 export const LAGEN = {
-  mittgard:P=>[[0,[60,92,44],[112,148,66],[120,112,60],3],[1,P.path,[158,148,122],[70,100,46],5],[2,[112,102,90],[158,148,132],P.top2,7],[0,[36,66,36],[74,112,52],[60,80,40],3]],
-  eis:P=>[[3,[176,200,222],[236,244,250],[255,255,255],2],[4,[104,158,192],[156,204,226],[232,242,250],2],[2,[92,142,178],[186,222,240],[255,255,255],6],[3,[206,224,238],[246,250,254],[255,255,255],2]],
-  jotun:P=>[[0,[92,100,50],[146,142,82],[130,104,66],3],[5,[128,106,76],[182,160,122],[90,96,56],5],[2,[116,98,80],[172,152,126],P.top2,8],[5,[92,92,66],[142,136,104],[80,90,50],4]],
-  muspel:P=>[[6,[66,46,44],[104,76,68],[255,120,30],5],[5,[104,76,66],[150,116,98],[60,40,38],5],[2,[62,42,40],[106,76,68],[255,120,30],8],[6,[44,34,38],[80,60,58],[255,110,24],6]],
-  helheim:P=>[[5,[48,64,58],[82,100,88],[40,90,70],4],[8,[92,102,104],[134,146,146],[50,90,74],4],[7,[78,86,94],[122,132,138],[40,60,60],6],[8,[62,72,78],[100,112,116],[50,96,78],4]],
-  ragnarok:P=>[[9,[62,46,82],[98,76,122],[196,104,255],4],[1,[112,92,122],[152,130,166],[84,54,110],5],[2,[84,62,94],[134,108,148],[190,90,255],8],[9,[46,34,60],[78,58,96],[196,100,255],5]],
+  mittgard:P=>[[0,[60,92,44],[112,148,66],[120,112,60],3],[1,P.path,[158,148,122],[70,100,46],5],[2,[112,102,90],[158,148,132],P.top2,7],[0,[36,66,36],[74,112,52],[60,80,40],3],[5,[104,92,62],[150,132,90],[92,114,54],3]],
+  eis:P=>[[3,[176,200,222],[236,244,250],[255,255,255],2],[4,[104,158,192],[156,204,226],[232,242,250],2],[2,[92,142,178],[186,222,240],[255,255,255],6],[3,[206,224,238],[246,250,254],[255,255,255],2],[3,[186,206,222],[232,242,250],[255,255,255],3]],
+  jotun:P=>[[0,[92,100,50],[146,142,82],[130,104,66],3],[5,[128,106,76],[182,160,122],[90,96,56],5],[2,[116,98,80],[172,152,126],P.top2,8],[5,[92,92,66],[142,136,104],[80,90,50],4],[1,[120,104,80],[176,158,124],[90,96,56],5]],
+  muspel:P=>[[6,[66,50,48],[104,82,74],[190,70,16],5],[5,[104,76,66],[150,116,98],[60,40,38],5],[2,[62,42,40],[106,76,68],[255,120,30],8],[6,[44,34,38],[80,60,58],[255,110,24],6],[5,[74,60,56],[112,92,82],[60,40,38],4]],
+  helheim:P=>[[5,[48,64,58],[82,100,88],[40,90,70],4],[8,[92,102,104],[134,146,146],[50,90,74],4],[7,[78,86,94],[122,132,138],[40,60,60],6],[8,[62,72,78],[100,112,116],[50,96,78],4],[5,[52,64,60],[86,102,92],[40,90,70],4]],
+  ragnarok:P=>[[9,[62,46,82],[98,76,122],[196,104,255],4],[1,[112,92,122],[152,130,166],[84,54,110],5],[2,[84,62,94],[134,108,148],[190,90,255],8],[9,[46,34,60],[78,58,96],[196,100,255],5],[5,[72,58,82],[112,92,126],[110,60,150],4]],
 };
 export function backe(renderer, welt, PAL, N){
-  const L=LAGEN[welt](PAL), mach=()=>{ const t=new THREE.WebGLArrayRenderTarget(N,N,4,{ depthBuffer:false, generateMipmaps:true, minFilter:THREE.LinearMipmapLinearFilter, magFilter:THREE.LinearFilter, wrapS:THREE.RepeatWrapping, wrapT:THREE.RepeatWrapping }); t.texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return t; };
+  const L=LAGEN[welt](PAL), mach=()=>{ const t=new THREE.WebGLArrayRenderTarget(N,N,L.length,{ depthBuffer:false, generateMipmaps:true, minFilter:THREE.LinearMipmapLinearFilter, magFilter:THREE.LinearFilter, wrapS:THREE.RepeatWrapping, wrapT:THREE.RepeatWrapping }); t.texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); return t; };
   const a=mach(), b=mach(), cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1), sc=new THREE.Scene(), u={ A:{value:0},B:{value:0},C:{value:0},art:{value:0},px:{value:1.5/N},hub:{value:4} };
   const vs="varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }", mk=f=>new THREE.ShaderMaterial({ vertexShader:vs, fragmentShader:f, uniforms:u, depthTest:false, depthWrite:false, toneMapped:false });
   const m1=mk(FARBE), m2=mk(NORM), q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m1); q.frustumCulled=false; sc.add(q); const alt=renderer.getRenderTarget();
