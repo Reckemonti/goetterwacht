@@ -1,8 +1,13 @@
 # Status
 
-Stand: 27.12.2026, Version 68 (fertig auf dem Arbeitszweig, wartet auf OK von Nico; live ist Version 67)
+Stand: 27.12.2026, Version 69 (live, OK von Nico)
 
 ## Zuletzt geändert
+- Version 69 (Claude, Wunsch Nico): **Hauptmenü komplett neu, jeder Gott mit eigener Endstufe, Donar neu gezeichnet.**
+  - Titel: jeder Gott hat sein eigenes gemaltes Reich (`REICH`, `menuScene`), Götterwahl direkt im Titel, Runen-Auftakt, Schlag beim Wechsel.
+  - Endstufen: Donar Gewitter, Ulfr Fenriswolf mit Flammenmähne, Skadi Eiskristall, Hel Fäulnis und Gift (`LOOK`, `TEILH`, `TEILV`, `lookWaffe`). Kein Gold mehr als Endfarbe.
+  - Donar: schlanker Donnerkrieger mit Gesicht, rotem Bart und Hörnerhelm, ab Stufe 13 Haar und Bart aus Blitz. Keine Wolken aus Kugeln mehr.
+  - 3D: Götter überstrahlen sich nicht mehr selbst (`bilder.js`).
 - Version 68 (Claude, Wunsch Nico): **Kein Ruckeln bei vielen Fähigkeiten, weniger Lauftempo bei Vollausbau.**
   - Ursache: bis 84 Lagen Leuchtflächen übereinander, Shader und Götterbilder luden erst beim ersten Einsatz mitten im Kampf.
   - Grosse Lichtflecken sammelt eine kleine Lichtkarte (`schein.js`), Ringe und Wellen malen nur ihren Streifen (`marken.js`), das Relief der Figuren wird einmal je Bildstreifen vorgerechnet (`bilder.js`), Funken laufen in einem Aufruf (`funken.js`), Schadenszahlen aus fertigen Ziffern.
