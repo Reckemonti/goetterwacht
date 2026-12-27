@@ -365,7 +365,7 @@ textarea.code{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}#ov-sa
     <div class="t-gap"></div>
     <div class="t-act"><button class="btn gold big battle" id="btn-solo" type="button">Kämpfen <small>allein</small></button><button class="btn big battle two" id="btn-koop" type="button" title="Online bis 3 Spieler oder zu zweit an einem Gerät">Gemeinsam <small>Koop bis 3 Spieler</small></button></div>
     <div class="t-nav"><button class="stonebtn" id="btn-shop" type="button"><i aria-hidden="true">ᚦ</i><b>Götterschmiede</b><small><span id="runes-title"></span>, <span id="souls-title"></span></small></button><button class="stonebtn" id="btn-ach" type="button"><i aria-hidden="true">ᛏ</i><b>Ruhm</b><small><span id="ach-count"></span> Erfolge</small></button></div>
-    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 65</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
+    <div class="t-foot"><div class="hint" id="best-title"></div><div class="keys" id="keys-desktop"><span>Laufen mit Rechtsklick (auch auf der Karte), <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oder Pfeilen, Pause mit <kbd>Esc</kbd></span></div><div class="keys" id="keys-touch" hidden><span>Daumen aufs Spielfeld legen und ziehen, um zu laufen</span></div><div class="ver" id="ver">Version 66</div><div class="hint" id="credit">Made by a Legend NMO</div></div>
   </div>
 </div>
 
@@ -1569,7 +1569,7 @@ function tickCoinBurn(area,dt,enemies,damage){
   return true;
 }
 /* Bedenkzeit: Wer nicht antwortet, hält das Spiel nicht auf. zeig(rest in s) jede Zehntelsekunde, danach fertig(). Zählt nur, solange die Seite sichtbar ist und derselbe Zustand gilt */
-const FRIST={ gabe:5, tod:20 }; let fristIv=0;
+const FRIST={ gabe:10, tod:20 }; let fristIv=0;
 function fristAus(){ clearInterval(fristIv); fristIv=0; }
 function frist(sek,zeig,fertig){ fristAus(); const lauf=G, st=state; let rest=sek, l=performance.now(); zeig(rest); fristIv=setInterval(()=>{ const n=performance.now(), d=Math.min(.5,(n-l)/1000); l=n; if(G!==lauf||state!==st){ fristAus(); return; } if(document.hidden) return; rest-=d; if(rest<=0){ fristAus(); zeig(0); fertig&&fertig(); } else zeig(rest); },100); }
 function openCoinOffer(){
@@ -4268,7 +4268,7 @@ function liveShow(k){ const L=NET.live[k]; if(!L) return;
   asP(k,()=>{ const title=`${GODS[G.god].name}: neue Gabe`+(G.lvq[k]>0?` (+${G.lvq[k]} offen)`:"")+(G.level>LV_SLOW?" · +3 % Schaden":""), html=L.o.map(cardHtml).join("");
     if(k===0){ liveUi(title, html, G.rerolls, L.open); if(!L.open) ui("level"); } else nTo(NET.rs[k],{t:"cards", title, html, rerolls:G.rerolls}); }); }
 function liveUi(title, html, rerolls, open){ const ov=$("ov-level"); ov.classList.add("live"); $("level-title").textContent=title; $("cards").innerHTML=html;
-  $("level-hint").textContent="Das Spiel läuft weiter. Solange die Karten offen sind, bist du geschützt. Nach 5 s wählt dein Gott."; $("level-bar").firstChild.style.width="100%";
+  $("level-hint").textContent="Das Spiel läuft weiter. Solange die Karten offen sind, bist du geschützt. Nach 10 s wählt dein Gott."; $("level-bar").firstChild.style.width="100%";
   $("btn-reroll").hidden=!(rerolls>0); $("btn-reroll").textContent=`Neu würfeln (${rerolls})`; ov.hidden=!open; }
 function liveClose(){ const ov=$("ov-level"); $("livebtn").hidden=true; NET.gopen=false; if(!ov.classList.contains("live")) return; $("cards").innerHTML=""; ov.classList.remove("live"); ov.hidden=true; $("level-hint").textContent="Wähle eine Gabe der Götter"; }
 function livePick(k,i){ const L=NET.live[k]; if(!L) return; const o=L.o[i|0]||L.o[0]; NET.live[k]=null; liveTake(k,o); if(k===0) liveClose(); else nTo(NET.rs[k],{t:"cardsoff"}); }
@@ -4306,7 +4306,7 @@ const joyEnd=e=>{ for(const J of [joy,joy2]) if(e.pointerId===J.id){ J.on=false;
 cv.addEventListener("pointerup", joyEnd); cv.addEventListener("pointercancel", joyEnd);
 
 /* ---------------- boot ---------------- */
-const GAME_VERSION = 65;
+const GAME_VERSION = 66;
 $("ver").textContent = `Version ${GAME_VERSION}`;
 if(MOBILE || matchMedia("(hover:none)").matches){ $("keys-desktop").hidden=true; $("keys-touch").hidden=false; }
 // Audio unlock: iOS only counts touchend/click as a gesture, and the ring/silent switch mutes Web Audio

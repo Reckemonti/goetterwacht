@@ -1,8 +1,9 @@
 # Status
 
-Stand: 27.12.2026, Version 65 (live)
+Stand: 27.12.2026, Version 66 (live)
 
 ## Zuletzt geändert
+- Version 66 (Claude, Wunsch Nico): Gaben und Schicksalswurf gehen erst nach 10 s statt 5 s von selbst weiter.
 - Version 65 (Claude, Wunsch Nico): **Bedenkzeiten.** Gaben und Schicksalswurf gehen nach 5 s von selbst weiter (der eigene Gott wählt), die Todesmünze wird nach 20 s abgelehnt; Restzeit sichtbar, auch online. Test `werkzeuge/frist.js`.
 - Version 64 (Claude, Wunsch Nico): **Blitze und Götterangriffe stehen in der 3D-Welt.**
   - Neu `quelle-3d/strahl.js`: Leuchtbänder zwischen zwei Raumpunkten (gezackte Blitze mit Ästen, Lichtsäulen, Schweife), von Bäumen und Mauern verdeckt, dazu Brandspuren am Boden.
