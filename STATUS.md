@@ -1,6 +1,6 @@
 # Status
 
-Stand: 27.12.2026, Version 62 (fertig auf dem Arbeitszweig, live ist Version 60)
+Stand: 27.12.2026, Version 62 (live)
 
 ## Zuletzt geändert
 - Version 62 (Claude, Wunsch Nico: Darstellung wie League of Legends, gezeichnete Figuren behalten ihren Charme):
