@@ -123,7 +123,7 @@ test('Solo path unchanged: same update order, same input', () => {
   const pu = fnSource('playerUpdate');
   assert.match(pu, /if\(kp<0( \|\| \(kp===0 && NET\.host\))?\)\{ if\(keys\.ArrowLeft\|\|keys\.KeyA\) mx-=1;/);
   assert.match(pu, /else if\(kp===0\)\{ if\(keys\.KeyA\) mx-=1;/); assert.match(pu, /else \{ if\(keys\.ArrowLeft\) mx-=1;/);
-  assert.match(pu, /const J=kp===1\?(joy2|\(NET\.host\?null:joy2\)):joy;/);
+  assert.match(pu, /const J=kp===1\?\(NET\.host\?null:joy2\):kp>1\?null:joy;/);   // Platz 3 (Mensch online oder Bot) hört nie auf den eigenen Joystick
   assert.match(script, /const J=\(G&&G\.coop&&(!NET\.host&&!NET\.guest&&)?e\.clientX>VW\/2\)\?joy2:joy;/);
   assert.match(fnSource('render'), /const Z=ZOOM\*CZ\*\(1\+kick\*\.06\);/);
 });
