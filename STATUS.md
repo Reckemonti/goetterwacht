@@ -3,6 +3,11 @@
 Stand: 27.12.2026, Version 71 (live, OK von Nico)
 
 ## Zuletzt geändert
+- **Version 72 (28.12.2026, auf dem Arbeitszweig, noch nicht live): Grafik-Update.**
+  - Figuren überstrahlen nicht mehr: Sie schreiben ihre Eigenglut in den Alphakanal (`bilder.js`), das Leuchten in `nach.js` liest ihn. Vorher brannten Frostriesen, Geister und Waffen weiss aus.
+  - Neue Lichtstimmung je Welt (`LICHT` in `haupt.js`): Tiefen und Lichter getrennt gefärbt, Bildränder sanft dunkler. Ziehende Wolkenschatten (`WOLK`) und Bodennebel (`DUNST`) in `welt.js`, am Handy sparsamer.
+  - Böden neu (`stoffe.js`): Mittgard Wiese mit Steininseln, Jötunheim Herbststeppe mit Herbstbäumen (`k3` in `kulissen.js`), Muspelheim grauer Basalt mit Glut, Ragnarök blauschwarz.
+  - Schadenszahlen an gleicher Stelle werden zusammengezählt (`text`, `kurz`: 12k, 1.8M), Meldungen klein am oberen Rand, Lebensringe der Gegner schlanker. Test: `werkzeuge/bild.js`.
 - Version 71 (Claude, OK von Nico): **Wolfshorde und Einkreisen wachsen mit der Spielerzahl** (Bots zählen mit).
   - Horde: zu zweit 35 %, zu dritt 65 % mehr Wölfe (`wolfHorde`). Einkreisen: ein Kreis um jeden stehenden Spieler; wer nah beisammen steht, teilt sich einen dichteren Kreis (`einkreisen`). Im Koop erscheint dabei kein Gegner näher als 190 an einem Spieler. Allein unverändert, Zahl der Bosse unverändert. Test: `werkzeuge/horde.js`.
   - Götterangriffe kürzer und kleiner: jeder Gott höchstens 2 s zu sehen (Donar vorher über 5 s), Kugelwolken weg, im Koop keine Verdunkelung. Angriffe der Mitspieler klein und blass, ohne Anhalten und fast ohne Wackeln, bei Bots ohne grosse Meldung. Schaden des Gewitters gleich, nur schneller verteilt. Test: `werkzeuge/goetter.js`.

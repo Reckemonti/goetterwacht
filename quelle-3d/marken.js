@@ -36,7 +36,7 @@ void main(){ int t=int(vD.x+.5); vec2 p=vP; float r=length(p), an=atan(p.y,p.x),
  else if(t==12){ float q=k+.022*sin(an*9.+k2)+.014*sin(an*23.-k2*2.)-r, st=.72+.28*sin(an*41.+k2*3.); a=smoothstep(-.012,.004,q)*(exp(-max(q,0.)*24.)*1.15+exp(-max(q,0.)*5.5)*.34*st*smoothstep(.40,.22,q)); c*=1.+1.6*exp(-abs(q)*42.); add=.72; }
  else if(t==13){ float w=abs(vD.w), d=mod((k-an)*sign(vD.w),6.28319), h=clamp(1.-d/k2,0.,1.)*step(d,k2), in0=.97-w*pow(h,.6), b=smoothstep(in0,.97,r)*smoothstep(.99,.965,r); a=b*b*pow(h,1.2)*(.8+.2*sin(r*70.+an*2.)); float ke=exp(-abs(.95-r)*34.)*h*h*step(r,.985); a+=ke*.7; c=mix(c,vec3(1.),ke*.55)*(1.+1.8*ke); add=.7; }
  else if(t==14){ // Lebensring: roter Bogen schrumpft nach vorne zusammen und wird dunkler, darunter Schatten und dunkle Rille
-   float w=abs(atan(p.x,p.y))/3.14159, d=5.2*px, rr=1.-d, rille=ring(r,rr,d*.5+1.3*px,aa), an2=ring(r,rr,d*.5,aa)*smoothstep(k+.012,k-.004,w)*step(.002,k); a=max(.5*smoothstep(1.05,.2,r),rille*.8); c=vec3(0.); float gold=k2*ring(r,1.02,1.1*px,aa); c=mix(c,vC.rgb*(.45+.95*k),an2); a=max(a,an2*.97); c=mix(c,vec3(1.5,.85,.12),gold); a=max(a,gold); add=0.; }
+   float w=abs(atan(p.x,p.y))/3.14159, d=3.9*px, rr=1.-d, rille=ring(r,rr,d*.5+1.3*px,aa), an2=ring(r,rr,d*.5,aa)*smoothstep(k+.012,k-.004,w)*step(.002,k); a=max(.5*smoothstep(1.05,.2,r),rille*.8); c=vec3(0.); float gold=k2*ring(r,1.02,1.1*px,aa); c=mix(c,vC.rgb*(.45+.95*k),an2); a=max(a,an2*.97); c=mix(c,vec3(1.5,.85,.12),gold); a=max(a,gold); add=0.; }
  else { a=smoothstep(1.,.96,r); add=k; }
  a=clamp(a,0.,1.4)*vC.a; if(a<.004) discard; gl_FragColor=vec4(c*a,min(1.,a)*(1.-add));
 #include <tonemapping_fragment>
