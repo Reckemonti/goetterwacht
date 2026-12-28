@@ -1,9 +1,9 @@
 # Status
 
-Stand: 27.12.2026, Version 71 (live, OK von Nico)
+Stand: 28.12.2026, Version 72 (live, OK von Nico)
 
 ## Zuletzt geändert
-- **Version 72 (28.12.2026, auf dem Arbeitszweig, noch nicht live): Grafik-Update.**
+- **Version 72 (28.12.2026, live, OK von Nico): Grafik-Update.**
   - Figuren überstrahlen nicht mehr: Sie schreiben ihre Eigenglut in den Alphakanal (`bilder.js`), das Leuchten in `nach.js` liest ihn. Vorher brannten Frostriesen, Geister und Waffen weiss aus.
   - Neue Lichtstimmung je Welt (`LICHT` in `haupt.js`): Tiefen und Lichter getrennt gefärbt, Bildränder sanft dunkler. Ziehende Wolkenschatten (`WOLK`) und Bodennebel (`DUNST`) in `welt.js`, am Handy sparsamer.
   - Böden neu (`stoffe.js`): Mittgard Wiese mit Steininseln, Jötunheim Herbststeppe mit Herbstbäumen (`k3` in `kulissen.js`), Muspelheim grauer Basalt mit Glut, Ragnarök blauschwarz.
